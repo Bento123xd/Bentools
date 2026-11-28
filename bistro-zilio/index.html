@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bistrô e Conveniência Zilio · Desde 1980 · Porto Alegre</title>
+  <meta name="description" content="Bistrô, cafeteria e conveniência no bairro São João, em Porto Alegre. Uma tradição familiar desde 1980. Almoço, cafés, Taquito e sobremesas. Refeição no local e entrega pelo iFood.">
+  <meta name="theme-color" content="#111111">
+
+  <!-- Compartilhamento (WhatsApp, Facebook etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Bistrô e Conveniência Zilio · Desde 1980">
+  <meta property="og:description" content="Uma tradição familiar desde 1980, agora em um novo capítulo. R. Gen. Couto de Magalhães, 547 – São João, Porto Alegre.">
+  <!-- [TROCAR] Depois de publicar, coloque o endereço completo de uma foto real, ex.: https://seudominio.com.br/assets/img/fachada.jpg -->
+  <meta property="og:image" content="assets/img/placeholder-fachada.svg">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontes: Cormorant Garamond (títulos), Great Vibes (cursiva do logo), DM Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Dados estruturados para o Google (somente informações confirmadas) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Bistrô e Conveniência Zilio",
+    "description": "Bistrô, cafeteria e conveniência. Tradição familiar desde 1980.",
+    "foundingDate": "1980",
+    "telephone": "+55-51-3209-8044",
+    "priceRange": "R$ 20–40",
+    "servesCuisine": ["Almoço", "Café", "Sobremesas"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Gen. Couto de Magalhães, 547",
+      "addressLocality": "Porto Alegre",
+      "addressRegion": "RS",
+      "postalCode": "90540-131",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "19:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/bistro_zilio/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Bistrô e Conveniência Zilio — início">
+        <span class="logo logo--sm" data-logo aria-hidden="true">
+          <span class="logo__top">Bistrô</span>
+          <span class="logo__name">Zilio</span>
+        </span>
+        <span class="brand__text">Bistrô <em>&amp;</em> Conveniência Zilio</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="#historia">Nossa história</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== 1. INÍCIO (HERO) ===================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <!--
+          ESPAÇO DO LOGO
+          Salve o arquivo do logo como: assets/img/logo.png
+          (de preferência quadrado, fundo transparente ou preto, mínimo 600×600 px).
+          Se o arquivo existir, ele substitui automaticamente este logo provisório.
+        -->
+        <div class="logo logo--lg" data-logo role="img" aria-label="Logo Bistrô & Conveniência Zilio, Since 1980">
+          <span class="logo__top">Bistrô</span>
+          <span class="logo__name">Zilio</span>
+          <span class="logo__bottom">&amp; Conveniência</span>
+          <span class="logo__since">Since 1980</span>
+        </div>
+
+        <p class="hero__eyebrow">Bistrô · Cafeteria · Conveniência</p>
+        <h1 class="hero__title">Desde 1980, uma tradição familiar</h1>
+        <p class="hero__address">R. Gen. Couto de Magalhães, 547 · São João · Porto Alegre</p>
+
+        <p class="status" data-open-status aria-live="polite"></p>
+
+        <div class="hero__actions">
+          <a class="btn btn--light" href="tel:+555132098044">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Ligar
+          </a>
+          <!-- [LINK DO IFOOD] preencha "ifoodUrl" no início de js/main.js (atualiza todos os botões) -->
+          <a class="btn btn--outline" href="#" data-ifood target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Pedir no iFood
+          </a>
+          <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bistr%C3%B4+e+Conveni%C3%AAncia+Zilio%2C+R.+Gen.+Couto+de+Magalh%C3%A3es%2C+547+-+S%C3%A3o+Jo%C3%A3o%2C+Porto+Alegre+-+RS%2C+90540-131" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Como chegar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. NOSSA HISTÓRIA ===================== -->
+    <section class="section" id="historia">
+      <div class="container split">
+        <figure class="photo photo--tall">
+          <!-- [TROCAR] Foto real da fachada: salve como assets/img/fachada.jpg e troque o src abaixo -->
+          <img src="assets/img/placeholder-fachada.svg" alt="Imagem provisória — fachada do Bistrô Zilio" width="800" height="1000" loading="lazy">
+          <figcaption class="photo__tag">Imagem provisória</figcaption>
+        </figure>
+
+        <div class="split__text">
+          <p class="kicker">Nossa história</p>
+          <h2 class="section-title">Um novo capítulo de uma tradição de família</h2>
+          <p class="lead">Desde 1980, o Zilio faz parte do dia a dia do bairro São João. Uma casa de família, de portas abertas para a vizinhança.</p>
+          <blockquote class="quote">
+            <p>“O Bistrô e Conveniência Zilio com um novo capítulo nessa história! Desde 1980 uma tradição familiar. Aqui nossa família trabalha para atender a sua.”</p>
+          </blockquote>
+          <p>Hoje somos bistrô, cafeteria e conveniência: um lugar para o almoço, para o café da tarde e para aquela parada rápida no caminho de casa.</p>
+
+          <ul class="facts">
+            <li><strong>1980</strong><span>ano de fundação</span></li>
+            <li><strong>R$ 20–40</strong><span>por pessoa</span></li>
+            <li><strong>4,6 ★</strong><span>no Google</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. CARDÁPIO ===================== -->
+    <section class="section section--paper" id="cardapio">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Cardápio</p>
+          <h2 class="section-title">Do almoço ao cafezinho</h2>
+          <p class="section-sub">Faixa de preço: R$ 20 a R$ 40 por pessoa.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
+          <button class="tab is-active" role="tab" id="tab-almoco" aria-controls="painel-almoco" aria-selected="true">Almoço</button>
+          <button class="tab" role="tab" id="tab-cafes" aria-controls="painel-cafes" aria-selected="false" tabindex="-1">Cafés</button>
+          <button class="tab" role="tab" id="tab-lanches" aria-controls="painel-lanches" aria-selected="false" tabindex="-1">Lanches</button>
+          <button class="tab" role="tab" id="tab-sobremesas" aria-controls="painel-sobremesas" aria-selected="false" tabindex="-1">Sobremesas</button>
+        </div>
+
+        <!--
+          COMO EDITAR O CARDÁPIO
+          Cada item é um <li class="menu-item">. Para adicionar, copie um bloco inteiro e troque:
+            - menu-item__name  → nome do prato
+            - menu-item__desc  → descrição curta (pode apagar a linha se não quiser)
+            - menu-item__price → preço, ex.: R$ 32,00
+          Quando preencher, apague a classe "is-placeholder" do <li>.
+        -->
+
+        <!-- ALMOÇO -->
+        <div class="menu-panel" role="tabpanel" id="painel-almoco" aria-labelledby="tab-almoco">
+          <figure class="photo photo--wide">
+            <img src="assets/img/placeholder-almoco.svg" alt="Imagem provisória — almoço" width="1200" height="600" loading="lazy">
+            <figcaption class="photo__tag">Imagem provisória</figcaption>
+          </figure>
+          <h3 class="menu-title">Almoço</h3>
+          <ul class="menu-list">
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO PRATO]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO PRATO]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO PRATO]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CAFÉS -->
+        <div class="menu-panel" role="tabpanel" id="painel-cafes" aria-labelledby="tab-cafes" hidden>
+          <figure class="photo photo--wide">
+            <img src="assets/img/placeholder-cafe.svg" alt="Imagem provisória — café" width="1200" height="600" loading="lazy">
+            <figcaption class="photo__tag">Imagem provisória</figcaption>
+          </figure>
+          <h3 class="menu-title">Cafés</h3>
+          <ul class="menu-list">
+            <li class="menu-item menu-item--featured">
+              <div><p class="menu-item__name">Cappuccino <span class="badge">Destaque da casa</span></p><p class="menu-item__desc is-placeholder-text">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price is-placeholder-text">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO CAFÉ]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO CAFÉ]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- LANCHES -->
+        <div class="menu-panel" role="tabpanel" id="painel-lanches" aria-labelledby="tab-lanches" hidden>
+          <figure class="photo photo--wide">
+            <img src="assets/img/placeholder-lanches.svg" alt="Imagem provisória — lanches" width="1200" height="600" loading="lazy">
+            <figcaption class="photo__tag">Imagem provisória</figcaption>
+          </figure>
+          <h3 class="menu-title">Lanches</h3>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div><p class="menu-item__name">Taquito</p><p class="menu-item__desc is-placeholder-text">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price is-placeholder-text">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO LANCHE]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DO LANCHE]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SOBREMESAS -->
+        <div class="menu-panel" role="tabpanel" id="painel-sobremesas" aria-labelledby="tab-sobremesas" hidden>
+          <figure class="photo photo--wide">
+            <img src="assets/img/placeholder-sobremesas.svg" alt="Imagem provisória — sobremesas" width="1200" height="600" loading="lazy">
+            <figcaption class="photo__tag">Imagem provisória</figcaption>
+          </figure>
+          <h3 class="menu-title">Sobremesas</h3>
+          <ul class="menu-list">
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DA SOBREMESA]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DA SOBREMESA]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+            <li class="menu-item is-placeholder">
+              <div><p class="menu-item__name">[NOME DA SOBREMESA]</p><p class="menu-item__desc">[DESCRIÇÃO]</p></div>
+              <span class="menu-item__price">[PREÇO]</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="note">Preços e disponibilidade podem variar. Confirme pelo telefone <a href="tel:+555132098044">(51) 3209-8044</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. SERVIÇOS ===================== -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Serviços</p>
+          <h2 class="section-title">No balcão ou na sua casa</h2>
+        </header>
+
+        <div class="cards">
+          <article class="card">
+            <svg class="card__icon" aria-hidden="true"><use href="#i-cup"/></svg>
+            <h3>Refeição no local</h3>
+            <p>Venha almoçar, tomar um café ou escolher uma sobremesa com calma, no clima de casa de bairro.</p>
+            <a class="link-arrow" href="#horarios">Ver horários</a>
+          </article>
+          <article class="card">
+            <svg class="card__icon" aria-hidden="true"><use href="#i-bag"/></svg>
+            <h3>Entrega pelo iFood</h3>
+            <p>Peça o almoço, os lanches e as sobremesas sem sair de casa.</p>
+            <!-- [LINK DO IFOOD] preencha "ifoodUrl" em js/main.js -->
+            <a class="link-arrow" href="#" data-ifood target="_blank" rel="noopener">Pedir no iFood</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. AVALIAÇÃO ===================== -->
+    <section class="section section--dark" id="avaliacao">
+      <div class="container rating">
+        <p class="kicker kicker--light">Avaliação no Google</p>
+        <p class="rating__score">4,6</p>
+        <div class="stars" role="img" aria-label="4,6 de 5 estrelas">
+          <span class="stars__fill" style="width: 92%">★★★★★</span>
+          <span class="stars__base">★★★★★</span>
+        </div>
+        <p class="rating__count">com base em 100 avaliações</p>
+        <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Bistr%C3%B4+e+Conveni%C3%AAncia+Zilio%2C+R.+Gen.+Couto+de+Magalh%C3%A3es%2C+547%2C+Porto+Alegre" target="_blank" rel="noopener">
+          Ver avaliações no Google
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== 6. HORÁRIOS E LOCALIZAÇÃO ===================== -->
+    <section class="section" id="horarios">
+      <div class="container split split--top">
+        <div>
+          <p class="kicker">Horários</p>
+          <h2 class="section-title">Quando estamos abertos</h2>
+
+          <!--
+            COMO EDITAR OS HORÁRIOS
+            Troque o texto entre <span> e, se mudar o horário, ajuste também os atributos
+            data-open / data-close (formato 24h, ex.: 09:00). Para dia fechado, deixe data-closed.
+            data-day: 0 = domingo, 1 = segunda ... 6 = sábado.
+          -->
+          <ul class="hours" data-hours>
+            <li data-day="1" data-open="09:00" data-close="19:30"><span>Segunda-feira</span><span>9h às 19h30</span></li>
+            <li data-day="2" data-open="09:00" data-close="19:30"><span>Terça-feira</span><span>9h às 19h30</span></li>
+            <li data-day="3" data-open="09:00" data-close="19:30"><span>Quarta-feira</span><span>9h às 19h30</span></li>
+            <li data-day="4" data-open="09:00" data-close="19:30"><span>Quinta-feira</span><span>9h às 19h30</span></li>
+            <li data-day="5" data-open="09:00" data-close="19:30"><span>Sexta-feira</span><span>9h às 19h30</span></li>
+            <li data-day="6" data-open="09:00" data-close="19:00"><span>Sábado</span><span>9h às 19h</span></li>
+            <li data-day="0" data-closed><span>Domingo</span><span>Fechado</span></li>
+          </ul>
+          <p class="note note--left">Feriados: <span class="placeholder">[ADICIONAR HORÁRIO DE FERIADOS]</span></p>
+
+          <h3 class="subhead">Endereço</h3>
+          <address class="address">
+            R. Gen. Couto de Magalhães, 547<br>
+            São João · Porto Alegre – RS<br>
+            CEP 90540-131
+          </address>
+          <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bistr%C3%B4+e+Conveni%C3%AAncia+Zilio%2C+R.+Gen.+Couto+de+Magalh%C3%A3es%2C+547+-+S%C3%A3o+Jo%C3%A3o%2C+Porto+Alegre+-+RS%2C+90540-131" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Como chegar
+          </a>
+        </div>
+
+        <div class="map">
+          <iframe
+            title="Mapa: Bistrô e Conveniência Zilio, R. Gen. Couto de Magalhães, 547, Porto Alegre"
+            src="https://www.google.com/maps?q=Bistr%C3%B4+e+Conveni%C3%AAncia+Zilio%2C+R.+Gen.+Couto+de+Magalh%C3%A3es%2C+547+-+S%C3%A3o+Jo%C3%A3o%2C+Porto+Alegre+-+RS%2C+90540-131&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. CONTATO ===================== -->
+    <section class="section section--paper" id="contato">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Contato</p>
+          <h2 class="section-title">Fale com a gente</h2>
+        </header>
+
+        <ul class="contact-grid">
+          <li>
+            <a class="contact" href="tel:+555132098044">
+              <svg class="contact__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span class="contact__label">Telefone</span>
+              <span class="contact__value">(51) 3209-8044</span>
+            </a>
+          </li>
+          <li>
+            <!-- [WHATSAPP] preencha "whatsappNumero" e "whatsappTexto" no início de js/main.js -->
+            <a class="contact is-placeholder" href="#" data-whatsapp target="_blank" rel="noopener">
+              <svg class="contact__icon" aria-hidden="true"><use href="#i-chat"/></svg>
+              <span class="contact__label">WhatsApp</span>
+              <span class="contact__value">[ADICIONAR WHATSAPP]</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact" href="https://www.instagram.com/bistro_zilio/" target="_blank" rel="noopener">
+              <svg class="contact__icon" aria-hidden="true"><use href="#i-insta"/></svg>
+              <span class="contact__label">Instagram</span>
+              <span class="contact__value">@bistro_zilio</span>
+            </a>
+          </li>
+          <li>
+            <!-- [LINK DO IFOOD] preencha "ifoodUrl" em js/main.js -->
+            <a class="contact is-placeholder" href="#" data-ifood target="_blank" rel="noopener">
+              <svg class="contact__icon" aria-hidden="true"><use href="#i-bag"/></svg>
+              <span class="contact__label">iFood</span>
+              <span class="contact__value">[LINK DO IFOOD]</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 8. RODAPÉ ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo logo--md" data-logo role="img" aria-label="Logo Bistrô & Conveniência Zilio">
+        <span class="logo__top">Bistrô</span>
+        <span class="logo__name">Zilio</span>
+        <span class="logo__bottom">&amp; Conveniência</span>
+        <span class="logo__since">Since 1980</span>
+      </div>
+      <div class="footer-info">
+        <p class="footer-since">Desde 1980</p>
+        <address>R. Gen. Couto de Magalhães, 547 – São João<br>Porto Alegre – RS, 90540-131</address>
+        <p><a href="tel:+555132098044">(51) 3209-8044</a></p>
+        <p><a href="https://www.instagram.com/bistro_zilio/" target="_blank" rel="noopener">@bistro_zilio</a></p>
+      </div>
+    </div>
+    <p class="footer-copy">© <span data-year>1980</span> Bistrô e Conveniência Zilio</p>
+  </footer>
+
+  <!-- Barra de ações fixa (aparece só no celular) -->
+  <nav class="action-bar" aria-label="Ações rápidas">
+    <a href="tel:+555132098044"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Ligar</span></a>
+    <a href="#" data-ifood target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span>iFood</span></a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bistr%C3%B4+e+Conveni%C3%AAncia+Zilio%2C+R.+Gen.+Couto+de+Magalh%C3%A3es%2C+547+-+S%C3%A3o+Jo%C3%A3o%2C+Porto+Alegre+-+RS%2C+90540-131" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Rota</span></a>
+  </nav>
+
+  <!-- Ícones (SVG em linha, sem bibliotecas externas) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></symbol>
+  </svg>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
