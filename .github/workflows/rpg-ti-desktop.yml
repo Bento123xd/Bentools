@@ -39,6 +39,39 @@ jobs:
       - run: npx electron-builder ${{ matrix.target }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      # Instala e abre o jogo de verdade antes de publicar. O app tem um modo de
+      # autoteste (MASMORRA_SMOKE): espera a tela de login, grava o resultado e fecha.
+      - name: Testar o .exe no Windows (instalar, abrir e desinstalar)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $setup = Get-ChildItem dist\*.exe | Select-Object -First 1
+          Write-Host "Instalador: $($setup.Name)"
+          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "O instalador terminou com código $($p.ExitCode)" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "Masmorra do Deploy.exe" | Select-Object -First 1
+          if (-not $exe) { throw "O jogo não foi encontrado depois da instalação" }
+          Write-Host "Instalado em $($exe.FullName)"
+          $saida = Join-Path $env:RUNNER_TEMP "smoke.txt"
+          $env:MASMORRA_SMOKE = $saida
+          $app = Start-Process $exe.FullName -Wait -PassThru
+          if (Test-Path $saida) { Get-Content $saida }
+          if ($app.ExitCode -ne 0) { throw "O jogo não abriu corretamente (código $($app.ExitCode))" }
+          $un = Get-ChildItem $exe.DirectoryName -Filter "Uninstall*.exe" | Select-Object -First 1
+          if ($un) { Start-Process $un.FullName -ArgumentList '/S' -Wait; Write-Host "Desinstalado" }
+
+      - name: Testar o .deb no Ubuntu (instalar com apt e abrir)
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb ./dist/*.deb
+          dpkg -s masmorra-do-deploy | grep -E "Status|Version"
+          MASMORRA_SMOKE="$RUNNER_TEMP/smoke.txt" timeout 120 xvfb-run -a masmorra-do-deploy
+          cat "$RUNNER_TEMP/smoke.txt"
+          sudo apt-get remove -y -qq masmorra-do-deploy
+
       - uses: actions/upload-artifact@v4
         with:
           name: instalador-${{ matrix.os }}
@@ -65,6 +98,9 @@ jobs:
           files: instaladores/*
           body: |
             RPG de cartas de TI: Infra, Dev e Redes, de Júnior a Tech Lead.
+            Inclui a DLC **Ringue da Matemática** (geometria espacial, 106 perguntas com resolução passo a passo).
+
+            Os dois instaladores foram instalados e abertos automaticamente no Windows e no Ubuntu antes desta publicação.
 
             **Linux (Debian, Ubuntu, Mint, 64 bits):** baixe o `.deb` e instale com
             `sudo apt install ./masmorra-do-deploy_*_amd64.deb`

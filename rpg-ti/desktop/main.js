@@ -173,7 +173,28 @@ function criarJanela() {
 
   win.once("ready-to-show", () => win.show());
   win.loadFile(path.join(RAIZ, "index.html"));
+  if (process.env.MASMORRA_SMOKE) autoTeste(win, process.env.MASMORRA_SMOKE);
   return win;
+}
+
+/* Autoteste usado no CI: abre o jogo, espera a tela de login aparecer (ou não),
+ * grava o resultado no arquivo indicado por MASMORRA_SMOKE e fecha o app. */
+function autoTeste(win, arquivo) {
+  const fim = (ok, msg) => {
+    try { fs.writeFileSync(arquivo, `${ok ? "SMOKE OK" : "SMOKE FALHOU"} ${msg}\n`); } catch (e) { /* sem arquivo, vale o código de saída */ }
+    app.exit(ok ? 0 : 1);
+  };
+  const limite = Date.now() + 30000;
+  win.webContents.once("did-finish-load", function verifica() {
+    win.webContents.executeJavaScript(
+      `(() => ({ login: !!document.querySelector("#authForm"), dlc: typeof document.title === "string" && document.documentElement.innerHTML.includes("Ringue"), fontes: document.fonts ? document.fonts.size : 0 }))()`
+    ).then((r) => {
+      if (r.login) return fim(true, JSON.stringify({ ...r, versao: app.getVersion() }));
+      if (Date.now() > limite) return fim(false, JSON.stringify(r));
+      setTimeout(verifica, 500);
+    }).catch((e) => fim(false, String(e)));
+  });
+  setTimeout(() => fim(false, "tempo esgotado"), 45000);
 }
 
 if (!app.requestSingleInstanceLock()) {
