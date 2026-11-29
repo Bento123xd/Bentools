@@ -1,7 +1,8 @@
 name: Masmorra do Deploy - instaladores
 
-# Gera o .deb (Linux) e o .exe (Windows) do jogo em rpg-ti/.
-# Ao enviar uma tag rpg-ti-vX.Y.Z, publica os dois arquivos numa Release.
+# Gera o .deb (Linux) e o .exe (Windows) do jogo em rpg-ti/, instala e abre
+# cada um num sistema de verdade e, numa tag rpg-ti-vX.Y.Z, publica os dois
+# arquivos na Release. Se algum teste falhar, nada é publicado.
 on:
   push:
     tags:
@@ -11,23 +12,12 @@ on:
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: rpg-ti
-
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            target: --linux deb
-            files: rpg-ti/dist/*.deb
-          - os: windows-latest
-            target: --win nsis
-            files: rpg-ti/dist/*.exe
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rpg-ti
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,57 +26,78 @@ jobs:
           cache: npm
           cache-dependency-path: rpg-ti/package-lock.json
       - run: npm ci
-      - run: npx electron-builder ${{ matrix.target }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis xvfb
+
+      - name: Gerar o .deb
+        run: npx electron-builder --linux deb
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-      # Instala e abre o jogo de verdade antes de publicar. O app tem um modo de
-      # autoteste (MASMORRA_SMOKE): espera a tela de login, grava o resultado e fecha.
-      - name: Testar o .exe no Windows (instalar, abrir e desinstalar)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        timeout-minutes: 10
-        run: |
-          $setup = Get-ChildItem dist\*.exe | Select-Object -First 1
-          Write-Host "Instalador: $($setup.Name)"
-          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "O instalador terminou com código $($p.ExitCode)" }
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "Masmorra do Deploy.exe" | Select-Object -First 1
-          if (-not $exe) { throw "O jogo não foi encontrado depois da instalação" }
-          Write-Host "Instalado em $($exe.FullName)"
-          $saida = Join-Path $env:RUNNER_TEMP "smoke.txt"
-          $env:MASMORRA_SMOKE = $saida
-          $app = Start-Process $exe.FullName -Wait -PassThru
-          if (Test-Path $saida) { Get-Content $saida }
-          if ($app.ExitCode -ne 0) { throw "O jogo não abriu corretamente (código $($app.ExitCode))" }
-          $un = Get-ChildItem $exe.DirectoryName -Filter "Uninstall*.exe" | Select-Object -First 1
-          if ($un) { Start-Process $un.FullName -ArgumentList '/S' -Wait; Write-Host "Desinstalado" }
 
-      - name: Testar o .deb no Ubuntu (instalar com apt e abrir)
-        if: runner.os == 'Linux'
+      # O mesmo instalador NSIS usado localmente (desktop/windows/installer.nsi).
+      - name: Gerar o .exe
+        run: npm run dist:win-linux
+
+      # Instala com apt e abre como usuário comum, com o sandbox do Electron ligado.
+      # O app tem um modo de autoteste (MASMORRA_SMOKE): espera a tela de login,
+      # grava o resultado e fecha.
+      - name: Testar o .deb (instalar com apt e abrir)
         timeout-minutes: 10
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb ./dist/*.deb
+          sudo apt-get install -y -qq ./dist/*.deb
           dpkg -s masmorra-do-deploy | grep -E "Status|Version"
+          ls -l "/opt/Masmorra do Deploy/chrome-sandbox"
           MASMORRA_SMOKE="$RUNNER_TEMP/smoke.txt" timeout 120 xvfb-run -a masmorra-do-deploy
           cat "$RUNNER_TEMP/smoke.txt"
           sudo apt-get remove -y -qq masmorra-do-deploy
 
       - uses: actions/upload-artifact@v4
         with:
-          name: instalador-${{ matrix.os }}
-          path: ${{ matrix.files }}
+          name: instalador-linux
+          path: rpg-ti/dist/*.deb
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador-windows
+          path: rpg-ti/dist/Masmorra-do-Deploy-Setup-*.exe
+          if-no-files-found: error
+
+  testar-windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: instalador-windows
+          path: inst
+      - name: Testar o .exe (instalar, abrir e desinstalar)
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $setup = Get-ChildItem inst\*.exe | Select-Object -First 1
+          Write-Host "Instalador: $($setup.Name)"
+          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "O instalador terminou com código $($p.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA "Programs\Masmorra do Deploy\Masmorra do Deploy.exe"
+          if (-not (Test-Path $exe)) { throw "O jogo não foi encontrado em $exe" }
+          Write-Host "Instalado em $exe"
+          $atalho = Join-Path ([Environment]::GetFolderPath('Programs')) "Masmorra do Deploy.lnk"
+          Write-Host "Atalho no Menu Iniciar: $(Test-Path $atalho)"
+          $saida = Join-Path $env:RUNNER_TEMP "smoke.txt"
+          $env:MASMORRA_SMOKE = $saida
+          $app = Start-Process $exe -Wait -PassThru
+          if (Test-Path $saida) { Get-Content $saida }
+          if ($app.ExitCode -ne 0) { throw "O jogo não abriu corretamente (código $($app.ExitCode))" }
+          $un = Join-Path $env:LOCALAPPDATA "Programs\Masmorra do Deploy\Desinstalar.exe"
+          $u = Start-Process $un -ArgumentList '/S' -Wait -PassThru
+          Start-Sleep -Seconds 5
+          Write-Host "Desinstalador: código $($u.ExitCode); jogo ainda presente: $(Test-Path $exe)"
 
   release:
     if: startsWith(github.ref, 'refs/tags/rpg-ti-v')
-    needs: build
+    needs: [build, testar-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    defaults:
-      run:
-        working-directory: .
     steps:
       - uses: actions/download-artifact@v4
         with:

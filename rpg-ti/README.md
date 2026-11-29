@@ -9,7 +9,7 @@ Os instaladores ficam nas [Releases do repositório](https://github.com/Bento123
 - **Linux** (Debian, Ubuntu, Mint, 64 bits): `masmorra-do-deploy_<versão>_amd64.deb`
 
   ```bash
-  sudo apt install ./masmorra-do-deploy_1.2.0_amd64.deb
+  sudo apt install ./masmorra-do-deploy_1.2.1_amd64.deb
   ```
 
 - **Windows 10 e 11** (64 bits): `Masmorra-do-Deploy-Setup-<versão>.exe`. O instalador não tem assinatura digital; se o SmartScreen avisar, clique em “Mais informações” e “Executar assim mesmo”.
@@ -114,6 +114,12 @@ git push origin rpg-ti-v1.0.1
 ```
 
 Antes de criar a tag, atualize `version` em `package.json` e a constante `VERSAO` em `index.html` (usada nos botões de download da versão web).
+
+### Testes dos instaladores
+
+O app tem um modo de autoteste: com a variável `MASMORRA_SMOKE=<arquivo>`, ele abre o jogo, espera a tela de login, grava `SMOKE OK` ou `SMOKE FALHOU` no arquivo e fecha (código de saída 0 ou 1). O workflow do GitHub usa isso para instalar e abrir o `.deb` no Ubuntu (como usuário comum, com o sandbox ligado) e o `.exe` no Windows antes de publicar a release.
+
+O `.deb` usa um script de pós-instalação próprio (`desktop/linux/after-install.tpl`) que sempre deixa o `chrome-sandbox` com dono root e modo 4755. Sem isso, o jogo fechava ao abrir no Ubuntu 24.04 e no Linux Mint 22.
 
 ## Adicionar perguntas
 

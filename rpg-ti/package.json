@@ -1,7 +1,7 @@
 {
   "name": "masmorra-do-deploy",
   "productName": "Masmorra do Deploy",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "RPG de cartas de TI: Infra, Dev e Redes, de Júnior a Tech Lead.",
   "homepage": "https://github.com/bento123xd/bentools",
   "repository": {
@@ -33,7 +33,8 @@
     "files": [
       "index.html",
       "desktop/**/*",
-      "!desktop/windows/**"
+      "!desktop/windows/**",
+      "!desktop/linux/**"
     ],
     "directories": {
       "output": "dist",
@@ -50,7 +51,8 @@
       "executableName": "masmorra-do-deploy"
     },
     "deb": {
-      "artifactName": "masmorra-do-deploy_${version}_amd64.deb"
+      "artifactName": "masmorra-do-deploy_${version}_amd64.deb",
+      "afterInstall": "desktop/linux/after-install.tpl"
     },
     "win": {
       "target": [
