@@ -292,6 +292,16 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .err { color: var(--bad); font-size: 15px; min-height: 1.5em; }
 .form .btn { width: 100%; }
 .note { color: var(--muted); font-size: 14px; }
+/* aviso de atualização (só no app instalado) */
+.upd { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: min(360px, calc(100vw - 32px)); background: var(--panel-2); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--r); padding: 14px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 8px; }
+.upd[hidden] { display: none; }
+.upd b { font-family: var(--f-display); font-size: 16px; }
+.upd p { margin: 0; color: var(--muted); font-size: 14px; }
+.upd .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.upd .barra { height: 8px; border-radius: 4px; background: var(--led-off); overflow: hidden; }
+.upd .barra span { display: block; height: 100%; background: var(--gold); transition: width .2s; }
+.upd.erro { border-left-color: var(--bad); }
+.upd a { color: var(--fg); font-size: 14px; }
 
 /* perfil */
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
@@ -468,6 +478,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <div id="modal"></div>
+<aside class="upd" id="upd" hidden aria-live="polite"></aside>
 <script>
 (() => {
 "use strict";
@@ -1064,7 +1075,7 @@ const weakChip = (b) => b.fraco ? domChip(b.fraco, `Fraqueza: ${DOM[b.fraco].nom
 
 const nomeNivel = (c) => (c == null || c < 0) ? "Estagiário(a)" : NIVEIS[c].nome;
 const RELEASES = "https://github.com/Bento123xd/Bentools/releases";
-const VERSAO = "1.2.2";
+const VERSAO = "1.3.0";
 function vDownloads() {
   const base = `${RELEASES}/download/rpg-ti-v${VERSAO}`;
   return `
@@ -2233,6 +2244,43 @@ function matTecla(sim) {
   alvo.focus();
   alvo.setSelectionRange(a + sim.length, a + sim.length);
 }
+/* ================= atualização automática (app instalado) ================= */
+const UPD = IS_DESKTOP && window.masmorraDesktop.atualizacao;
+const $upd = document.getElementById("upd");
+function vUpd(e) {
+  const v = esc(e.versao || ""), pag = `<a href="${esc(e.pagina || RELEASES)}" target="_blank" rel="noopener">O que mudou</a>`;
+  const emJogo = S.screen === "battle" || S.screen === "mat-ring";
+  switch (e.fase) {
+    case "disponivel": return `<b>Nova versão ${v} disponível</b>
+      <p>Você está na ${esc(e.atual)}. A atualização é baixada e instalada sozinha, e o jogo reabre já atualizado.${emJogo ? " A partida em andamento será encerrada." : ""}</p>
+      <div class="row"><button class="btn small" data-upd="instalar">Atualizar agora</button><button class="btn ghost small" data-upd="adiar">Depois</button>${pag}</div>`;
+    case "baixando": return `<b>Baixando a versão ${v}…</b>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${e.pct || 0}"><span style="width:${e.pct || 0}%"></span></div><p>${e.pct || 0}%</p>`;
+    case "instalando": return `<b>Instalando a versão ${v}…</b>
+      <p>${e.senha ? "Digite a sua senha na janela do sistema para autorizar a instalação. O jogo reabre sozinho em seguida." : "O jogo vai fechar e reabrir sozinho já atualizado."}</p>`;
+    case "erro": return `<b>Não foi possível atualizar</b>
+      <p>Motivo: ${esc(e.erro || "erro desconhecido")}. Suas contas e recordes não foram afetados.</p>
+      <div class="row"><button class="btn small" data-upd="instalar">Tentar de novo</button><button class="btn ghost small" data-upd="adiar">Fechar</button>${pag}</div>`;
+    default: return "";
+  }
+}
+function mostrarUpd(e) {
+  const html = e && vUpd(e);
+  $upd.hidden = !html;
+  $upd.classList.toggle("erro", !!e && e.fase === "erro");
+  if (html) $upd.innerHTML = html;
+}
+if (UPD) {
+  UPD.aoMudar(mostrarUpd);
+  UPD.estado().then(mostrarUpd);
+  $upd.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-upd]");
+    if (!b || b.disabled) return;
+    b.disabled = true;
+    UPD[b.dataset.upd]().then(mostrarUpd);
+  });
+}
+
 let matUltimoCampo = null;
 document.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches("#matForm input")) matUltimoCampo = e.target; });
 

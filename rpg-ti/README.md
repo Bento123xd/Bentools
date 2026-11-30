@@ -9,18 +9,28 @@ Os instaladores ficam nas [Releases do repositório](https://github.com/Bento123
 - **Linux** (Debian, Ubuntu, Mint, 64 bits): `masmorra-do-deploy_<versão>_amd64.deb`
 
   ```bash
-  sudo apt install ./masmorra-do-deploy_1.2.2_amd64.deb
+  sudo apt install ./masmorra-do-deploy_1.3.0_amd64.deb
   ```
 
 - **Windows 10 e 11** (64 bits): `Masmorra-do-Deploy-Setup-<versão>.exe`. O instalador não tem assinatura digital; se o SmartScreen avisar, clique em “Mais informações” e “Executar assim mesmo”.
 
 Também dá para jogar no navegador abrindo `index.html`.
 
+### Atualização automática
+
+A partir da versão 1.3.0, o app instalado procura versões novas nas Releases ao abrir e a cada 6 horas (só com internet). Quando sai uma, aparece um aviso no canto da tela e uma notificação do sistema. Ao clicar em **Atualizar agora**:
+
+1. o instalador da sua plataforma é baixado e conferido (tamanho e SHA-256 publicados pelo GitHub);
+2. no **Windows**, ele roda em modo silencioso (`/S /ABRIR`), instala por cima e reabre o jogo;
+3. no **Linux**, o `pkexec` abre a janela de senha do sistema, o `apt` instala o `.deb` e o jogo reabre.
+
+Contas e recordes são mantidos. Só entram na conta releases com tag `rpg-ti-vX.Y.Z` que já tenham o instalador anexado (o workflow anexa depois que os testes passam). Quem tem uma versão anterior à 1.3.0 precisa instalar a 1.3.0 manualmente uma vez.
+
 ## Contas e login
 
 - É preciso criar uma conta (usuário e senha) para jogar. Cada conta guarda recorde, partidas, vitórias e as últimas 20 partidas, e a tela inicial mostra o ranking das contas.
 - As contas são **locais**: não há servidor.
-  - No app para computador, ficam em `contas.json` na pasta de dados do app (`~/.config/Masmorra do Deploy/` no Linux, `%APPDATA%\Masmorra do Deploy\` no Windows), com permissão só para o seu usuário.
+  - No app para computador, ficam em `contas.json` na pasta de dados do app (`~/.config/masmorra-do-deploy/` no Linux, `%APPDATA%\Masmorra do Deploy\` no Windows), com permissão só para o seu usuário.
   - No navegador, ficam no armazenamento local do site.
 - A senha nunca é gravada: o app guarda um sal aleatório e o hash da senha (scrypt no computador, PBKDF2-SHA256 com 150 mil iterações no navegador). Tentativas erradas esperam 0,6 s antes de responder.
 - “Manter conectado” lembra a sessão naquele computador ou navegador. Sem essa opção, é preciso entrar de novo ao reabrir o jogo.
@@ -119,7 +129,9 @@ Antes de criar a tag, atualize `version` em `package.json` e a constante `VERSAO
 
 O app tem um modo de autoteste: com a variável `MASMORRA_SMOKE=<arquivo>`, ele abre o jogo, espera a tela de login, grava `SMOKE OK` ou `SMOKE FALHOU` no arquivo e fecha (código de saída 0 ou 1). O workflow do GitHub usa isso para instalar e abrir o `.deb` no Ubuntu (como usuário comum, com o sandbox ligado) e o `.exe` no Windows antes de publicar a release.
 
-O `.deb` usa um script de pós-instalação próprio (`desktop/linux/after-install.tpl`) que sempre deixa o `chrome-sandbox` com dono root e modo 4755. Sem isso, o jogo fechava ao abrir no Ubuntu 24.04 e no Linux Mint 22.
+No Windows, o workflow também roda `Setup.exe /S /ABRIR` por cima da instalação e confere que o jogo reabre, que é o caminho usado pela atualização automática.
+
+O `.deb` usa um script de pós-instalação próprio (`desktop/linux/after-install.tpl`) que sempre deixa o `chrome-sandbox` com dono root e modo 4755. Sem isso, o jogo fechava ao abrir no Ubuntu 24.04 e no Linux Mint 22. Pelo mesmo motivo o `.deb` instala em `/opt/masmorra-do-deploy` (sem espaços no caminho), gerado com `npm run dist:linux`.
 
 ## Adicionar perguntas
 

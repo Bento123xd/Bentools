@@ -90,6 +90,14 @@ Section "Instalar"
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   IntFmt $0 "0x%08X" $0
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" "$0"
+
+  ; Atualização automática: o jogo roda "Setup.exe /S /ABRIR" e fecha;
+  ; ao terminar, o instalador reabre o jogo já atualizado.
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/ABRIR" $R1
+  IfErrors +2
+    Exec '"$INSTDIR\${EXE}"'
 SectionEnd
 
 Section "Uninstall"

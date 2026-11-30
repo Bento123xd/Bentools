@@ -1,9 +1,11 @@
 "use strict";
 
-const { app, BrowserWindow, ipcMain, shell, Menu } = require("electron");
+const { app, BrowserWindow, ipcMain, shell, Menu, Notification, net } = require("electron");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 const crypto = require("crypto");
+const { spawn } = require("child_process");
 
 /* ================= contas locais =================
  * As contas ficam em <userData>/contas.json, só neste computador.
@@ -136,6 +138,155 @@ for (const [nome, fn] of Object.entries(api)) {
   });
 }
 
+/* ================= atualização automática =================
+ * Consulta as releases rpg-ti-vX.Y.Z do GitHub. Se houver versão nova, o jogo
+ * mostra um aviso; ao clicar em "Atualizar agora" o instalador é baixado,
+ * conferido (tamanho e SHA-256) e executado:
+ *   Windows: o instalador roda em modo silencioso e reabre o jogo (/ABRIR).
+ *   Linux (.deb): pkexec pede a senha do usuário e o apt instala o pacote;
+ *                 depois o jogo reabre sozinho.
+ */
+const REPO = "Bento123xd/Bentools";
+const API_RELEASES = process.env.MASMORRA_RELEASES_API || `https://api.github.com/repos/${REPO}/releases?per_page=30`;
+const PAGINA_RELEASES = `https://github.com/${REPO}/releases`;
+const INTERVALO_CHECAGEM = 6 * 60 * 60 * 1000;
+
+let upd = { fase: "nada" }; // nada | disponivel | baixando | instalando | erro
+let novaRelease = null;
+let janela = null;
+let avisouVersao = null;
+
+const numeros = (v) => String(v).replace(/^v/, "").split(".").map((n) => parseInt(n, 10) || 0);
+function maisNova(a, b) {
+  const x = numeros(a), y = numeros(b);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
+
+// Onde o jogo foi instalado define qual arquivo baixar. Rodando com "npm start"
+// (sem instalar) não há atualização.
+function alvoDaPlataforma() {
+  if (!app.isPackaged) return null;
+  if (process.platform === "win32") return { re: /^Masmorra-do-Deploy-Setup-[\d.]+\.exe$/, ext: ".exe" };
+  if (process.platform === "linux" && process.execPath.startsWith("/opt/") && process.arch === "x64")
+    return { re: /^masmorra-do-deploy_[\d.]+_amd64\.deb$/, ext: ".deb" };
+  return null;
+}
+
+function mudar(novo) {
+  upd = { ...novo, atual: app.getVersion(), pagina: novaRelease ? novaRelease.pagina : PAGINA_RELEASES };
+  if (janela && !janela.isDestroyed()) janela.webContents.send("upd:estado", upd);
+}
+
+async function procurarAtualizacao() {
+  const alvo = alvoDaPlataforma();
+  if (!alvo || ["baixando", "instalando"].includes(upd.fase)) return upd;
+  try {
+    const r = await net.fetch(API_RELEASES, { headers: { Accept: "application/vnd.github+json", "User-Agent": "masmorra-do-deploy" } });
+    if (!r.ok) throw new Error(`GitHub respondeu ${r.status}`);
+    const lista = await r.json();
+    let melhor = null;
+    for (const rel of Array.isArray(lista) ? lista : []) {
+      const m = /^rpg-ti-v(\d+\.\d+\.\d+)$/.exec(rel.tag_name || "");
+      if (!m || rel.draft || rel.prerelease) continue;
+      const arq = (rel.assets || []).find((a) => alvo.re.test(a.name));
+      if (!arq) continue; // release ainda sem instalador (o CI anexa depois dos testes)
+      if (!melhor || maisNova(m[1], melhor.versao))
+        melhor = { versao: m[1], pagina: rel.html_url, nome: arq.name, url: arq.browser_download_url, tamanho: arq.size, digest: arq.digest || null };
+    }
+    if (melhor && maisNova(melhor.versao, app.getVersion())) {
+      novaRelease = melhor;
+      if (!(["adiada", "erro"].includes(upd.fase) && upd.versao === melhor.versao)) mudar({ fase: "disponivel", versao: melhor.versao });
+      if (avisouVersao !== melhor.versao && Notification.isSupported()) {
+        avisouVersao = melhor.versao;
+        const n = new Notification({ title: "Masmorra do Deploy", body: `A versão ${melhor.versao} está disponível. Clique para abrir o jogo e atualizar.`, icon: path.join(__dirname, "icon.png") });
+        n.on("click", () => { if (janela && !janela.isDestroyed()) { if (janela.isMinimized()) janela.restore(); janela.show(); janela.focus(); } });
+        n.show();
+      }
+    }
+  } catch (e) { /* sem internet ou GitHub fora do ar: tenta de novo mais tarde */ }
+  return upd;
+}
+
+async function baixar(rel, destino) {
+  const r = await net.fetch(rel.url, { headers: { "User-Agent": "masmorra-do-deploy" } });
+  if (!r.ok || !r.body) throw new Error(`o download falhou (código ${r.status})`);
+  const total = rel.tamanho || Number(r.headers.get("content-length")) || 0;
+  const hash = crypto.createHash("sha256");
+  const out = fs.createWriteStream(destino, { mode: 0o644 });
+  const leitor = r.body.getReader();
+  let feito = 0, ultimo = -1;
+  try {
+    for (;;) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      const pedaco = Buffer.from(value);
+      hash.update(pedaco);
+      feito += pedaco.length;
+      if (!out.write(pedaco)) await new Promise((ok) => out.once("drain", ok));
+      const pct = total ? Math.floor((feito / total) * 100) : 0;
+      if (pct !== ultimo) { ultimo = pct; mudar({ fase: "baixando", versao: rel.versao, pct }); }
+    }
+  } finally {
+    await new Promise((ok) => out.end(ok));
+  }
+  if (rel.tamanho && feito !== rel.tamanho) throw new Error("o arquivo baixado está incompleto");
+  if (rel.digest && rel.digest.startsWith("sha256:") && rel.digest.slice(7) !== hash.digest("hex"))
+    throw new Error("o arquivo baixado não confere com o publicado");
+}
+
+function executar(cmd, args) {
+  return new Promise((ok) => {
+    let saida = "";
+    const p = spawn(cmd, args, { stdio: ["ignore", "pipe", "pipe"] });
+    p.stdout.on("data", (d) => { saida += d; });
+    p.stderr.on("data", (d) => { saida += d; });
+    p.on("error", (e) => ok({ codigo: -1, saida: String(e) }));
+    p.on("close", (codigo) => ok({ codigo, saida }));
+  });
+}
+
+async function instalarAtualizacao() {
+  const rel = novaRelease;
+  if (!rel || !["disponivel", "erro"].includes(upd.fase)) return upd;
+  const alvo = alvoDaPlataforma();
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "masmorra-atualizacao-"));
+  fs.chmodSync(pasta, 0o755);
+  const arquivo = path.join(pasta, rel.nome);
+  try {
+    mudar({ fase: "baixando", versao: rel.versao, pct: 0 });
+    await baixar(rel, arquivo);
+    if (alvo.ext === ".exe") {
+      mudar({ fase: "instalando", versao: rel.versao });
+      // O instalador fecha o jogo, instala por cima e reabre (/ABRIR).
+      spawn(arquivo, ["/S", "/ABRIR"], { detached: true, stdio: "ignore" }).unref();
+      setTimeout(() => app.exit(0), 1500);
+      return upd;
+    }
+    mudar({ fase: "instalando", versao: rel.versao, senha: true });
+    const r = await executar("pkexec", ["apt-get", "install", "-y", "--allow-downgrades", arquivo]);
+    fs.rmSync(pasta, { recursive: true, force: true });
+    if (r.codigo === 0) {
+      app.relaunch();
+      app.exit(0);
+      return upd;
+    }
+    const naoAutorizou = r.codigo === 126 || r.codigo === 127;
+    throw new Error(r.codigo === -1 ? "o pkexec não foi encontrado neste sistema"
+      : naoAutorizou ? "a instalação não foi autorizada (a janela de senha foi fechada ou não abriu)"
+      : "o apt não conseguiu instalar o pacote");
+  } catch (e) {
+    fs.rmSync(pasta, { recursive: true, force: true });
+    mudar({ fase: "erro", versao: rel.versao, erro: e.message || String(e) });
+  }
+  return upd;
+}
+
+ipcMain.handle("upd:estado", () => ({ ...upd, atual: app.getVersion() }));
+ipcMain.handle("upd:procurar", () => procurarAtualizacao());
+ipcMain.handle("upd:instalar", () => instalarAtualizacao());
+ipcMain.handle("upd:adiar", () => { if (upd.fase === "disponivel" || upd.fase === "erro") mudar({ fase: "adiada", versao: upd.versao }); return upd; });
+
 /* ================= janela ================= */
 const RAIZ = path.join(__dirname, "..");
 
@@ -173,7 +324,12 @@ function criarJanela() {
 
   win.once("ready-to-show", () => win.show());
   win.loadFile(path.join(RAIZ, "index.html"));
+  janela = win;
   if (process.env.MASMORRA_SMOKE) autoTeste(win, process.env.MASMORRA_SMOKE);
+  else win.webContents.once("did-finish-load", () => {
+    setTimeout(procurarAtualizacao, 3000);
+    setInterval(procurarAtualizacao, INTERVALO_CHECAGEM);
+  });
   return win;
 }
 
