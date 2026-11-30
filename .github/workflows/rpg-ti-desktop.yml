@@ -29,7 +29,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis xvfb
 
       - name: Gerar o .deb
-        run: npx electron-builder --linux deb
+        run: npm run dist:linux
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
@@ -45,7 +45,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq ./dist/*.deb
           dpkg -s masmorra-do-deploy | grep -E "Status|Version"
-          ls -l "/opt/Masmorra do Deploy/chrome-sandbox"
+          ls -l /opt/masmorra-do-deploy/chrome-sandbox
           MASMORRA_SMOKE="$RUNNER_TEMP/smoke.txt" timeout 120 xvfb-run -a masmorra-do-deploy
           cat "$RUNNER_TEMP/smoke.txt"
           sudo apt-get remove -y -qq masmorra-do-deploy

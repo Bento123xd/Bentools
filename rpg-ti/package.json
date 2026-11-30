@@ -1,7 +1,7 @@
 {
   "name": "masmorra-do-deploy",
   "productName": "Masmorra do Deploy",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "RPG de cartas de TI: Infra, Dev e Redes, de Júnior a Tech Lead.",
   "homepage": "https://github.com/bento123xd/bentools",
   "repository": {
@@ -17,7 +17,7 @@
   "main": "desktop/main.js",
   "scripts": {
     "start": "electron .",
-    "dist:linux": "electron-builder --linux deb",
+    "dist:linux": "electron-builder --linux deb -c.productName=masmorra-do-deploy",
     "dist:win": "electron-builder --win nsis",
     "dist:win-linux": "bash desktop/windows/build.sh"
   },
@@ -48,7 +48,10 @@
       "icon": "desktop/icon.png",
       "synopsis": "RPG de cartas sobre Infra, Dev e Redes",
       "maintainer": "bento123xd <bento123xd@users.noreply.github.com>",
-      "executableName": "masmorra-do-deploy"
+      "executableName": "masmorra-do-deploy",
+      "desktop": {
+        "Name": "Masmorra do Deploy"
+      }
     },
     "deb": {
       "artifactName": "masmorra-do-deploy_${version}_amd64.deb",
