@@ -49,14 +49,15 @@ Contas e recordes são mantidos. Só entram na conta releases com tag `rpg-ti-vX
   - Melhorias: Certificações (+1 de dano por área) e Servidor Redundante (+1 de uptime máximo).
 - No fim, a tela de resultado mostra o acerto por área e revisa as perguntas que você errou.
 
-## Evento semanal: Ringue da Matemática
+## Evento semanal: o Ringue (Matemática e Botânica)
 
-O Ringue da Matemática é um **evento semanal**: toda segunda-feira, às 00:00 de Brasília, começa um evento com outra matéria. As matérias seguem a ordem de `EVENTOS` em `index.html`, em rodízio a partir de `EV_INICIO` (segunda, 30/11/2026):
+O Ringue é um **evento semanal**: toda segunda-feira, às 00:00 de Brasília, começa um evento com outra matéria. As matérias seguem a ordem de `EVENTOS` em `index.html`, em rodízio a partir de `EV_INICIO` (segunda, 30/11/2026):
 
-| Semana | Matéria | Níveis | Perguntas |
-|---|---|---|---|
-| 1ª, 3ª, 5ª… | Polinômios (Listas 1, 2 e 3) | conceitos; divisão; raízes e equações; relações de Girard | 117 |
-| 2ª, 4ª, 6ª… | Geometria espacial (lista de 100 questões + extras) | posição; perpendicularismo e distâncias; poliedros; corpos redondos | 106 |
+| Semana | Ringue | Matéria | Níveis | Perguntas |
+|---|---|---|---|---|
+| 1ª, 4ª, 7ª… (começa em 30/11/2026) | Ringue da Botânica | Briófitas e Pteridófitas | só o Nível 1 por enquanto | 31 |
+| 2ª, 5ª, 8ª… | Ringue da Matemática | Geometria espacial (lista de 100 questões + extras) | posição; perpendicularismo e distâncias; poliedros; corpos redondos | 106 |
+| 3ª, 6ª, 9ª… | Ringue da Matemática | Polinômios (Listas 1, 2 e 3) | conceitos; divisão; raízes e equações; relações de Girard | 117 |
 
 Para incluir uma matéria nova, crie os arrays de níveis e perguntas no mesmo formato e acrescente uma entrada em `EVENTOS`.
 
@@ -67,7 +68,8 @@ Para incluir uma matéria nova, crie os arrays de níveis e perguntas no mesmo f
 - O golpe nº k da sequência vale `força ^ expoente`, com força `1 + 0.1·(k − 1)` e expoente `1.001 · 1.1^(k − 1)`: o expoente começa em 1.001 e a cada acerto seguido soma 1/10 dele mesmo. Errar volta ao golpe 1. Com 20 acertos seguidos o boneco cai (dano acumulado 1358). Para ajustar a curva, mude `MAT_FORCA_PASSO`, `MAT_EXP_INICIAL` e `MAT_EXP_SOMA`.
 - Pontos por acerto: `10 × golpe × nível + dano causado`. O nocaute dá bônus de 250 × nível. Depois do nocaute dá para continuar respondendo as perguntas que faltam (sem dano, só pontos).
 - Respostas digitadas usam ponto como separador decimal (a vírgula também é aceita). O leitor entende frações (`3/4`), raízes (`6√3`), complexos (`3-i`), π (`36π`), unidades no fim (`5 cm³`) e um `x =` no começo.
-- As perguntas ficam em `POL_RAW` e `GEO_RAW`, no formato `{ l, q, s: [passos], o: [...], ow: [...] }` (marcar) ou `{ l, q, s, f: [...], lab?, set? }` (digitar).
+- As perguntas ficam em `BOT_RAW`, `GEO_RAW` e `POL_RAW`, no formato `{ l, q, s: [passos], o: [...], ow: [...] }` (marcar), `{ l, q, s, f: [...], lab?, set? }` (digitar um número) ou `{ l, q, s, t: [...] }` (escrever um nome). Nas de escrever, a comparação ignora maiúsculas, acentos, artigos (o, a, os, as) e o “s” do plural; liste em `t` os sinônimos aceitos (ex.: `["cápsula", "esporângio"]`).
+- Um evento pode ter de 1 a 4 níveis: a Botânica tem só o Nível 1 (Briófitas e Pteridófitas), e os próximos níveis entram como novos itens em `BOT_NIVEIS` e perguntas com `l: 1`, `l: 2`…
 
 ## Hospedagem (Vercel) e banco (Supabase)
 

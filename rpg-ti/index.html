@@ -357,7 +357,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .hand .card .skill { font-size: 16px; }
 }
 
-/* Evento semanal: Ringue da Matemática */
+/* Evento semanal: Ringue (Matemática ou Botânica) */
 :root { --burlap: #c9a46b; --burlap-2: #b38d55; --burlap-dark: #6f5230; --straw: #ecd27a; --leather: #4a3020; --glove: #d9434f; --glove-dark: #9a2833; --dlc: #c7a8ff; }
 .dlc-tag { display: inline-block; font-family: var(--f-display); font-weight: 800; font-size: 11px; letter-spacing: .08em; padding: 1px 7px; border-radius: 5px; background: var(--dlc); color: #1a1230; margin-right: 6px; vertical-align: 1px; }
 .dlc-banner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; border-color: var(--dlc); background: linear-gradient(120deg, rgba(199,168,255,.10), transparent 60%), var(--panel); }
@@ -427,6 +427,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .ans.bad input { border-color: var(--bad); }
 .set-note { font-size: 13px; color: var(--paper-muted); margin-top: -4px; }
 .keys { display: flex; gap: 6px; flex-wrap: wrap; }
+.keys[hidden] { display: none; }
 .key { min-width: 44px; height: 40px; border-radius: 8px; border: 1px solid #c9bda3; background: var(--paper-2); color: var(--paper-ink); font: 700 18px var(--f-mono); }
 .key:active { transform: translateY(1px); }
 .mat-q .err { color: #b8404a; }
@@ -1518,7 +1519,7 @@ function vEnd() {
   </section>` : ""}`;
 }
 
-/* ================= evento semanal: Ringue da Matemática =================
+/* ================= evento semanal: Ringue (Matemática ou Botânica) =================
  * Treino sem relógio contra um boneco de palha (saco de pancadas) com 1000 de vida.
  * Cada acerto é um soco. Golpe nº k da sequência: dano = força^expoente, com
  *   força    = 1 + 0.1·(k − 1)            → o 1º golpe é 1^1.001 = 1
@@ -2186,17 +2187,131 @@ const GEO_RAW = [
     s: ["Cada plano tangente deixa cada esfera de um lado: para cada esfera há 2 escolhas de lado.", "Com 3 esferas, são 2³ = 8 combinações de lados.", "Em posição favorável (esferas afastadas), cada combinação dá um plano tangente: no máximo 8."] }
 ];
 
+const BOT_NIVEIS = [
+  {
+    nome: "Nível 1", cor: "#8fcf8a", tema: "Briófitas e Pteridófitas",
+    txt: "Plantas sem sementes: musgos, hepáticas e antóceros (avasculares) e samambaias, avencas, cavalinhas e licopódios (vasculares).",
+    fonte: "Botânica",
+    resumo: [
+      "Briófitas (musgos, hepáticas e antóceros) são avasculares: não têm xilema nem floema. A água passa de célula em célula, por isso são pequenas e vivem em lugares úmidos e sombreados.",
+      "Briófitas não têm raiz, caule e folha verdadeiros: têm rizoides (fixação), cauloide e filoides.",
+      "Pteridófitas (samambaias, avencas, cavalinhas, licopódios e selaginelas) são as primeiras plantas vasculares: têm xilema e floema, raiz, caule e folhas verdadeiros, mas ainda não têm sementes nem flores.",
+      "Os dois grupos têm alternância de gerações: o esporófito (2n) faz meiose e forma esporos (n); o esporo germina num gametófito (n), que forma gametas por mitose; os gametas se unem e o zigoto (2n) forma um novo esporófito.",
+      "Nas briófitas a fase duradoura é o gametófito; o esporófito (haste + cápsula) cresce sobre ele e depende dele. Nas pteridófitas a fase duradoura é o esporófito (a samambaia), e o gametófito é o prótalo, pequeno e passageiro.",
+      "Nos dois grupos o anterozoide é flagelado e nada até a oosfera: a fecundação depende de água líquida.",
+      "Samambaias: esporângios agrupados em soros na face inferior das folhas, folhas jovens enroladas (báculos) e caule geralmente subterrâneo (rizoma).",
+      "Importância: briófitas são pioneiras na sucessão ecológica e formam turfeiras (Sphagnum); florestas de pteridófitas gigantes do Carbonífero deram origem ao carvão mineral."
+    ]
+  }
+];
+
+/* Mesmo formato dos outros eventos, mais um tipo: t: [respostas aceitas] → escrever um nome.
+ * A comparação ignora maiúsculas, acentos, artigos e o "s" do plural. */
+const BOT_RAW = [
+  /* ---------- Briófitas ---------- */
+  { l: 0, q: "Qual destas plantas é uma briófita?", o: ["Musgo", "Samambaia", "Pinheiro", "Feijão"],
+    ow: [null, "A samambaia é uma pteridófita: tem vasos condutores (xilema e floema).", "O pinheiro é uma gimnosperma: tem vasos e sementes, mas não tem frutos.", "O feijão é uma angiosperma: tem flores, frutos e sementes."],
+    s: ["Briófitas são as plantas mais simples: pequenas, sem vasos condutores e sem sementes.", "O grupo reúne musgos, hepáticas e antóceros.", "Resposta: musgo."] },
+  { l: 0, q: "O que as briófitas NÃO possuem?", o: ["Vasos condutores de seiva (xilema e floema)", "Clorofila e fotossíntese", "Células com parede celular", "Reprodução sexuada"],
+    ow: [null, "Briófitas são verdes e fazem fotossíntese, como todas as plantas.", "Todas as plantas têm parede celular de celulose, inclusive as briófitas.", "Briófitas têm reprodução sexuada, com anterozoides e oosferas."],
+    s: ["O que define as briófitas é a ausência de tecidos condutores: são avasculares.", "Clorofila, parede de celulose e reprodução sexuada elas têm, como as outras plantas.", "Resposta: vasos condutores (xilema e floema)."] },
+  { l: 0, q: "As briófitas não têm raízes verdadeiras. Como se chamam os filamentos que fixam o musgo ao substrato?", t: ["rizoides", "rizoide"],
+    s: ["Raiz verdadeira tem tecidos condutores, e as briófitas não têm vasos.", "No lugar dela, filamentos simples prendem a planta ao solo, à rocha ou ao tronco: os rizoides.", "Resposta: rizoides."] },
+  { l: 0, q: "Por que as briófitas são plantas pequenas, de poucos centímetros?", o: ["Sem vasos condutores, a água passa de célula em célula por difusão, um transporte lento e de curto alcance", "Porque vivem só na sombra e não conseguem fazer fotossíntese suficiente", "Porque são plantas jovens, que ainda não terminaram de crescer", "Porque o esporófito impede o crescimento do gametófito"],
+    ow: [null, "Elas fazem fotossíntese normalmente; preferir lugares úmidos e sombreados tem a ver com a falta de água, não de luz.", "Mesmo adultas continuam pequenas: o limite é estrutural, não a idade.", "O esporófito vive sobre o gametófito e depende dele, mas não é ele que limita o tamanho da planta."],
+    s: ["Para crescer em altura, a planta precisa levar água do solo até o topo.", "Sem xilema, a água se move de célula em célula (difusão e osmose), o que só funciona em distâncias curtas.", "Por isso as briófitas ficam com poucos centímetros e vivem coladas a superfícies úmidas."] },
+  { l: 0, q: "Quais são os três grupos de briófitas?", o: ["Musgos, hepáticas e antóceros", "Musgos, samambaias e avencas", "Hepáticas, cavalinhas e licopódios", "Algas, liquens e musgos"],
+    ow: [null, "Samambaias e avencas são pteridófitas, não briófitas.", "Cavalinhas e licopódios são pteridófitas (vasculares).", "Algas não são plantas terrestres, e líquen é uma associação entre fungo e alga."],
+    s: ["As briófitas se dividem em musgos (os mais conhecidos), hepáticas (como a Marchantia, de corpo achatado) e antóceros (esporófito em forma de chifre).", "Resposta: musgos, hepáticas e antóceros."] },
+  { l: 0, q: "Por que musgos e samambaias dependem de água líquida para a reprodução sexuada?", o: ["O anterozoide é flagelado e precisa nadar até a oosfera", "Os esporos só germinam quando ficam submersos", "A água da chuva leva o pólen até a flor", "O zigoto precisa ficar debaixo d'água para não secar"],
+    ow: [null, "Os esporos são espalhados pelo vento e germinam em solo úmido; não precisam ficar submersos.", "Briófitas e pteridófitas não têm pólen nem flores.", "O zigoto fica protegido dentro do arquegônio, no gametófito; não precisa estar submerso."],
+    s: ["O gameta masculino (anterozoide) tem flagelos e se desloca nadando.", "Ele precisa de uma película de água (chuva, orvalho) para chegar ao arquegônio, onde está a oosfera.", "Por isso os dois grupos vivem, em geral, em ambientes úmidos."] },
+  { l: 0, q: "No ciclo de vida do musgo, qual é a fase duradoura e mais visível, a \"plantinha verde\"?", o: ["O gametófito, haploide (n)", "O esporófito, diploide (2n)", "O protonema, diploide (2n)", "O zigoto, haploide (n)"],
+    ow: [null, "O esporófito do musgo é só a haste com a cápsula, que cresce sobre o gametófito e dura pouco.", "O protonema é uma fase jovem do gametófito, portanto haploide (n), e não é a fase duradoura.", "O zigoto é diploide (2n): vem da união de dois gametas n."],
+    s: ["Nas briófitas a fase dominante é a sexuada: o gametófito, haploide.", "O tapete verde de musgo é formado por gametófitos.", "Resposta: o gametófito (n)."] },
+  { l: 0, q: "Ao germinar, o esporo do musgo forma primeiro um filamento verde e ramificado, parecido com uma alga. Qual é o nome dessa estrutura?", t: ["protonema"],
+    s: ["O esporo (n) germina e forma um filamento de células, o protonema.", "Do protonema brotam os gametófitos adultos, com cauloide, filoides e rizoides.", "Resposta: protonema."] },
+  { l: 0, q: "Sobre o esporófito do musgo, é correto afirmar:", o: ["Cresce sobre o gametófito feminino e depende dele para se nutrir", "É a fase de vida livre e mais duradoura do ciclo", "Forma gametas por meiose dentro da cápsula", "É haploide e forma os esporos por mitose"],
+    ow: [null, "Nos musgos a fase de vida livre e duradoura é o gametófito.", "A cápsula forma esporos, não gametas; os gametas se formam no gametófito.", "O esporófito é diploide (2n) e forma os esporos por meiose."],
+    s: ["Depois da fecundação, o zigoto se desenvolve sobre o gametófito feminino.", "O esporófito (haste + cápsula) tem pouca clorofila e recebe água e nutrientes do gametófito.", "Na cápsula ocorre a meiose, que forma os esporos."] },
+  { l: 0, q: "Na ponta do esporófito do musgo fica a estrutura onde, por meiose, se formam os esporos. Qual é o nome dela?", t: ["cápsula", "esporângio"],
+    s: ["O esporófito do musgo é uma haste (seta) com uma cápsula na ponta.", "A cápsula é o esporângio: dentro dela as células-mãe sofrem meiose e formam os esporos.", "Resposta: cápsula (esporângio)."] },
+  { l: 0, q: "Uma célula-mãe de esporos sofre meiose na cápsula de um musgo. Quantos esporos ela forma?", f: ["4"],
+    s: ["A meiose tem duas divisões seguidas.", "Uma célula diploide dá origem a 4 células haploides.", "Cada uma é um esporo: 4 esporos."] },
+  { l: 0, q: "As células do gametófito de um musgo têm 12 cromossomos (n = 12). Quantos cromossomos tem cada célula do esporófito?", f: ["24"],
+    s: ["O gametófito é haploide: n = 12.", "O esporófito nasce do zigoto, que une dois gametas de 12 cromossomos.", "2n = 2 · 12 = 24 cromossomos."] },
+  { l: 0, q: "Qual a importância das briófitas na sucessão ecológica?", o: ["São pioneiras: colonizam rochas nuas e ajudam a formar o solo", "São as últimas a chegar, quando a floresta já está madura", "Impedem o crescimento de outras plantas liberando toxinas", "Servem principalmente de alimento para grandes herbívoros"],
+    ow: [null, "As espécies da comunidade clímax são árvores e outras plantas maiores; as briófitas estão entre as primeiras.", "Ao contrário: o pouco solo e a umidade que elas acumulam facilitam a chegada de outras plantas.", "Poucos animais grandes se alimentam de musgos; o papel ecológico principal é outro."],
+    s: ["Junto com os liquens, as briófitas se instalam em rochas e solos pobres.", "Elas retêm água e matéria orgânica, que, ao se decompor, forma uma camada de solo.", "Isso prepara o ambiente para plantas maiores: são espécies pioneiras."] },
+  { l: 0, q: "Qual é o gênero de musgo que forma as turfeiras e é usado na jardinagem por reter muita água?", t: ["sphagnum", "esfagno"],
+    s: ["O Sphagnum (esfagno) tem células mortas que armazenam muita água.", "Acumulado por séculos em brejos, forma a turfa, usada como combustível e substrato.", "Resposta: Sphagnum."] },
+  { l: 0, q: "A hepática Marchantia se reproduz assexuadamente por propágulos (gemas). Onde eles se formam?", o: ["Em estruturas em forma de taça no talo, os conceptáculos", "Em soros na face inferior das folhas", "Em cones no alto do caule", "Dentro da cápsula do esporófito"],
+    ow: [null, "Soros são grupos de esporângios das samambaias.", "Cones (estróbilos) aparecem em gimnospermas, cavalinhas e licopódios, não em hepáticas.", "Na cápsula se formam esporos por meiose; propágulos são assexuados e se formam no gametófito."],
+    s: ["O talo achatado da Marchantia tem pequenas taças, os conceptáculos.", "Dentro deles ficam os propágulos, espalhados pelas gotas de chuva.", "Cada propágulo origina um novo gametófito idêntico: reprodução assexuada."] },
+
+  /* ---------- Pteridófitas ---------- */
+  { l: 0, q: "Qual destas plantas é uma pteridófita?", o: ["Avenca", "Musgo", "Araucária", "Orquídea"],
+    ow: [null, "O musgo é uma briófita (sem vasos).", "A araucária é uma gimnosperma: tem sementes, mas não frutos.", "A orquídea é uma angiosperma: tem flores e frutos."],
+    s: ["Pteridófitas são plantas vasculares sem sementes.", "Exemplos: samambaias, avencas, cavalinhas, licopódios e selaginelas.", "Resposta: avenca."] },
+  { l: 0, q: "Qual novidade evolutiva as pteridófitas têm e as briófitas não?", o: ["Tecidos condutores (xilema e floema)", "Sementes", "Flores e frutos", "Grão de pólen"],
+    ow: [null, "Sementes aparecem só nas gimnospermas e angiospermas.", "Flores e frutos são exclusivos das angiospermas.", "O grão de pólen surge com as gimnospermas."],
+    s: ["As pteridófitas foram as primeiras plantas vasculares.", "O xilema leva água e sais; o floema leva a seiva com açúcares.", "Com isso surgem raiz, caule e folhas verdadeiros e a planta pode crescer bem mais."] },
+  { l: 0, q: "Nas folhas férteis da samambaia aparecem pontinhos marrons na face de baixo, que reúnem esporângios. Como se chamam?", t: ["soros", "soro"],
+    s: ["Os esporângios das samambaias ficam agrupados na face inferior das folhas.", "Cada grupo é um soro, às vezes coberto por uma membrana, o indúsio.", "Resposta: soros."] },
+  { l: 0, q: "Nas pteridófitas, qual é a fase duradoura e dominante do ciclo de vida?", o: ["O esporófito, diploide (2n)", "O gametófito, haploide (n)", "O prótalo, diploide (2n)", "O esporo, diploide (2n)"],
+    ow: [null, "Esse é o caso das briófitas. Nas pteridófitas o gametófito é pequeno e dura pouco.", "O prótalo é o gametófito: haploide (n) e passageiro.", "O esporo vem da meiose, portanto é haploide (n)."],
+    s: ["A samambaia que conhecemos, com raiz, caule e folhas, é o esporófito (2n).", "O gametófito (prótalo) é pequeno e de vida curta.", "Resposta: o esporófito."] },
+  { l: 0, q: "O gametófito das samambaias é pequeno, verde, em forma de coração, e vive pouco tempo. Qual é o nome dele?", t: ["prótalo"],
+    s: ["O esporo (n) germina e forma uma lâmina verde, achatada e em forma de coração.", "Ela tem os anterídios e arquegônios: é o gametófito, chamado prótalo.", "Resposta: prótalo."] },
+  { l: 0, q: "As folhas jovens das samambaias nascem enroladas, como a ponta de um cajado. Como se chama essa folha jovem?", o: ["Báculo", "Soro", "Rizoide", "Indúsio"],
+    ow: [null, "Soro é o grupo de esporângios na face inferior da folha adulta.", "Rizoide é o filamento de fixação das briófitas.", "Indúsio é a membrana que cobre o soro."],
+    s: ["A folha jovem se desenrola à medida que cresce (prefoliação circinada).", "Enrolada, lembra um cajado de pastor: é o báculo.", "Resposta: báculo."] },
+  { l: 0, q: "Na maioria das samambaias o caule é subterrâneo e cresce paralelo ao solo. Esse tipo de caule é um:", o: ["Rizoma", "Tubérculo", "Bulbo", "Colmo"],
+    ow: [null, "Tubérculo é um caule subterrâneo que acumula reserva, como a batata-inglesa.", "Bulbo é um caule curto com folhas de reserva, como a cebola.", "Colmo é um caule aéreo com nós bem marcados, como o bambu."],
+    s: ["O caule da samambaia fica sob o solo, cresce na horizontal e emite folhas e raízes.", "Esse tipo de caule se chama rizoma.", "Resposta: rizoma."] },
+  { l: 0, q: "Equisetum é uma pteridófita de caule articulado, com nós e entrenós, rico em sílica. Qual é o seu nome popular?", t: ["cavalinha"],
+    s: ["Equisetum tem caule verde, com gomos, e folhas reduzidas em verticilos nos nós.", "É usada como planta medicinal e pela aspereza da sílica.", "Resposta: cavalinha."] },
+  { l: 0, q: "Na samambaia, onde ocorre a meiose?", o: ["Nos esporângios, formando os esporos (meiose espórica)", "No prótalo, formando os gametas", "No zigoto, logo depois da fecundação", "Nos báculos, durante o crescimento da folha"],
+    ow: [null, "O prótalo é haploide: forma os gametas por mitose.", "Meiose no zigoto (zigótica) acontece em muitas algas e fungos, não nas plantas.", "O crescimento da folha é feito por mitose."],
+    s: ["Nas plantas a meiose é espórica: ela forma esporos, não gametas.", "Nas samambaias isso acontece dentro dos esporângios, nos soros.", "Os gametas, depois, são formados por mitose no gametófito (prótalo)."] },
+  { l: 0, q: "As células das folhas de uma samambaia têm 2n = 40 cromossomos. Quantos cromossomos tem o anterozoide formado pelo prótalo?", f: ["20"],
+    s: ["A folha pertence ao esporófito: 2n = 40.", "No esporângio, a meiose forma esporos com n = 20.", "O esporo vira o prótalo (n = 20), que forma os gametas por mitose.", "O anterozoide tem 20 cromossomos."] },
+  { l: 0, q: "Qual é a sequência correta no ciclo da samambaia, começando pelo esporófito?", o: ["Esporófito → esporângio (meiose) → esporo → prótalo → gametas → zigoto", "Esporófito → prótalo → esporo → esporângio → gametas → zigoto", "Esporófito → gametas → esporo → prótalo → esporângio → zigoto", "Esporófito → esporo → esporângio (meiose) → gametas → prótalo → zigoto"],
+    ow: [null, "O prótalo nasce do esporo, então não pode vir antes dele.", "O esporófito não forma gametas: ele forma esporos.", "O esporo se forma dentro do esporângio, e os gametas são produzidos pelo prótalo."],
+    s: ["O esporófito (2n) tem soros com esporângios, onde a meiose forma esporos (n).", "O esporo germina e forma o prótalo (n), que produz anterozoides e oosferas.", "A fecundação, na água, forma o zigoto (2n), que cresce e vira um novo esporófito."] },
+  { l: 0, q: "Comparando os ciclos de musgo e samambaia, o que é verdadeiro?", o: ["Os dois alternam gerações, mas a fase dominante muda: gametófito no musgo, esporófito na samambaia", "Só a samambaia tem alternância de gerações; o musgo não tem", "Nos dois o esporófito vive preso ao gametófito a vida inteira", "Nos dois a fase dominante e duradoura é o esporófito"],
+    ow: [null, "O musgo também alterna gametófito e esporófito (ciclo haplodiplobionte).", "Isso só vale para o musgo; o esporófito da samambaia fica independente quando cresce.", "No musgo, a fase dominante é o gametófito."],
+    s: ["Todas as plantas têm alternância de gerações (metagênese).", "Nas briófitas domina o gametófito (n); o esporófito depende dele.", "Nas pteridófitas domina o esporófito (2n); o gametófito (prótalo) é pequeno e efêmero."] },
+  { l: 0, q: "A selaginela forma dois tipos de esporos: micrósporos, que originam gametófitos masculinos, e megásporos, que originam femininos. Como se chama essa condição?", o: ["Heterosporia", "Homosporia", "Partenogênese", "Isogamia"],
+    ow: [null, "Homosporia é formar um único tipo de esporo, como na maioria das samambaias.", "Partenogênese é o desenvolvimento de um embrião sem fecundação.", "Isogamia é a fecundação entre gametas iguais em forma e tamanho."],
+    s: ["Hetero = diferente: dois tipos de esporo, de tamanhos diferentes.", "Essa condição aparece em selaginelas e em algumas samambaias aquáticas, e antecipa o que acontece nas plantas com semente.", "Resposta: heterosporia."] },
+  { l: 0, q: "A Azolla é uma pteridófita aquática usada como adubo verde em plantações de arroz. Por quê?", o: ["Vive associada a cianobactérias que fixam o nitrogênio do ar", "Libera muito fósforo quando se decompõe na água", "Produz sementes que enriquecem o solo do arrozal", "Absorve metais pesados e corrige a acidez do solo"],
+    ow: [null, "O ganho principal é de nitrogênio, não de fósforo.", "Pteridófitas não têm sementes.", "O uso da Azolla no arroz vem da fixação de nitrogênio, não da correção do solo."],
+    s: ["Nas folhas da Azolla vivem cianobactérias (Anabaena) que transformam o N₂ do ar em compostos nitrogenados.", "Quando a Azolla morre e se decompõe, esse nitrogênio vai para a água e o solo do arrozal.", "Por isso ela funciona como adubo verde."] },
+  { l: 0, q: "Por que a extração do xaxim (samambaiaçu, Dicksonia sellowiana) foi proibida no Brasil?", o: ["É uma espécie ameaçada de extinção e de crescimento muito lento", "Porque o xaxim é venenoso para animais domésticos", "Porque transmite fungos às outras plantas do vaso", "Porque é uma espécie invasora que prejudica a Mata Atlântica"],
+    ow: [null, "A proibição não tem relação com toxicidade.", "Não é por transmitir doenças a outras plantas.", "O xaxim é nativo da Mata Atlântica, não invasor."],
+    s: ["O tronco fibroso do xaxim era muito usado para fazer vasos e substrato.", "A planta cresce poucos centímetros por ano, e a exploração reduziu muito as populações.", "Por isso ela entrou na lista de espécies ameaçadas e a extração foi proibida (Resolução CONAMA 278/2001)."] },
+  { l: 0, q: "O carvão mineral usado hoje se formou principalmente a partir de quê?", o: ["Florestas de pteridófitas gigantes do período Carbonífero", "Musgos das turfeiras atuais", "Algas marinhas do período Cambriano", "Gimnospermas do período Cretáceo"],
+    ow: [null, "A turfa atual é um estágio inicial; o carvão levou centenas de milhões de anos para se formar.", "O Cambriano é anterior à ocupação do ambiente terrestre pelas plantas, e algas originam sobretudo petróleo, não carvão.", "As grandes jazidas de carvão são do Carbonífero, bem antes do Cretáceo."],
+    s: ["No Carbonífero (cerca de 360 a 300 milhões de anos atrás) havia florestas de licopódios, cavalinhas e samambaias com vários metros de altura.", "Soterrados em pântanos, sem oxigênio, esses restos se transformaram em carvão sob pressão e calor.", "Resposta: pteridófitas gigantes do Carbonífero."] }
+];
+
 /* ================= evento semanal =================
- * O Ringue da Matemática é um evento semanal: cada semana tem uma matéria.
+ * O Ringue é um evento semanal: cada semana tem uma matéria (Matemática ou Botânica).
  * A semana vira na segunda-feira às 00:00 de Brasília (UTC−3) e as matérias
  * seguem a ordem de EVENTOS, em rodízio. Recordes e ranking valem por semana. */
+const MAT_RESPONDER = "As perguntas seguem a ordem da lista, da mais fácil para a mais difícil. Algumas são de marcar; a maioria pede a conta e a resposta digitada. Use <b>ponto</b> no lugar da vírgula decimal.";
 const EVENTOS = [
-  { id: "polinomios", materia: "Polinômios", niveis: POL_NIVEIS, raw: POL_RAW,
-    desc: "Polinômios em quatro níveis: conceitos, divisão, raízes e equações algébricas, e relações de Girard.",
-    exemplos: ["<code>0.5</code> ou <code>1/2</code>, <code>-10/3</code>", "<code>2√3</code>, <code>-1+√3</code>", "<code>3-i</code>, <code>2i</code>, <code>-1/2+√3/2i</code>"] },
-  { id: "geometria-espacial", materia: "Geometria espacial", niveis: GEO_NIVEIS, raw: GEO_RAW,
+  { id: "botanica", ringue: "Ringue da Botânica", materia: "Briófitas e Pteridófitas", niveis: BOT_NIVEIS, raw: BOT_RAW,
+    desc: "Botânica, Nível 1: briófitas (musgos, hepáticas e antóceros) e pteridófitas (samambaias, avencas, cavalinhas e licopódios).",
+    responder: "As perguntas seguem a ordem do nível, da mais fácil para a mais difícil. A maioria é de marcar; algumas pedem um número ou o nome de uma estrutura, digitado.",
+    exemplos: ["Nomes: <code>prótalo</code>, <code>soros</code> (maiúsculas, acentos e plural não importam)", "Números: <code>24</code>"] },
+  { id: "geometria-espacial", ringue: "Ringue da Matemática", materia: "Geometria espacial", niveis: GEO_NIVEIS, raw: GEO_RAW, responder: MAT_RESPONDER,
     desc: "Geometria espacial em quatro níveis: posição de retas e planos, perpendicularismo, poliedros e corpos redondos.",
-    exemplos: ["<code>2.5</code> ou <code>5/2</code>", "<code>6√3</code> ou <code>10.39</code>", "<code>36π</code>, <code>8√3/3</code> ou <code>113.1</code> (unidades como cm³ podem ficar de fora)"] }
+    exemplos: ["<code>2.5</code> ou <code>5/2</code>", "<code>6√3</code> ou <code>10.39</code>", "<code>36π</code>, <code>8√3/3</code> ou <code>113.1</code> (unidades como cm³ podem ficar de fora)"] },
+  { id: "polinomios", ringue: "Ringue da Matemática", materia: "Polinômios", niveis: POL_NIVEIS, raw: POL_RAW, responder: MAT_RESPONDER,
+    desc: "Polinômios em quatro níveis: conceitos, divisão, raízes e equações algébricas, e relações de Girard.",
+    exemplos: ["<code>0.5</code> ou <code>1/2</code>, <code>-10/3</code>", "<code>2√3</code>, <code>-1+√3</code>", "<code>3-i</code>, <code>2i</code>, <code>-1/2+√3/2i</code>"] }
 ];
 const SEMANA_MS = 7 * 24 * 3600 * 1000;
 const EV_INICIO = Date.UTC(2026, 10, 30, 3); /* segunda-feira, 30/11/2026, 00:00 em Brasília */
@@ -2209,7 +2324,14 @@ function semanaDoEvento(agora = Date.now()) {
 const EVENTO = semanaDoEvento();
 const MAT_NIVEIS = EVENTO.niveis;
 const MAT_RAW = EVENTO.raw;
-const MQ = MAT_RAW.map((r, id) => ({ id, ...r }));
+/* perguntas de escrever um nome (t) usam o mesmo formulário das de número, com um campo */
+const MQ = MAT_RAW.map((r, id) => ({ id, ...r, ...(r.t ? { f: [r.t[0]] } : {}) }));
+const matNormTexto = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, " ").replace(/\b(o|a|os|as|um|uma)\b/g, " ").replace(/\s+/g, " ").trim();
+function matTextoIgual(q, v) {
+  const d = matNormTexto(v), sing = (x) => x.replace(/s$/, "");
+  return !!d && q.t.some((t) => { const c = matNormTexto(t); return d === c || sing(d) === sing(c); });
+}
 
 /* ---------- leitor de respostas ----------
  * Aceita ponto ou vírgula como separador decimal, frações (3/4), raízes (2√7, √2/2),
@@ -2343,9 +2465,9 @@ async function matResponder(escolha) {
   } else {
     c.vals = escolha;
     if (escolha.some((v) => !String(v).trim())) { c.err = q.f.length > 1 ? "Preencha todos os campos." : "Digite uma resposta."; c.errAt = escolha.findIndex((v) => !String(v).trim()); render(); return; }
-    const ruim = escolha.findIndex((v) => !matLer(v));
+    const ruim = q.t ? -1 : escolha.findIndex((v) => !matLer(v));
     if (ruim >= 0) { c.err = `Não entendi “${escolha[ruim]}”. Escreva números como 1.5, 3/4, 6√3 ou 36π.`; c.errAt = ruim; render(); return; }
-    ok = matConfere(q, escolha);
+    ok = q.t ? matTextoIgual(q, escolha[0]) : matConfere(q, escolha);
   }
   c.err = ""; c.done = true; c.ok = ok;
   m.tries++;
@@ -2477,15 +2599,15 @@ function vMatBanner() {
     <div class="mini-bag" aria-hidden="true">${MAT_SACO}</div>
     <div class="dlc-txt">
       <span class="eyebrow"><span class="dlc-tag">Evento da semana</span> ${evPrazo()}</span>
-      <h2>Ringue da Matemática: ${esc(EVENTO.materia)}</h2>
+      <h2>${esc(EVENTO.ringue)}: ${esc(EVENTO.materia)}</h2>
       <p class="muted">${esc(EVENTO.desc)} Sem relógio e com a resolução completa de cada pergunta. Cada acerto é um soco, e a sequência de acertos faz o golpe crescer até o nocaute. Toda segunda-feira começa um evento com outra matéria.</p>
-      <div class="row"><button class="btn" data-act="mat-home">Entrar no ringue</button>${kos ? `<span class="chip">${kos} de 4 nocautes nesta semana</span>` : ""}</div>
+      <div class="row"><button class="btn" data-act="mat-home">Entrar no ringue</button>${kos ? `<span class="chip">${kos} de ${MAT_NIVEIS.length} ${MAT_NIVEIS.length === 1 ? "nocaute" : "nocautes"} nesta semana</span>` : ""}</div>
     </div>
   </section>`;
 }
 
 /* ---------- explicações ---------- */
-const matCerta = (q) => q.o ? mfmt(q.o[0])
+const matCerta = (q) => q.o ? mfmt(q.o[0]) : q.t ? esc(q.t.join(" ou "))
   : q.set ? `{ ${q.f.map(matMostra).join(" ; ")} }`
   : q.f.map((v, i) => `${q.lab ? esc(q.lab[i]) + " " : ""}${matMostra(v)}`).join(" · ");
 const matDada = (q, given) => q.o ? mfmt(given)
@@ -2525,7 +2647,7 @@ function vMatHome() {
   return `
   <section class="title">
     <span class="eyebrow"><span class="dlc-tag">Evento da semana</span> ${evPrazo()}</span>
-    <h1>Ringue da Matemática: <span>${esc(EVENTO.materia)}</span></h1>
+    <h1>${esc(EVENTO.ringue)}: <span>${esc(EVENTO.materia)}</span></h1>
     <p class="lead">${esc(EVENTO.desc)} Um boneco de palha com ${MAT_HP} de vida, pendurado como saco de pancadas: cada resposta certa é um soco. Não tem relógio, e toda pergunta, certa ou errada, mostra a resolução completa.</p>
   </section>
   <section class="mat-rules">
@@ -2537,7 +2659,7 @@ function vMatHome() {
     </div>
     <div class="panel">
       <h3>Como responder</h3>
-      <p class="muted">As perguntas seguem a ordem da lista, da mais fácil para a mais difícil. Algumas são de marcar; a maioria pede a conta e a resposta digitada. Use <b>ponto</b> no lugar da vírgula decimal.</p>
+      <p class="muted">${EVENTO.responder}</p>
       <ul class="exemplos">${EVENTO.exemplos.map((e) => `<li>${e}</li>`).join("")}</ul>
       <p class="muted">Pontos por acerto: 10 × golpe × nível, mais o dano causado. O nocaute dá bônus. Depois do nocaute você pode continuar estudando as perguntas que faltam.</p>
     </div>
@@ -2565,7 +2687,7 @@ function vMatIntro() {
   const i = S.lvl, n = MAT_NIVEIS[i], qt = MQ.filter((q) => q.l === i).length;
   return `
   <section class="title">
-    <span class="eyebrow"><span class="dlc-tag">Evento</span> ${esc(EVENTO.materia)} · ${esc(n.fonte)}</span>
+    <span class="eyebrow"><span class="dlc-tag">Evento</span> ${esc(EVENTO.ringue)} · ${esc(EVENTO.materia)}</span>
     <h1>${n.nome}: <span>${esc(n.tema)}</span></h1>
     <p class="lead">${esc(n.txt)} São ${qt} perguntas, da mais fácil para a mais difícil.</p>
   </section>
@@ -2609,12 +2731,12 @@ function vMatRing() {
           ${q.f.map((_, i) => {
             const rot = q.lab ? q.lab[i] : q.f.length > 1 ? `${i + 1}ª raiz` : "Resposta";
             return `<label class="ans${c.errAt === i && c.err ? " bad" : ""}"><span>${esc(rot)}</span>
-              <input name="r${i}" inputmode="text" spellcheck="false" autocapitalize="none" enterkeyhint="${i === q.f.length - 1 ? "done" : "next"}" value="${esc(c.vals[i] || "")}" ${c.done ? "disabled" : ""} placeholder="${i === 0 ? "ex.: 12 · 6√3 · 36π" : ""}"></label>`;
+              <input name="r${i}" inputmode="text" spellcheck="false" autocapitalize="none" enterkeyhint="${i === q.f.length - 1 ? "done" : "next"}" value="${esc(c.vals[i] || "")}" ${c.done ? "disabled" : ""} placeholder="${i === 0 ? (q.t ? "escreva o nome" : "ex.: 12 · 6√3 · 36π") : ""}"></label>`;
           }).join("")}
         </div>
         ${q.set ? `<p class="set-note">Em qualquer ordem.</p>` : ""}
         ${c.done ? "" : `
-        <div class="keys" aria-label="Símbolos">
+        <div class="keys" aria-label="Símbolos" ${q.t ? "hidden" : ""}>
           ${["π", "√", "/", "−", "."].map((s) => `<button type="button" class="key" data-act="mat-key" data-v="${s === "−" ? "-" : s}">${s}</button>`).join("")}
         </div>
         <p class="err" role="alert">${esc(c.err || "")}</p>
@@ -2627,7 +2749,7 @@ function vMatRing() {
     : c.lost ? `Errou · a sequência de ${c.lost} acabou` : "Errou";
   return `
   <header class="hud">
-    <div class="lvl"><span class="eyebrow"><span class="dlc-tag">Evento</span> ${esc(EVENTO.materia)} · ${esc(n.tema)}</span><h2>${n.nome}</h2></div>
+    <div class="lvl"><span class="eyebrow"><span class="dlc-tag">Evento</span> ${esc(EVENTO.ringue)} · ${esc(n.tema)}</span><h2>${n.nome}</h2></div>
     <div class="wallet"><span><b>${m.score}</b> pontos</span><span>Acertos ${m.hits}/${m.tries}</span><span>Maior sequência ${m.combo}</span></div>
   </header>
   <section class="ring" style="--dom:${n.cor}">
@@ -2640,7 +2762,7 @@ function vMatRing() {
       </div>
     </div>
     <div class="qbox mat-q${fx.modal ? " enter" : ""}" style="--dom:${n.cor}">
-      <div class="band"><span>Pergunta ${c.n} de ${m.total}</span><span>${q.o ? "Marque" : "Calcule e digite"}</span></div>
+      <div class="band"><span>Pergunta ${c.n} de ${m.total}</span><span>${q.o ? "Marque" : q.t ? "Escreva o nome" : "Calcule e digite"}</span></div>
       <div class="qbody">
         <h2 id="mqt">${mfmt(q.q)}</h2>
         ${corpo}
