@@ -30,7 +30,7 @@ Contas e recordes são mantidos. Só entram na conta releases com tag `rpg-ti-vX
 
 - É preciso criar uma conta (usuário e senha) para jogar. Cada conta guarda recorde, partidas, vitórias e as últimas 20 partidas, e a tela inicial mostra o ranking geral.
 - As contas ficam **na nuvem (Supabase)**: o mesmo usuário entra em qualquer navegador, na versão web hospedada na Vercel e no app para computador. O nome de usuário não diferencia maiúsculas de minúsculas.
-- O login usa o Supabase Auth. O jogo transforma o nome de usuário num e-mail interno (`j<hash do nome>@jogadores.masmorra.invalid`) que nunca recebe mensagens, e o jogador só vê usuário e senha. A senha é guardada pelo Supabase com bcrypt.
+- O login usa o Supabase Auth. O jogo transforma o nome de usuário num e-mail interno (`j<hash do nome>@jogadores.masmorra-do-deploy.vercel.app`) que nunca recebe mensagens (o projeto tem a confirmação de e-mail desligada), e o jogador só vê usuário e senha. A senha é guardada pelo Supabase com bcrypt.
 - O banco fica em `supabase/migrations/`. As tabelas (`perfis`, `partidas`, `evento_recordes`) têm RLS ligado e nenhum acesso direto: o jogo só chama funções do banco (`meu_perfil`, `salvar_partida`, `ranking_geral`, `salvar_evento`, `meus_recordes_evento`, `ranking_evento`), que validam os valores e só gravam na conta de quem está logado.
 - “Manter conectado” lembra a sessão naquele navegador ou computador. Sem essa opção, é preciso entrar de novo ao reabrir o jogo.
 - O jogo precisa de internet para entrar na conta e salvar resultados.
