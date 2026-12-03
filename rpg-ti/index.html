@@ -904,7 +904,7 @@ async function saveGame() {
   catch (e) { r = { ok: false, error: "Não foi possível salvar o resultado." }; }
   if (r.ok) { USER = r.user; S.newBest = r.newBest; S.saveError = ""; } else S.saveError = r.error;
   await refreshRanking();
-  if (S.screen === "end") render();
+  if (S.screen === "end" || S.screen === "start") render();
 }
 
 const lvl = () => NIVEIS[S.ch];
@@ -2813,7 +2813,7 @@ document.addEventListener("click", (e) => {
     case "buy": buy(v); break;
     case "promote": promote(); break;
     case "again": newGame(S.cls); break;
-    case "home": S = { screen: "start" }; render(); break;
+    case "home": S = { screen: "start" }; render(); refreshRanking().then(() => { if (S.screen === "start") render(); }); break;
     case "logout": logout(); break;
     case "mat-home": S = { screen: "mat-home" }; render(); evCarregar().then(() => { if (S.screen === "mat-home") render(); }); break;
     case "mat-go": S = { screen: "mat-intro", lvl: +v }; render(); break;
