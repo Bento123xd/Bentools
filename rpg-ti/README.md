@@ -9,12 +9,12 @@ Os instaladores ficam nas [Releases do repositório](https://github.com/Bento123
 - **Linux** (Debian, Ubuntu, Mint, 64 bits): `masmorra-do-deploy_<versão>_amd64.deb`
 
   ```bash
-  sudo apt install ./masmorra-do-deploy_1.3.0_amd64.deb
+  sudo apt install ./masmorra-do-deploy_1.4.0_amd64.deb
   ```
 
 - **Windows 10 e 11** (64 bits): `Masmorra-do-Deploy-Setup-<versão>.exe`. O instalador não tem assinatura digital; se o SmartScreen avisar, clique em “Mais informações” e “Executar assim mesmo”.
 
-Também dá para jogar no navegador abrindo `index.html`.
+A versão web fica hospedada na Vercel e usa a mesma conta do app.
 
 ### Atualização automática
 
@@ -28,60 +28,52 @@ Contas e recordes são mantidos. Só entram na conta releases com tag `rpg-ti-vX
 
 ## Contas e login
 
-- É preciso criar uma conta (usuário e senha) para jogar. Cada conta guarda recorde, partidas, vitórias e as últimas 20 partidas, e a tela inicial mostra o ranking das contas.
-- As contas são **locais**: não há servidor.
-  - No app para computador, ficam em `contas.json` na pasta de dados do app (`~/.config/masmorra-do-deploy/` no Linux, `%APPDATA%\Masmorra do Deploy\` no Windows), com permissão só para o seu usuário.
-  - No navegador, ficam no armazenamento local do site.
-- A senha nunca é gravada: o app guarda um sal aleatório e o hash da senha (scrypt no computador, PBKDF2-SHA256 com 150 mil iterações no navegador). Tentativas erradas esperam 0,6 s antes de responder.
-- “Manter conectado” lembra a sessão naquele computador ou navegador. Sem essa opção, é preciso entrar de novo ao reabrir o jogo.
+- É preciso criar uma conta (usuário e senha) para jogar. Cada conta guarda recorde, partidas, vitórias e as últimas 20 partidas, e a tela inicial mostra o ranking geral.
+- As contas ficam **na nuvem (Supabase)**: o mesmo usuário entra em qualquer navegador, na versão web hospedada na Vercel e no app para computador. O nome de usuário não diferencia maiúsculas de minúsculas.
+- O login usa o Supabase Auth. O jogo transforma o nome de usuário num e-mail interno (`j<hash do nome>@jogadores.masmorra.invalid`) que nunca recebe mensagens, e o jogador só vê usuário e senha. A senha é guardada pelo Supabase com bcrypt.
+- O banco fica em `supabase/migrations/`. As tabelas (`perfis`, `partidas`, `evento_recordes`) têm RLS ligado e nenhum acesso direto: o jogo só chama funções do banco (`meu_perfil`, `salvar_partida`, `ranking_geral`, `salvar_evento`, `meus_recordes_evento`, `ranking_evento`), que validam os valores e só gravam na conta de quem está logado.
+- “Manter conectado” lembra a sessão naquele navegador ou computador. Sem essa opção, é preciso entrar de novo ao reabrir o jogo.
+- O jogo precisa de internet para entrar na conta e salvar resultados.
 
 ## Como jogar
 
-- Escolha uma classe: ela dá +1 de dano nas cartas da sua área.
-- Cada carta mostra só a área e o dano, com um nome de ataque aleatório. A pergunta aparece quando você joga a carta.
+- Escolha uma classe: ela define o seu **caminho**. As cartas são desafios (“Desafio de Infra”, “Desafio de Dev”, “Desafio de Redes”), e no seu caminho 60% deles são da sua área: as áreas saem de um saco com 3 fichas da sua classe e 1 de cada outra área, reabastecido a cada 5 cartas. A classe também dá +1 de dano nos desafios da sua área.
+- A carta mostra só a área e o dano. A pergunta aparece quando você joga a carta.
 - Cada capítulo tem um chefe com uma área fraca (dano ×2). A cada nível o chefe tem mais vida, as perguntas ficam mais difíceis e o tempo por pergunta diminui (sem limite no Júnior, 45 s no Pleno, 35 s no Sênior e 30 s no Tech Lead). No Tech Lead, cada erro custa 2 de uptime.
+- Dentro de cada nível, as perguntas de cada área seguem a ordem do banco, da mais fácil para a mais difícil (o jogo sorteia entre as duas próximas ainda não vistas).
 - Nenhuma pergunta se repete na mesma jornada.
 - Entre os chefes há a **Loja do Plantão**, onde você gasta o XP ganho. Gastar não reduz a pontuação final.
   - Recuperação: Café (+1 uptime) e Restart Completo (uptime cheio).
-  - Cartas de suporte: Stack Overflow (corta 2 alternativas), Pato de Borracha (troca a pergunta) e Rollback (anula o próximo erro).
+  - Cartas de suporte: Stack Overflow (corta 2 alternativas), Pato de Borracha (troca a pergunta por outra da mesma área) e Rollback (anula o próximo erro).
   - Carta de ataque: Hotfix em Produção (4 de dano direto).
   - Melhorias: Certificações (+1 de dano por área) e Servidor Redundante (+1 de uptime máximo).
 - No fim, a tela de resultado mostra o acerto por área e revisa as perguntas que você errou.
 
-## DLC: Ringue da Matemática
+## Evento semanal: Ringue da Matemática
 
-Modo extra de estudo, aberto pela tela inicial, com 106 perguntas de **Geometria Espacial**. A base é a lista "Geometria Espacial · questões e gabarito" (100 questões), completada com exercícios de cálculo de áreas, volumes, Euler e diagonais, porque a lista é quase toda teórica. Em cada nível as perguntas seguem uma ordem fixa, da mais fácil para a mais difícil:
+O Ringue da Matemática é um **evento semanal**: toda segunda-feira, às 00:00 de Brasília, começa um evento com outra matéria. As matérias seguem a ordem de `EVENTOS` em `index.html`, em rodízio a partir de `EV_INICIO` (segunda, 30/11/2026):
 
-| Nível | Tema | Perguntas |
-|---|---|---|
-| Nível 1 | Geometria de posição: determinação de planos, posições de retas e planos, retas reversas | 26 |
-| Nível 2 | Perpendicularismo, diedros, projeções e distâncias | 29 |
-| Nível 3 | Poliedros: Euler, Platão, prismas, pirâmides, diagonais, áreas e volumes | 26 |
-| Nível 4 | Corpos redondos: cilindro, cone, esfera, sólidos inscritos e Arquimedes | 25 |
+| Semana | Matéria | Níveis | Perguntas |
+|---|---|---|---|
+| 1ª, 3ª, 5ª… | Polinômios (Listas 1, 2 e 3) | conceitos; divisão; raízes e equações; relações de Girard | 117 |
+| 2ª, 4ª, 6ª… | Geometria espacial (lista de 100 questões + extras) | posição; perpendicularismo e distâncias; poliedros; corpos redondos | 106 |
 
-Nem todas as 100 questões entraram: escolhi as mais claras para cada tema, sem as repetidas (13/50, 12/40, 39/52, 47/55, 41/70, 48/66, 01/97) e sem as que dependem de uma figura difícil de descrever. As que entraram citam o número de origem no enunciado. Ficaram de fora de propósito as de gabarito duvidoso ou errado: 04 (r pode estar contida em β), 07, 43 (o lugar geométrico correto são quatro retas, não um par de planos) e 95.
+Para incluir uma matéria nova, crie os arrays de níveis e perguntas no mesmo formato e acrescente uma entrada em `EVENTOS`.
 
-- Antes de cada nível aparece um resumo da matéria.
-- Toda pergunta, certa ou errada, mostra a resposta dada, a resposta certa e a resolução passo a passo. Nas de marcar, o jogo explica por que cada alternativa errada está errada.
-- No fim do nível há uma revisão completa: os erros aparecem abertos, os acertos podem ser abertos com um toque, e as perguntas não respondidas também trazem a resolução.
+- Os recordes (pontos, nocaute e maior sequência por nível) valem para a semana e ficam na conta, na nuvem.
+- **Ranking da semana:** soma do melhor resultado de cada jogador em cada nível. O ranking recomeça junto com o evento. O banco só aceita recordes da semana atual (com 2 horas de tolerância depois da virada).
+- Antes de cada nível aparece um resumo da matéria. Toda pergunta, certa ou errada, mostra a resposta dada, a certa e a resolução passo a passo. Nas de marcar, o jogo explica por que cada alternativa errada está errada. No fim do nível há uma revisão completa.
 - Não há limite de tempo. O alvo é um boneco de palha pendurado como saco de pancadas, com 1000 de vida. Cada acerto é um soco de boxe.
-- O golpe nº k da sequência vale `força ^ expoente`, com força `1 + 0.1·(k − 1)` e expoente `1.001 · 1.1^(k − 1)`: o expoente começa em 1.001 e a cada acerto seguido soma 1/10 dele mesmo. Errar volta ao golpe 1.
-
-  | Golpe | Dano | Total acumulado |
-  |---|---|---|
-  | 1º | 1 | 1 |
-  | 5º | 1.64 | 6.4 |
-  | 10º | 4.55 | 21.5 |
-  | 15º | 27.88 | 93.5 |
-  | 19º | 308.07 | 680.9 |
-  | 20º | 677.35 | 1358 (nocaute) |
-
-  Ou seja, 20 acertos seguidos derrubam o boneco. Para ajustar a curva, mude `MAT_FORCA_PASSO`, `MAT_EXP_INICIAL` e `MAT_EXP_SOMA` em `index.html`.
+- O golpe nº k da sequência vale `força ^ expoente`, com força `1 + 0.1·(k − 1)` e expoente `1.001 · 1.1^(k − 1)`: o expoente começa em 1.001 e a cada acerto seguido soma 1/10 dele mesmo. Errar volta ao golpe 1. Com 20 acertos seguidos o boneco cai (dano acumulado 1358). Para ajustar a curva, mude `MAT_FORCA_PASSO`, `MAT_EXP_INICIAL` e `MAT_EXP_SOMA`.
 - Pontos por acerto: `10 × golpe × nível + dano causado`. O nocaute dá bônus de 250 × nível. Depois do nocaute dá para continuar respondendo as perguntas que faltam (sem dano, só pontos).
-- Metade das perguntas é de marcar e metade pede a conta e a resposta digitada. Use ponto como separador decimal (a vírgula também é aceita). O leitor entende frações (`3/4`), raízes (`6√3`), π (`36π`, `π/3`, `9√3π`), unidades no fim (`5 cm³`) e um `x =` no começo. Decimais são aceitos com 2 casas (`113.1` para `36π`).
-- Os recordes da DLC (pontos, nocaute e maior sequência por nível) ficam salvos por conta no próprio aparelho.
-- As perguntas ficam em `MAT_RAW`, no formato `{ l, q, s: [passos], o: [...], ow: [...] }` (marcar) ou `{ l, q, s, f: [...], lab?, set? }` (digitar).
-- Os conteúdos anteriores da DLC (Números Complexos e Polinômios) estão no histórico do git.
+- Respostas digitadas usam ponto como separador decimal (a vírgula também é aceita). O leitor entende frações (`3/4`), raízes (`6√3`), complexos (`3-i`), π (`36π`), unidades no fim (`5 cm³`) e um `x =` no começo.
+- As perguntas ficam em `POL_RAW` e `GEO_RAW`, no formato `{ l, q, s: [passos], o: [...], ow: [...] }` (marcar) ou `{ l, q, s, f: [...], lab?, set? }` (digitar).
+
+## Hospedagem (Vercel) e banco (Supabase)
+
+- A versão web é só o `index.html` com o `vercel.json` (cabeçalhos de segurança e CSP liberando apenas o Supabase e o Google Fonts), publicada como site estático na Vercel.
+- O endereço do projeto Supabase e a chave pública (publishable/anon) ficam em `SUPABASE_URL` e `SUPABASE_KEY` no `index.html`. A chave pública pode ficar no código: quem protege os dados são o RLS e as funções do banco.
+- Para montar um projeto Supabase do zero: aplique `supabase/migrations/*.sql` e, em Authentication → Sign In / Providers → Email, desligue **Confirm email** (os e-mails internos não recebem mensagens).
 
 ## Desenvolvimento do app para computador
 
@@ -143,4 +135,4 @@ As perguntas ficam no array `RAW` em `index.html`, no formato:
 
 `nivel` vai de 0 (Júnior) a 3 (Tech Lead). A primeira alternativa é sempre a correta; a ordem é embaralhada no jogo. Escreva alternativas erradas plausíveis e de tamanho parecido com o da correta, para que o tamanho não entregue a resposta.
 
-São 96 perguntas (8 por área em cada nível).
+São 144 perguntas (12 por área em cada nível). Em cada nível e área, mantenha a ordem da mais fácil para a mais difícil: o jogo entrega as perguntas nessa ordem.

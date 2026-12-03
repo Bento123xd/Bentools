@@ -357,7 +357,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .hand .card .skill { font-size: 16px; }
 }
 
-/* DLC: Ringue da Matemática */
+/* Evento semanal: Ringue da Matemática */
 :root { --burlap: #c9a46b; --burlap-2: #b38d55; --burlap-dark: #6f5230; --straw: #ecd27a; --leather: #4a3020; --glove: #d9434f; --glove-dark: #9a2833; --dlc: #c7a8ff; }
 .dlc-tag { display: inline-block; font-family: var(--f-display); font-weight: 800; font-size: 11px; letter-spacing: .08em; padding: 1px 7px; border-radius: 5px; background: var(--dlc); color: #1a1230; margin-right: 6px; vertical-align: 1px; }
 .dlc-banner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; border-color: var(--dlc); background: linear-gradient(120deg, rgba(199,168,255,.10), transparent 60%), var(--panel); }
@@ -490,17 +490,17 @@ const DOM = {
   redes: { nome: "Redes", desc: "Protocolos, roteamento, DNS e segurança de rede." }
 };
 
-/* nomes de ataque: só sabor, nunca relacionados à resposta */
-const ATAQUES = {
-  infra: ["Martelo do Datacenter", "Escudo do Rack", "Investida do Plantão", "Golpe da Madrugada", "Muralha de Ferro", "Fúria do Operador", "Punho de Silício", "Lâmina Refrigerada"],
-  dev:   ["Feitiço Compilado", "Lança do Refactor", "Rajada de Código", "Bola de Fogo Assíncrona", "Runa Recursiva", "Grimório Antigo", "Raio da Sprint", "Golpe em Par"],
-  redes: ["Flecha Roteada", "Laço de Fibra", "Disparo de Longo Alcance", "Sinal Fantasma", "Emboscada no Backbone", "Eco Distante", "Trovão de Banda Larga", "Salto entre Saltos"]
-};
+/* caminho: a classe escolhida define a área da maioria das cartas.
+ * As áreas saem de um "saco" de 5 fichas embaralhadas: 3 da classe e 1 de cada
+ * outra área. Assim, a cada 5 cartas compradas, 3 são do caminho (60%). */
+const SACO_CAMINHO = 3;
+const PESO_CAMINHO = SACO_CAMINHO / (SACO_CAMINHO + 2);
+const nomeCarta = (dom) => `Desafio de ${DOM[dom].nome}`;
 
 const CLASSES = [
-  { id: "infra", nome: "Guarda da Infra",     txt: "Mantém os servidores de pé. +1 de dano com cartas de Infra." },
-  { id: "dev",   nome: "Arcanista do Código", txt: "Conjura features e caça bugs. +1 de dano com cartas de Dev." },
-  { id: "redes", nome: "Sentinela das Redes", txt: "Lê pacotes como quem lê runas. +1 de dano com cartas de Redes." }
+  { id: "infra", nome: "Guarda da Infra",     txt: "Mantém os servidores de pé: Linux, nuvem, containers e operação." },
+  { id: "dev",   nome: "Arcanista do Código", txt: "Conjura features e caça bugs: código, bancos de dados, APIs e arquitetura." },
+  { id: "redes", nome: "Sentinela das Redes", txt: "Lê pacotes como quem lê runas: protocolos, roteamento, DNS e segurança." }
 ];
 
 const NIVEIS = [
@@ -529,6 +529,10 @@ const RAW = [
   [0,"dev","Qual estrutura de dados segue a regra “último a entrar, primeiro a sair” (LIFO)?",["Pilha","Fila","Lista ligada","Árvore binária"],"A pilha (stack) é LIFO, como uma pilha de pratos. A fila é FIFO: o primeiro a entrar é o primeiro a sair."],
   [0,"dev","Qual comando do Git cria uma branch nova e já muda para ela?",["`git checkout -b nova`","`git branch nova`","`git merge nova`","`git init nova`"],"`git checkout -b` (ou `git switch -c`) cria e troca. `git branch nova` só cria, sem mudar de branch."],
   [0,"dev","Em HTML, qual tag cria um link clicável para outra página?",["`<a>`","`<link>`","`<href>`","`<nav>`"],"`<a href=\"...\">` cria o link. `<link>` serve para associar recursos como CSS; `href` é atributo, não tag."],
+  [0,"dev","Qual comando do Git mostra quais arquivos foram modificados e ainda não entraram em um commit?",["`git status`","`git log`","`git show`","`git clone`"],"`git status` lista arquivos modificados, preparados (staged) e não rastreados. `git log` mostra o histórico de commits."],
+  [0,"dev","Em Python, qual estrutura guarda pares de chave e valor?",["Dicionário (`dict`)","Lista (`list`)","Tupla (`tuple`)","Conjunto (`set`)"],"O `dict` mapeia chaves para valores, como `{\"nome\": \"Ana\"}`. Lista e tupla são sequências por posição, e o set guarda valores únicos sem chave."],
+  [0,"dev","Qual método HTTP é o mais usado para enviar os dados de um formulário que cria um registro novo?",["POST","GET","HEAD","OPTIONS"],"POST envia dados no corpo da requisição para criar um recurso. GET só busca, HEAD busca só os cabeçalhos e OPTIONS consulta o que o servidor aceita."],
+  [0,"dev","Um laço `for (let i = 0; i < 5; i++)` executa o corpo quantas vezes?",["5","4","6","Infinitas vezes"],"i assume 0, 1, 2, 3 e 4. Quando i chega a 5 a condição `i < 5` falha e o laço termina: são 5 execuções."],
   [0,"infra","Qual comando lista os arquivos de um diretório no Linux?",["`ls`","`cd`","`pwd`","`cat`"],"`ls` lista o conteúdo. `cd` muda de diretório, `pwd` mostra onde você está e `cat` exibe um arquivo."],
   [0,"infra","O que `chmod 755 script.sh` define?",["Dono com rwx; grupo e outros com r-x","Todos com rwx","Dono com rw-; os outros sem acesso","Apenas execução para todos"],"Cada dígito soma r=4, w=2, x=1. 7 = rwx para o dono; 5 = r-x para grupo e outros."],
   [0,"infra","Qual componente guarda dados temporários que se perdem ao desligar o computador?",["Memória RAM","SSD","Memória ROM","HD"],"A RAM é volátil: perde o conteúdo sem energia. SSD, HD e ROM mantêm os dados."],
@@ -537,6 +541,10 @@ const RAW = [
   [0,"infra","Qual comando mostra o espaço livre nos sistemas de arquivos montados?",["`df -h`","`du -sh`","`free -h`","`lsblk`"],"`df` mostra o espaço por sistema de arquivos. `du` mede o tamanho de diretórios, `free` mostra memória e `lsblk` lista discos."],
   [0,"infra","No Linux, qual é o usuário com poderes administrativos totais?",["root","admin","sudo","system"],"root é o superusuário (UID 0). `sudo` é o comando que executa algo como root, não um usuário."],
   [0,"infra","Qual comando procura um texto dentro do conteúdo de arquivos?",["`grep`","`find`","`touch`","`head`"],"`grep` busca padrões no conteúdo. `find` procura arquivos por nome, data ou tamanho."],
+  [0,"infra","Qual comando muda para outro diretório no terminal do Linux?",["`cd`","`pwd`","`mv`","`mkdir`"],"`cd` (change directory) troca o diretório atual. `pwd` mostra onde você está, `mv` move ou renomeia e `mkdir` cria diretórios."],
+  [0,"infra","Qual comando instala um pacote no Ubuntu ou no Debian?",["`sudo apt install nome`","`sudo yum install nome`","`sudo pip get nome`","`sudo dpkg --list nome`"],"O apt é o gerenciador de pacotes do Debian e do Ubuntu. O yum é do Red Hat/CentOS, o pip instala pacotes Python e `dpkg --list` só lista o que já está instalado."],
+  [0,"infra","Para que serve o comando `sudo`?",["Executar um comando com privilégios de outro usuário, normalmente o root","Trocar a senha do usuário atual","Desligar o sistema com segurança","Listar os usuários conectados ao servidor"],"`sudo` roda um comando como root (ou outro usuário) e registra quem fez o quê. Trocar senha é `passwd`, desligar é `shutdown` e `who` lista quem está conectado."],
+  [0,"infra","O que é um sistema operacional de 64 bits capaz de fazer que um de 32 bits não faz?",["Endereçar bem mais que 4 GB de RAM","Rodar programas com interface gráfica","Conectar à internet por Wi-Fi","Usar mais de um núcleo do processador"],"Com 32 bits, o espaço de endereços para em 2³² = 4 GB. Interface gráfica, Wi-Fi e vários núcleos existem nos dois."],
   [0,"redes","Qual protocolo o comando `ping` usa?",["ICMP","TCP","UDP","HTTP"],"`ping` envia ICMP Echo Request e espera Echo Reply. Não usa porta, por isso não é TCP nem UDP."],
   [0,"redes","Qual destes é um endereço IPv4 privado?",["192.168.1.10","8.8.8.8","200.160.2.3","1.1.1.1"],"As faixas privadas (RFC 1918) são 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."],
   [0,"redes","Qual é a porta padrão do HTTPS?",["443","80","22","21"],"443 é HTTPS. 80 é HTTP, 22 é SSH e 21 é FTP."],
@@ -545,6 +553,10 @@ const RAW = [
   [0,"redes","Qual equipamento interliga dispositivos da mesma rede local encaminhando quadros pelo endereço MAC?",["Switch","Roteador","Modem","Hub"],"O switch aprende os MACs de cada porta e encaminha só para o destino. O hub repete para todas as portas; o roteador liga redes diferentes."],
   [0,"redes","Quantos bits tem um endereço IPv4?",["32","64","128","48"],"IPv4 tem 32 bits (4 octetos). IPv6 tem 128 bits e um endereço MAC tem 48."],
   [0,"redes","No Windows, qual comando mostra a configuração de IP das interfaces de rede?",["`ipconfig`","`ifconfig`","`netstat`","`tracert`"],"`ipconfig` é do Windows. `ifconfig` é do Linux antigo (hoje `ip addr`). `tracert` mostra o caminho até um destino."],
+  [0,"redes","Qual a porta padrão do SSH?",["22","21","23","25"],"SSH usa a porta 22. A 21 é do FTP, a 23 do Telnet (sem criptografia) e a 25 do SMTP."],
+  [0,"redes","Qual é o endereço de loopback do IPv4, que aponta para a própria máquina?",["127.0.0.1","192.168.0.1","0.0.0.0","255.255.255.255"],"127.0.0.1 (localhost) sempre aponta para a própria máquina. 192.168.0.1 costuma ser o roteador, 0.0.0.0 significa “qualquer endereço” e 255.255.255.255 é broadcast."],
+  [0,"redes","Qual protocolo envia e-mails entre servidores de correio?",["SMTP","IMAP","POP3","SNMP"],"SMTP transporta o e-mail até o servidor de destino. IMAP e POP3 são usados para ler a caixa de entrada, e SNMP monitora equipamentos de rede."],
+  [0,"redes","O que é o gateway padrão configurado num computador?",["O roteador para onde vão os pacotes destinados a outras redes","O servidor que entrega endereços IP pelo DHCP","O servidor DNS que traduz os nomes","O switch onde o cabo de rede está ligado"],"Quando o destino está fora da rede local, o computador entrega o pacote ao gateway padrão, que é o roteador. DHCP e DNS são outros serviços, e o switch só encaminha dentro da LAN."],
 
   /* ================= PLENO ================= */
   [1,"dev","Qual método HTTP é idempotente e costuma substituir o recurso inteiro?",["PUT","POST","PATCH","DELETE"],"PUT substitui o recurso e pode ser repetido com o mesmo resultado. DELETE também é idempotente, mas remove em vez de substituir. PATCH faz atualização parcial."],
@@ -555,6 +567,10 @@ const RAW = [
   [1,"dev","Qual a complexidade de buscar um elemento por chave numa tabela hash, no caso médio?",["O(1)","O(log n)","O(n)","O(n log n)"],"No caso médio o hash leva direto ao bucket: O(1). No pior caso, com muitas colisões, pode chegar a O(n)."],
   [1,"dev","Numa API, qual a diferença entre autenticação e autorização?",["Autenticação confirma quem você é; autorização define o que você pode fazer","Autorização confirma quem você é; autenticação define o que você pode fazer","São sinônimos","Autorização acontece só no frontend"],"Primeiro o sistema verifica a identidade (login, token). Depois decide se essa identidade tem permissão para a ação (papéis, escopos)."],
   [1,"dev","Qual o risco de montar uma query SQL concatenando direto o texto digitado pelo usuário?",["SQL Injection; a correção é usar queries parametrizadas","Lentidão; a correção é guardar as consultas em cache","XSS; a correção é servir a aplicação só por HTTPS","Deadlock; a correção é abrir uma transação por consulta"],"Com concatenação, o usuário pode injetar comandos SQL. Parâmetros (prepared statements) separam dados de código."],
+  [1,"dev","Qual a diferença entre `==` e `===` em JavaScript?",["`===` compara valor e tipo sem conversão; `==` converte os tipos antes","`===` compara referências de objetos; `==` compara só números","`==` é mais rápido e por isso é recomendado em código de produção","Não há diferença: os dois operadores são apenas sinônimos"],"`\"1\" == 1` é true porque o `==` converte a string. `\"1\" === 1` é false porque os tipos são diferentes. Por isso o padrão é usar `===`."],
+  [1,"dev","Qual a principal vantagem de um índice numa coluna muito consultada?",["Acelerar buscas e filtros por essa coluna, ao custo de escrita mais lenta","Reduzir o espaço em disco ocupado pela tabela e pelos backups","Garantir que a coluna nunca receba valores nulos ou repetidos","Deixar inserções e atualizações mais rápidas na tabela"],"O índice evita varrer a tabela inteira, mas precisa ser atualizado a cada escrita e ocupa espaço. Unicidade e NOT NULL são restrições, não efeito do índice comum."],
+  [1,"dev","O que é uma race condition?",["O resultado depende da ordem em que threads ou processos acessam um recurso compartilhado","Duas threads esperando uma pela outra para sempre, sem progresso","Um laço que consome 100% da CPU por não ter condição de saída","Um teste que falha só no servidor de integração contínua"],"Na race condition, duas execuções leem e escrevem o mesmo dado sem sincronização e o resultado muda conforme a ordem. Esperar um pelo outro para sempre é deadlock."],
+  [1,"dev","Num teste unitário, para que servem mocks e stubs?",["Substituir dependências externas por versões controladas e isolar a unidade testada","Medir a cobertura de testes de cada arquivo do projeto","Gerar dados reais de produção para rodar os testes","Rodar os testes em paralelo e em menos tempo"],"Mock e stub imitam banco, API ou relógio, para o teste ser rápido, determinístico e testar só a lógica da unidade."],
   [1,"infra","Qual a diferença entre imagem e container no Docker?",["A imagem é o modelo imutável; o container é uma instância em execução dela","O container é o modelo imutável; a imagem é uma instância em execução dele","A imagem roda em produção; o container é usado apenas em desenvolvimento","A imagem é uma máquina virtual completa; o container é só o sistema de arquivos"],"A imagem é feita de camadas somente leitura. O container acrescenta uma camada gravável e um processo em execução."],
   [1,"infra","Em qual diretório ficam normalmente os logs do sistema no Linux?",["/var/log","/etc","/usr/bin","/proc"],"/var/log guarda logs (syslog, auth.log, nginx…). /etc guarda configurações, /usr/bin binários e /proc é um sistema de arquivos virtual do kernel."],
   [1,"infra","Qual nível de RAID espelha os mesmos dados em dois discos?",["RAID 1","RAID 0","RAID 5","RAID 6"],"RAID 1 é espelhamento. RAID 0 divide os dados sem redundância; RAID 5 e 6 usam paridade distribuída."],
@@ -563,6 +579,10 @@ const RAW = [
   [1,"infra","O que acontece com os dados gravados dentro de um container Docker, fora de um volume, quando ele é removido?",["Somem junto com o container; volumes existem para persistir dados","São gravados na imagem de origem e aparecem no próximo container","Vão para um volume anônimo do host e são reaproveitados depois","Ficam no cache do Docker até a próxima execução de `docker run`"],"A camada gravável morre com o container. Para persistir, use volumes ou bind mounts."],
   [1,"infra","Um servidor com 4 núcleos mostra load average 8. O que isso indica?",["Há mais processos querendo CPU (ou presos em I/O) do que núcleos disponíveis","A CPU está com 8% de uso médio, o que indica servidor quase ocioso","Há 8 GB de memória em uso, o dobro do recomendado para 4 núcleos","Há 8 processos zumbis aguardando o processo pai ler o código de saída"],"Load average conta processos executando ou esperando. No Linux inclui processos bloqueados em I/O. Acima do número de núcleos, há fila."],
   [1,"infra","Qual comando mostra as últimas linhas de um log e continua acompanhando novas entradas?",["`tail -f`","`head -n 50`","`cat -n`","`wc -l`"],"`tail -f` segue o arquivo em tempo real. Para logs do systemd, o equivalente é `journalctl -f`."],
+  [1,"infra","Qual a função de um Dockerfile?",["Descrever passo a passo como construir uma imagem","Listar os containers que estão rodando na máquina","Guardar as senhas e variáveis de ambiente do container","Configurar a rede entre os vários hosts do cluster"],"O Dockerfile tem as instruções (FROM, COPY, RUN, CMD…) que o `docker build` executa para gerar a imagem."],
+  [1,"infra","Para que serve a troca de chaves SSH em vez de senha no acesso a servidores?",["Autenticar com um par de chaves, que é mais seguro e permite desativar o login por senha","Criptografar os arquivos do servidor com a chave do usuário","Liberar o acesso de root sem precisar de sudo","Acelerar a conexão por usar compressão nos pacotes"],"A chave privada fica com você e a pública no `authorized_keys` do servidor. Não há senha para adivinhar por força bruta, e o login por senha pode ser desligado."],
+  [1,"infra","Qual comando mostra quais portas estão escutando no servidor Linux e qual processo usa cada uma?",["`ss -tulpn`","`ip route show`","`free -h`","`lsblk`"],"`ss -tulpn` lista sockets TCP e UDP em escuta com o processo dono. `ip route` mostra rotas, `free` mostra memória e `lsblk` lista discos."],
+  [1,"infra","Qual a diferença entre escalar vertical e horizontalmente?",["Vertical aumenta os recursos de uma máquina; horizontal adiciona mais máquinas","Vertical adiciona mais máquinas; horizontal aumenta CPU e memória de uma só","Vertical serve para bancos de dados; horizontal serve só para cache","Vertical é automático na nuvem; horizontal sempre exige parar o serviço"],"Escalar verticalmente (scale up) é dar mais CPU e RAM à mesma máquina, com um teto. Horizontalmente (scale out) é distribuir a carga entre várias instâncias."],
   [1,"redes","Quantos endereços de host utilizáveis tem uma rede /24?",["254","256","255","128"],"Um /24 tem 256 endereços. Tirando o endereço de rede e o de broadcast, sobram 254 para hosts."],
   [1,"redes","O que caracteriza o UDP em comparação ao TCP?",["Não garante entrega nem ordem, mas tem menos overhead","Usa o handshake de três vias antes de enviar dados","Retransmite pacotes perdidos, mas não garante a ordem","Garante a ordem dos pacotes, mas não a entrega deles"],"UDP não tem conexão nem retransmissão. Por isso é usado em DNS, VoIP, jogos e streaming."],
   [1,"redes","Em qual camada do modelo OSI atua um roteador?",["Camada 3 (Rede)","Camada 2 (Enlace)","Camada 4 (Transporte)","Camada 7 (Aplicação)"],"Roteadores encaminham pacotes por endereço IP, na camada 3. Switches comuns trabalham na camada 2, com endereços MAC."],
@@ -571,6 +591,10 @@ const RAW = [
   [1,"redes","Qual máscara decimal corresponde a um prefixo /26?",["255.255.255.192","255.255.255.224","255.255.255.128","255.255.255.240"],"/26 usa 2 bits do último octeto: 128 + 64 = 192. São 64 endereços por sub-rede, 62 utilizáveis."],
   [1,"redes","Para que serve o protocolo ARP?",["Descobrir o endereço MAC a partir de um IP na rede local","Descobrir o endereço IP a partir de um nome de domínio","Atribuir endereços IP automaticamente aos dispositivos","Escolher a melhor rota entre redes de destinos diferentes"],"Antes de enviar um quadro na LAN, o host pergunta “quem tem o IP X?” e guarda o MAC na tabela ARP."],
   [1,"redes","Qual registro DNS aponta um nome para um endereço IPv6?",["AAAA","A","CNAME","MX"],"A aponta para IPv4, AAAA para IPv6. CNAME é um apelido para outro nome e MX indica servidores de e-mail."],
+  [1,"redes","Qual a diferença entre hub e switch?",["O hub repete o sinal para todas as portas; o switch envia só para a porta do destino","O hub conecta redes diferentes; o switch conecta só computadores da mesma sala","O hub funciona com fibra óptica; o switch funciona apenas com cabo de cobre","O hub roteia pacotes por IP; o switch roteia pacotes pelo nome de domínio"],"O hub atua na camada 1 e cria um único domínio de colisão. O switch aprende os MACs e encaminha cada quadro só para a porta certa."],
+  [1,"redes","Em qual camada do modelo OSI atua o protocolo TCP?",["Camada 4 (Transporte)","Camada 3 (Rede)","Camada 2 (Enlace)","Camada 7 (Aplicação)"],"TCP e UDP são da camada de transporte: portas, segmentação e controle de entrega. O IP é da camada 3."],
+  [1,"redes","Quais são as três etapas do handshake de abertura de uma conexão TCP?",["SYN, SYN-ACK, ACK","SYN, ACK, FIN","HELLO, KEY, DONE","REQUEST, REPLY, CLOSE"],"O cliente envia SYN, o servidor responde SYN-ACK e o cliente confirma com ACK. FIN é usado para encerrar a conexão."],
+  [1,"redes","Para que serve o comando `traceroute` (ou `tracert` no Windows)?",["Mostrar os roteadores pelo caminho até o destino e a latência de cada salto","Medir a velocidade de download do link de internet","Descobrir qual processo está usando uma porta local","Testar se o registro DNS de um domínio está correto"],"O traceroute envia pacotes com TTL crescente: cada roteador que descarta o pacote responde, revelando o caminho salto a salto."],
 
   /* ================= SÊNIOR ================= */
   [2,"dev","A thread A segura o lock X e espera o Y; a thread B segura o Y e espera o X. Como se chama essa situação?",["Deadlock","Livelock","Race condition","Starvation"],"Deadlock é espera circular por recursos. No livelock as threads continuam ativas sem progredir; starvation é uma thread nunca ser atendida. Adquirir locks sempre na mesma ordem evita o problema."],
@@ -581,6 +605,10 @@ const RAW = [
   [2,"dev","No nível de isolamento READ COMMITTED, qual anomalia ainda pode acontecer?",["Leitura não repetível: a mesma consulta volta com valores diferentes","Leitura suja: a transação enxerga dados de outra que ainda não confirmou","Nenhuma: READ COMMITTED é o nível mais alto definido pelo padrão SQL","Perda de uma transação que já recebeu confirmação de commit do banco"],"READ COMMITTED impede dirty reads, mas outra transação pode confirmar mudanças entre duas leituras suas. REPEATABLE READ e SERIALIZABLE protegem disso."],
   [2,"dev","Um serviço chama outro que ficou lento e as threads se esgotam em cascata. Qual padrão evita isso?",["Circuit breaker com timeouts curtos","Aumentar o timeout para 60 segundos","Retry imediato e sem limite","Sessões fixas no balanceador (sticky sessions)"],"O circuit breaker para de chamar o serviço doente e falha rápido. Combine com timeouts, bulkheads e retries com backoff e jitter."],
   [2,"dev","Por que um JWT puro é ruim para sessões que precisam ser revogadas na hora?",["É validado sem consultar o servidor até expirar; revogar exige lista de bloqueio ou tokens curtos","Não pode ser assinado com chave assimétrica, só com segredo compartilhado entre os serviços","É sempre criptografado, e decifrá-lo a cada requisição torna a revogação lenta demais","Só pode ser transportado em cookies, que o navegador mantém até o fim da sessão"],"A vantagem do JWT é dispensar consulta ao servidor, e isso dificulta revogar. A saída comum é access token curto mais refresh token revogável."],
+  [2,"dev","Num banco relacional, o que garante o “I” de ACID?",["Isolamento: transações concorrentes não enxergam o estado intermediário umas das outras","Integridade: as chaves estrangeiras sempre apontam para linhas existentes","Indexação: toda coluna usada em WHERE recebe um índice automático","Imutabilidade: uma linha gravada nunca pode ser alterada depois"],"ACID é Atomicidade, Consistência, Isolamento e Durabilidade. O isolamento controla o que uma transação vê das outras, conforme o nível escolhido."],
+  [2,"dev","Uma fila entrega mensagens “pelo menos uma vez”. O que o consumidor precisa garantir?",["Processamento idempotente, porque a mesma mensagem pode chegar mais de uma vez","Que as mensagens sejam lidas sempre na mesma ordem em que foram publicadas","Que o produtor espere a confirmação do consumidor antes de publicar a próxima","Que nenhuma mensagem fique mais de um segundo esperando na fila"],"Com at-least-once, retentativas e falhas de confirmação geram duplicatas. O consumidor deve detectar ou tolerar repetições, por exemplo com um ID de mensagem já processado."],
+  [2,"dev","Qual a diferença entre otimismo e pessimismo no controle de concorrência?",["O otimista detecta conflito ao gravar (por versão); o pessimista trava o registro antes de editar","O otimista nunca trava nada e por isso aceita perder escritas concorrentes","O pessimista só funciona em bancos NoSQL; o otimista só em bancos relacionais","O otimista usa transações; o pessimista dispensa o uso de transações"],"Com lock otimista, a gravação confere uma coluna de versão e falha se outro alterou antes. O pessimista usa `SELECT ... FOR UPDATE` e segura o lock durante a edição."],
+  [2,"dev","Uma API devolve 50 mil itens numa só resposta e fica lenta. Qual paginação é mais estável quando há inserções frequentes?",["Por cursor (keyset), continuando a partir do último ID ou data visto","Por OFFSET e LIMIT, pulando as páginas que o cliente já leu","Devolver tudo, mas comprimindo a resposta com gzip","Dividir a resposta em vários arquivos JSON para download"],"Com OFFSET, inserções deslocam os itens e o banco ainda percorre tudo o que pula. O cursor usa um índice para continuar de onde parou, sem repetir nem pular itens."],
   [2,"infra","No Kubernetes, qual objeto mantém um número desejado de réplicas de pods stateless e faz rolling updates?",["Deployment","DaemonSet","StatefulSet","Service"],"O Deployment gerencia ReplicaSets e atualizações graduais. O StatefulSet é para cargas com identidade e disco estáveis, o DaemonSet roda um pod por nó e o Service expõe pods na rede."],
   [2,"infra","Duas pessoas rodam `terraform apply` no mesmo ambiente ao mesmo tempo. O que evita corromper o state?",["Backend remoto com lock de state","Rodar `terraform fmt` antes","Versionar o `.tfstate` no Git","Usar um workspace para cada pessoa"],"Um backend remoto com lock (S3 com DynamoDB, Terraform Cloud, GCS) bloqueia execuções simultâneas. State no Git não tem lock e pode expor segredos."],
   [2,"infra","Quais são os três pilares clássicos da observabilidade?",["Logs, métricas e traces","Logs, alertas e dashboards","Métricas, eventos e SLAs","Traces, healthchecks e uptime"],"Métricas mostram que algo está errado, traces mostram onde e logs explicam o porquê. Alertas e dashboards são construídos em cima deles."],
@@ -589,6 +617,10 @@ const RAW = [
   [2,"infra","Um pod está em CrashLoopBackOff. Qual comando ajuda mais a descobrir o motivo?",["`kubectl logs <pod> --previous`","`kubectl get endpoints <service>`","`kubectl rollout restart deploy/<app>`","`kubectl top pod <pod> --containers`"],"`--previous` mostra a saída do container que acabou de morrer. `kubectl describe pod` também ajuda, com eventos e o código de saída."],
   [2,"infra","No Kubernetes, qual a diferença entre liveness probe e readiness probe?",["Liveness reinicia o container travado; readiness tira o pod do balanceamento até ele ficar pronto","Readiness reinicia o container travado; liveness tira o pod do balanceamento até ele ficar pronto","As duas reiniciam o container, mas a readiness espera o initialDelaySeconds antes de checar","Readiness só é avaliada durante o rollout; depois disso apenas a liveness continua rodando"],"Uma liveness mal configurada (checando dependências externas, por exemplo) pode gerar reinícios em cascata."],
   [2,"infra","Um container terminou com status OOMKilled. O que isso indica?",["Passou do limite de memória e o kernel matou o processo","Passou do limite de CPU e o kubelet encerrou o container","O disco efêmero do nó encheu e o pod foi despejado","A liveness probe falhou três vezes seguidas e ele reiniciou"],"Exceder o limite de CPU causa throttling, não morte. Exceder o de memória aciona o OOM killer."],
+  [2,"infra","No Kubernetes, para que serve um HorizontalPodAutoscaler?",["Ajustar o número de réplicas conforme métricas como uso de CPU","Distribuir os pods igualmente entre as zonas de disponibilidade","Aumentar a memória dos pods que estão perto do limite","Reiniciar os pods que falham na liveness probe"],"O HPA observa métricas (CPU, memória ou customizadas) e altera as réplicas do Deployment. Aumentar recursos do pod é tarefa do VPA."],
+  [2,"infra","O que é infraestrutura imutável?",["Servidores não são alterados depois de criados: cada mudança gera uma nova imagem e substitui os antigos","Servidores físicos que não podem ser desligados durante o horário comercial","Uma infraestrutura em que nenhuma configuração pode ser versionada","Discos montados como somente leitura para evitar ataques"],"Em vez de aplicar patch no servidor em produção, você constrói uma nova imagem e troca as instâncias. Isso elimina divergência de configuração entre servidores."],
+  [2,"infra","Qual a diferença entre um Secret e um ConfigMap no Kubernetes?",["O Secret é feito para dados sensíveis e tem controle de acesso próprio; ConfigMap é para configuração comum","O ConfigMap é criptografado com AES; o Secret fica em texto puro no etcd","O Secret só pode ser montado como arquivo; o ConfigMap só como variável","Não há diferença: o Secret é só um nome antigo do ConfigMap"],"Os dois guardam pares chave-valor, mas o Secret existe para senhas e tokens: tem RBAC separado e pode ser criptografado em repouso no etcd (por padrão é só base64)."],
+  [2,"infra","Qual vantagem o GitOps traz para o deploy?",["O estado desejado fica versionado no Git e um agente reconcilia o cluster com ele","Os desenvolvedores podem aplicar mudanças direto no cluster sem revisão","Cada deploy gera uma nova branch para facilitar o rollback","Elimina a necessidade de pipelines de testes antes do deploy"],"Com GitOps, toda mudança é um commit revisado. Ferramentas como Argo CD ou Flux comparam o cluster com o repositório e corrigem divergências, e o rollback é um revert."],
   [2,"redes","Qual a diferença entre um balanceador de carga L4 e um L7?",["O L4 decide por IP e porta; o L7 pode decidir pelo conteúdo HTTP (path, headers)","O L4 faz terminação TLS e lê cookies; o L7 apenas repassa a conexão TCP adiante","O L7 trabalha só com UDP e QUIC; o L4 é usado para qualquer tráfego baseado em TCP","O L4 mantém afinidade por cookie de sessão; o L7 distribui sempre em round-robin"],"O L7 entende a aplicação: roteia por `/api`, por host, lê cookies e faz terminação TLS. O L4 só olha a conexão de transporte."],
   [2,"redes","No TLS, qual o papel do certificado do servidor?",["Autenticar a identidade do servidor por meio de uma cadeia de confiança","Cifrar todo o tráfego da sessão usando a chave privada do servidor","Gerar a chave simétrica de sessão que será usada pelos dois lados","Negociar a versão do HTTP e os algoritmos aceitos pelo navegador"],"O certificado prova que a chave pública pertence ao domínio. A chave de sessão vem de uma troca separada, como o ECDHE no TLS 1.3."],
   [2,"redes","Qual protocolo de roteamento é usado entre sistemas autônomos (AS) na internet?",["BGP","OSPF","IS-IS","EIGRP"],"BGP é o protocolo entre AS. OSPF, IS-IS e EIGRP são protocolos de roteamento interno, usados dentro de um AS."],
@@ -597,6 +629,10 @@ const RAW = [
   [2,"redes","Um servidor que faz muitas chamadas de saída acumula milhares de conexões em TIME_WAIT. O que isso significa?",["Conexões que ele mesmo encerrou aguardam um tempo antes de liberar a porta","Conexões que ainda aguardam o ACK final do handshake de três vias","Conexões que o servidor remoto fechou e que a aplicação ainda não leu","Sinal de um SYN flood em andamento contra as portas de saída do servidor"],"Quem fecha a conexão ativamente fica em TIME_WAIT por 2×MSL. Reaproveitar conexões (keep-alive, pool) reduz o acúmulo e o risco de esgotar portas."],
   [2,"redes","Quantos endereços de host utilizáveis existem em uma rede /22?",["1022","1024","510","2046"],"/22 deixa 10 bits para hosts: 2¹⁰ = 1024 endereços, menos rede e broadcast, dá 1022."],
   [2,"redes","Você alterou um registro DNS, mas alguns usuários ainda caem no IP antigo horas depois. Qual a explicação mais provável?",["Resolvedores ainda servem a resposta em cache até expirar o TTL antigo","A propagação de DNS exige que os servidores raiz sejam atualizados antes","O DHCP dos usuários ainda entrega o servidor DNS da configuração antiga","O registro AAAA antigo tem prioridade sobre o novo registro A alterado"],"Cada resolvedor guarda a resposta pelo TTL que recebeu. Antes de uma migração, reduza o TTL com antecedência."],
+  [2,"redes","Qual a função do SNI no TLS?",["Informar o nome do site no início do handshake, para o servidor escolher o certificado certo","Criptografar o nome do domínio para que ninguém veja qual site foi acessado","Trocar as chaves de sessão usando curvas elípticas","Verificar se o certificado do servidor foi revogado"],"Vários sites HTTPS podem dividir o mesmo IP. O cliente manda o nome no SNI para o servidor apresentar o certificado correspondente. O SNI comum vai em texto claro."],
+  [2,"redes","Quantas sub-redes /27 cabem numa rede /24?",["8","4","16","32"],"De /24 para /27 são 3 bits a mais de rede: 2³ = 8 sub-redes, cada uma com 32 endereços (30 hosts utilizáveis)."],
+  [2,"redes","O que o HSTS faz?",["Instrui o navegador a só acessar o site por HTTPS durante um período","Acelera o handshake TLS reutilizando sessões anteriores","Comprime os cabeçalhos HTTP para economizar banda","Bloqueia scripts de outros domínios na página"],"O cabeçalho Strict-Transport-Security faz o navegador recusar HTTP para aquele domínio, impedindo ataques de downgrade como o SSL stripping."],
+  [2,"redes","Por que o DNS usa TCP em algumas consultas, além do UDP?",["Respostas grandes (como DNSSEC ou transferência de zona) não cabem num datagrama UDP","O TCP é exigido sempre que o domínio termina em .com.br","O UDP só funciona dentro da rede local e não atravessa roteadores","O TCP é usado para consultas de domínios que ainda não estão em cache"],"Quando a resposta é truncada, o cliente repete por TCP. Transferências de zona (AXFR) sempre usam TCP."],
 
   /* ================= TECH LEAD ================= */
   [3,"dev","Quando faz mais sentido começar com um monólito modular em vez de microsserviços?",["Time pequeno e domínio ainda pouco conhecido","Domínio estável e dezenas de times que precisam de deploy independente","Partes do sistema com necessidades de escala muito diferentes","Quando a empresa quer usar várias linguagens"],"Microsserviços cobram caro em operação e coordenação. Com módulos bem separados, dá para extrair serviços depois, quando as fronteiras estiverem claras."],
@@ -607,6 +643,10 @@ const RAW = [
   [3,"dev","É preciso trocar um banco de dados legado sem downtime. Qual estratégia é mais segura?",["Expand/contract: escrita dupla, migração gradual com verificação e troca progressiva das leituras","Big bang numa janela de manutenção de fim de semana, com backup completo antes da virada","Reescrever o sistema já apontando para o banco novo e só então migrar os dados de uma vez","Copiar o schema e os dados num sábado, depois trocar a connection string em todos os serviços"],"Mudanças em etapas reversíveis permitem comparar os dois bancos e voltar atrás a qualquer momento."],
   [3,"dev","Como saber se uma feature nova realmente melhorou o produto?",["Definir métrica e hipótese antes, liberar com feature flag e comparar com um grupo de controle","Comparar a métrica principal da semana anterior ao lançamento com a da semana seguinte","Acompanhar quantos usuários abriram a feature nos primeiros dias depois da liberação","Coletar a opinião do time e dos clientes mais próximos em entrevistas após o lançamento"],"Entregar não é o mesmo que gerar resultado. Um experimento com grupo de controle separa o efeito da feature de outros fatores."],
   [3,"dev","Uma decisão técnica divide o time em dois lados empatados. Qual a melhor conduta de quem lidera?",["Explicitar critérios e trade-offs, buscar dados ou um spike curto, decidir, registrar e definir quando reavaliar","Fazer uma votação anônima com o time inteiro e seguir a opção da maioria, sem precisar registrar o motivo","Adiar a decisão até que todo o time chegue a um consenso, para ninguém se sentir vencido pela escolha","Escolher a opção defendida pela pessoa mais experiente, porque ela responderá pelo resultado em produção"],"Decidir com critérios claros e registrar o motivo evita discussões que voltam todo mês. Uma data de reavaliação torna a decisão menos arriscada."],
+  [3,"dev","Qual sinal mais indica que um sistema distribuído virou um “monólito distribuído”?",["Os serviços precisam ser publicados juntos, porque mudar um quebra os outros","Cada serviço tem o próprio banco de dados e o próprio pipeline de deploy","Os times conseguem publicar seus serviços várias vezes por dia","Os serviços se comunicam por eventos assíncronos numa fila"],"Se os deploys precisam ser coordenados, o acoplamento continua, agora com latência de rede. O objetivo dos microsserviços é justamente a independência de deploy."],
+  [3,"dev","Como introduzir uma mudança incompatível numa API pública usada por muitos clientes?",["Versionar a API, manter a versão antiga com prazo de descontinuação anunciado e medir o uso","Publicar a mudança na mesma versão e corrigir os clientes que reclamarem","Bloquear a API antiga no dia seguinte ao lançamento da nova","Manter as duas versões para sempre para nunca quebrar ninguém"],"Versão nova, aviso de depreciação (inclusive em cabeçalhos), métricas de quem ainda usa a antiga e uma data de corte negociada evitam quebrar clientes de surpresa."],
+  [3,"dev","Um time quer reescrever do zero um sistema legado grande. Qual abordagem costuma ter menos risco?",["Strangler fig: substituir partes aos poucos, roteando funcionalidades para o sistema novo","Congelar o legado por um ano e lançar o sistema novo de uma vez","Reescrever tudo em paralelo e migrar os usuários num único fim de semana","Manter o legado e escrever o novo sem nenhuma integração entre eles"],"O padrão strangler fig entrega valor aos poucos, mantém o legado funcionando e permite voltar atrás em cada parte. Reescritas big bang costumam atrasar e esquecer regras escondidas."],
+  [3,"dev","Para que servem as métricas de fluxo como lead time e WIP num time de engenharia?",["Encontrar gargalos no processo, como trabalho parado esperando revisão ou deploy","Comparar a produtividade individual de cada desenvolvedor","Definir o salário e as promoções do time a cada trimestre","Substituir as conversas de retrospectiva por números"],"Lead time longo e WIP alto mostram onde o trabalho espera. Usar essas métricas para ranquear pessoas distorce o comportamento e destrói a confiança."],
   [3,"infra","Qual o objetivo principal de um postmortem “blameless”?",["Entender as causas sistêmicas e evitar recorrência, sem culpar pessoas","Identificar quem errou para oferecer treinamento direcionado","Produzir o relatório formal de indisponibilidade para o cliente","Medir o tempo de resposta de quem estava de plantão no incidente"],"Quando ninguém teme punição, as pessoas contam o que realmente aconteceu. Assim aparecem as falhas de processo e de sistema."],
   [3,"infra","O que é um error budget?",["A margem de falha que o SLO permite, usada para equilibrar velocidade e confiabilidade","O downtime máximo permitido antes de o contrato gerar multa para a empresa","O número de erros por minuto aceito antes de o monitoramento disparar alerta","A reserva financeira separada no orçamento para cobrir custos de incidentes"],"O budget é 100% − SLO: com SLO de 99,9%, sobra 0,1%. Se ele acaba, o time desacelera features e prioriza confiabilidade. A multa contratual é assunto do SLA."],
   [3,"infra","Uma carga estável roda 24/7 há anos na nuvem. Qual ação tende a reduzir mais o custo?",["Contratar instâncias reservadas ou savings plans","Rodar o banco principal em instâncias spot","Desligar tudo à noite com autoscaling para zero","Migrar para instâncias maiores"],"Compromisso de 1 a 3 anos dá descontos grandes para uso previsível. Spot pode ser interrompido; desligar à noite não serve para carga 24/7."],
@@ -615,6 +655,10 @@ const RAW = [
   [3,"infra","Qual a diferença entre SLI, SLO e SLA?",["SLI é a medida; SLO é a meta interna; SLA é o compromisso contratual com consequências","SLA é a medida; SLO é o compromisso contratual; SLI é a meta interna definida pelo time","SLO é a medida; SLI é a meta interna; SLA é o relatório mensal enviado para o cliente","São nomes diferentes para a mesma meta, usados por times de produto, SRE e jurídico"],"Exemplo: o SLI é a % de requisições com sucesso, o SLO interno é 99,9% e o SLA com o cliente promete 99,5%, com multa."],
   [3,"infra","Alertas acordam o plantão toda noite, mas a maioria não exige ação. O que fazer?",["Alertar por sintomas que afetam usuários (SLO e burn rate) e remover o que não é acionável","Colocar mais pessoas na escala de plantão para dividir o cansaço das madrugadas","Silenciar os alertas à noite e revisar tudo o que disparou na manhã seguinte","Aumentar os limites de todos os alertas em 50% para reduzir o volume de disparos"],"Alertas que não exigem ação geram fadiga, e o alerta importante passa despercebido. Cada página deve pedir uma ação humana."],
   [3,"infra","Qual a forma mais confiável de preparar a capacidade para um pico como a Black Friday?",["Teste de carga com tráfego realista acima do pico previsto, ajustando limites e autoscaling","Dobrar o número de máquinas na véspera e manter assim até o fim da semana de vendas","Confiar no autoscaling do provedor, que adiciona máquinas sempre que a CPU passa de 70%","Planejar pelo pico do ano anterior, acrescido do crescimento de usuários no período"],"Só o teste de carga revela gargalos fora da CPU: banco, conexões, filas, limites de APIs de terceiros."],
+  [3,"infra","Qual a principal razão para adotar várias contas ou projetos na nuvem (por ambiente ou time)?",["Isolar o raio de impacto de falhas, permissões e custos","Conseguir mais créditos gratuitos do provedor de nuvem","Evitar pagar pelo tráfego entre as regiões","Usar versões diferentes do Kubernetes ao mesmo tempo"],"Contas separadas limitam o estrago de uma credencial vazada ou de um erro, simplificam permissões e deixam os custos por time claros."],
+  [3,"infra","Qual prática de engenharia do caos é a mais segura para começar?",["Experimentos pequenos com hipótese clara, em horário comercial e com como abortar já definido","Desligar servidores de produção aleatoriamente sem avisar o time","Rodar os experimentos só à noite para não atrapalhar os usuários","Começar pelo banco de dados principal, que é o ponto mais crítico"],"Comece com raio de impacto pequeno, métricas de estado estável, gente olhando e um botão de parar. Aumente o escopo conforme a confiança cresce."],
+  [3,"infra","Um incidente grave está acontecendo agora. Qual o papel do incident commander?",["Coordenar a resposta, delegar tarefas e decidir, sem necessariamente mexer no sistema","Corrigir pessoalmente o problema por ser a pessoa mais experiente","Escrever o postmortem enquanto o time trabalha na correção","Identificar quem causou o incidente para o relatório da diretoria"],"O comandante mantém a visão geral: define papéis (comunicação, operação), prioriza ações e decide. Separar coordenação de execução evita que todos mexam ao mesmo tempo."],
+  [3,"infra","Como reduzir o risco de um deploy com problema afetar todos os usuários?",["Canary ou rollout progressivo com métricas de saúde e rollback automático","Fazer deploys apenas uma vez por mês, depois de testar por semanas","Exigir aprovação manual do gerente para todo deploy","Publicar sempre na sexta à noite, quando há menos usuários"],"Expor a versão nova a uma fração pequena do tráfego e comparar erros e latência limita o raio de impacto. Deploys raros acumulam mudanças e aumentam o risco."],
   [3,"redes","Qual a ideia central do modelo Zero Trust?",["Não confiar por padrão: verificar identidade e contexto em cada acesso, mesmo dentro da rede","Concentrar todo o acesso remoto numa VPN com MFA e liberar a rede interna para quem entrar","Segmentar a rede em VLANs e confiar livremente nos dispositivos que estão no mesmo segmento","Bloquear todo o tráfego de entrada no firewall de borda e liberar apenas portas conhecidas"],"Zero Trust troca o perímetro pela identidade: autenticação forte, autorização por requisição e segmentação. A VPN sozinha ainda confia em quem está dentro."],
   [3,"redes","Um site com origem no Brasil tem alta latência para usuários na Ásia. Qual a solução mais direta para o conteúdo estático?",["CDN com cache em pontos de presença perto dos usuários","Aumentar a banda contratada no link da origem","Habilitar HTTP/2 e compressão Brotli na origem","Reduzir o TTL do DNS para acelerar a resolução"],"A latência vem da distância física. Servir o conteúdo de um ponto de presença próximo encurta cada ida e volta."],
   [3,"redes","Num desenho ativo-ativo em várias regiões, qual o maior desafio técnico?",["Consistência e replicação de dados entre as regiões","Sincronizar o relógio de todos os servidores via NTP","Emitir e renovar certificados TLS em cada região","Distribuir o tráfego entre regiões com DNS geográfico"],"Escritas simultâneas em regiões diferentes geram conflitos e atraso de replicação. Isso pede líder por região, CRDTs ou particionamento por cliente."],
@@ -622,7 +666,11 @@ const RAW = [
   [3,"redes","Qual a defesa mais eficaz contra um DDoS volumétrico?",["Mitigação no provedor ou CDN, com scrubbing e anycast, antes de o tráfego chegar à sua infra","Aumentar a banda dos servidores e o número de instâncias atrás do balanceador de carga","Rate limiting por IP na aplicação, respondendo 429 para quem passar do limite definido","Bloquear no firewall local as faixas de IP de origem do ataque assim que forem detectadas"],"Um ataque volumétrico satura o link antes de chegar ao seu firewall ou à aplicação. Só quem tem capacidade na borda consegue absorver."],
   [3,"redes","Matriz e filiais se conectam por internet com IPsec e precisam de failover automático entre dois links. O que encaixa melhor?",["SD-WAN com monitoramento da qualidade dos links e escolha dinâmica de caminho","Uma rota estática para o link principal e outra manual, ativada pelo plantão","Aumentar a MTU dos túneis IPsec para reduzir a perda nos dois links","Um único túnel IPsec agregando os dois links com balanceamento round-robin"],"SD-WAN mede latência, perda e jitter de cada link e move o tráfego sozinho. Rota estática não percebe falhas."],
   [3,"redes","Você precisa expor uma API interna para um parceiro com segurança. Qual combinação é a mais adequada?",["API gateway com mTLS ou OAuth2, rate limit, allowlist e logs de auditoria","Abrir a porta no firewall para qualquer origem, com autenticação HTTP básica","Dar ao parceiro um acesso de VPN à rede interna, com usuário exclusivo","Liberar o IP fixo do parceiro direto no banco, com um usuário só de leitura"],"O gateway concentra autenticação, limite de uso e auditoria, e o parceiro só alcança o que precisa."],
-  [3,"redes","Depois de espalhar serviços entre zonas de disponibilidade, a latência entre eles subiu e a conta de rede também. Qual a hipótese mais provável?",["Serviços muito conversadores ficaram em zonas diferentes e geram tráfego entre zonas","O resolvedor DNS da VPC ficou sobrecarregado com o aumento de consultas internas","Os certificados TLS internos expiraram e as conexões passaram a renegociar sempre","A MTU da VPC aumentou e os pacotes passaram a ser fragmentados entre os serviços"],"Tráfego entre zonas tem latência maior e é cobrado. Roteamento ciente de zona (topology-aware routing) mantém chamadas na mesma zona quando possível."]
+  [3,"redes","Depois de espalhar serviços entre zonas de disponibilidade, a latência entre eles subiu e a conta de rede também. Qual a hipótese mais provável?",["Serviços muito conversadores ficaram em zonas diferentes e geram tráfego entre zonas","O resolvedor DNS da VPC ficou sobrecarregado com o aumento de consultas internas","Os certificados TLS internos expiraram e as conexões passaram a renegociar sempre","A MTU da VPC aumentou e os pacotes passaram a ser fragmentados entre os serviços"],"Tráfego entre zonas tem latência maior e é cobrado. Roteamento ciente de zona (topology-aware routing) mantém chamadas na mesma zona quando possível."],
+  [3,"redes","Por que usar anycast para servidores DNS ou CDN?",["O mesmo IP é anunciado em vários locais e o roteamento leva cada usuário ao ponto mais próximo","Cada usuário recebe um IP diferente, o que impede ataques de DDoS","O anycast criptografa as consultas DNS de ponta a ponta","O anycast elimina a necessidade de cache nos servidores"],"Com BGP anunciando o mesmo prefixo em vários pontos, o tráfego chega ao local mais próximo, o que reduz latência e dilui ataques volumétricos."],
+  [3,"redes","Qual o principal benefício da microssegmentação na rede de um data center?",["Limitar o movimento lateral de um invasor, liberando só os fluxos necessários entre cargas","Aumentar a banda disponível entre os servidores do mesmo rack","Dispensar o uso de criptografia nas comunicações internas","Reduzir o número de endereços IP usados pelos servidores"],"Com políticas por carga de trabalho, comprometer um servidor não dá acesso automático aos outros. É uma peça central de Zero Trust."],
+  [3,"redes","Uma migração para IPv6 precisa conviver com IPv4 por anos. Qual abordagem é a mais comum?",["Dual stack: interfaces e serviços com IPv4 e IPv6 ao mesmo tempo","Desligar o IPv4 de uma vez e traduzir tudo com NAT nos clientes","Converter os endereços IPv4 para IPv6 apenas no DNS","Usar somente túneis IPv6 dentro de IPv4 em toda a rede"],"Dual stack permite migrar serviço por serviço. Mecanismos de tradução (NAT64/DNS64) e túneis são complementos para casos específicos."],
+  [3,"redes","Num link entre regiões com 150 ms de RTT, transferências TCP grandes não passam de uma fração da banda. O que mais limita?",["Janela TCP pequena para o produto banda × atraso; é preciso janelas maiores ou várias conexões","O tamanho do cabeçalho IP, que fica maior em links com mais latência","A criptografia TLS, que dobra o tamanho de cada pacote enviado","O DNS, que precisa ser consultado a cada segmento TCP enviado"],"A vazão máxima de uma conexão é janela ÷ RTT. Com RTT alto, a janela precisa cobrir banda × atraso (o BDP); por isso se ajusta o window scaling ou se usam conexões paralelas."]
 ];
 
 const Q = RAW.map((r, id) => ({ id, lvl: r[0], dom: r[1], q: r[2], opts: r[3], exp: r[4] }));
@@ -668,94 +716,157 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const rich = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* ================= contas =================
- * No app para computador, as contas ficam no processo principal do Electron (scrypt, arquivo local).
- * Na versão web, ficam no armazenamento do navegador (PBKDF2 via Web Crypto).
- * As duas implementações expõem a mesma interface.
+/* ================= contas na nuvem (Supabase) =================
+ * Login, perfil, histórico, ranking e recordes do evento semanal ficam no
+ * Supabase, então a mesma conta funciona em qualquer navegador ou computador.
+ * O jogo fala direto com a API REST do Supabase (Auth + RPCs do Postgres);
+ * as regras de gravação ficam em funções do banco (supabase/migrations).
+ * O nome de usuário vira um e-mail interno derivado do nome (hash), que
+ * nunca recebe mensagens: o jogador só vê usuário e senha.
  */
+const SUPABASE_URL = "https://SUPABASE_REF.supabase.co";
+const SUPABASE_KEY = "SUPABASE_PUBLISHABLE_KEY";
 const NOME_RE = /^[\p{L}\p{N}._-]{3,20}$/u, SENHA_MIN = 6;
 function validarConta(nome, senha) {
   if (typeof nome !== "string" || !NOME_RE.test(nome.trim())) return "O nome de usuário precisa ter de 3 a 20 caracteres: letras, números, ponto, hífen ou sublinhado.";
   if (typeof senha !== "string" || senha.length < SENHA_MIN) return `A senha precisa ter pelo menos ${SENHA_MIN} caracteres.`;
-  if (senha.length > 200) return "A senha é longa demais.";
+  if (senha.length > 72) return "A senha pode ter no máximo 72 caracteres.";
   return null;
 }
-const WebAuth = (() => {
-  const KEY = "masmorra-contas", SES = "masmorra-sessao";
-  let atual = null;
-  const read = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.users) return d; } catch (e) { /* vazio */ } return { users: {} }; };
-  const write = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } };
-  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  const unhex = (h) => new Uint8Array(h.match(/../g).map((x) => parseInt(x, 16)));
-  async function hash(senha, salt) {
-    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveBits"]);
-    return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: unhex(salt), iterations: 150000, hash: "SHA-256" }, k, 256));
+const Auth = (() => {
+  const SES = "masmorra-sessao-nuvem";
+  const SEM_REDE = "Não foi possível falar com o servidor. Confira a sua internet e tente de novo.";
+  let ses = null, lembrar = true;
+
+  function guardar(s) {
+    ses = s;
+    try {
+      localStorage.removeItem(SES); sessionStorage.removeItem(SES);
+      if (s) (lembrar ? localStorage : sessionStorage).setItem(SES, JSON.stringify(s));
+    } catch (e) { /* sem armazenamento: a sessão vale só enquanto a página estiver aberta */ }
   }
-  const pub = (u) => u ? { name: u.name, best: u.best, games: u.games, wins: u.wins, history: u.history } : null;
-  const key = (n) => String(n || "").trim().toLowerCase();
-  const sessao = (k, lembrar) => {
-    atual = k;
-    try { sessionStorage.setItem(SES, k); if (lembrar) localStorage.setItem(SES, k); else localStorage.removeItem(SES); } catch (e) { /* só em memória */ }
-  };
-  const semCripto = () => !(window.crypto && crypto.subtle);
+  function recuperar() {
+    try {
+      const l = localStorage.getItem(SES), t = l || sessionStorage.getItem(SES);
+      if (t) { ses = JSON.parse(t); lembrar = !!l; }
+    } catch (e) { ses = null; }
+  }
+  const sessaoDe = (d) => ({ access_token: d.access_token, refresh_token: d.refresh_token,
+    expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600) });
+
+  async function emailDe(nome) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(nome.trim().toLowerCase()));
+    return "j" + [...new Uint8Array(b)].slice(0, 20).map((x) => x.toString(16).padStart(2, "0")).join("") + "@jogadores.masmorra.invalid";
+  }
+  async function chamar(caminho, { method = "POST", corpo, token } = {}) {
+    const h = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+    if (token) h.Authorization = `Bearer ${token}`;
+    let r;
+    try { r = await fetch(SUPABASE_URL + caminho, { method, headers: h, body: corpo == null ? undefined : JSON.stringify(corpo) }); }
+    catch (e) { return { ok: false, status: 0, d: null }; }
+    let d = null;
+    try { const t = await r.text(); d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+    return { ok: r.ok, status: r.status, d };
+  }
+  async function tokenValido() {
+    if (!ses) return null;
+    if (Date.now() / 1000 < ses.expires_at - 60) return ses.access_token;
+    const r = await chamar("/auth/v1/token?grant_type=refresh_token", { corpo: { refresh_token: ses.refresh_token } });
+    if (r.status === 0) return null;          /* sem rede: mantém a sessão para tentar depois */
+    if (!r.ok) { guardar(null); return null; } /* sessão revogada ou expirada */
+    guardar(sessaoDe(r.d));
+    return ses.access_token;
+  }
+  async function rpc(fn, args) {
+    const token = await tokenValido();
+    if (!token) return { ok: false, error: ses ? SEM_REDE : "Sua sessão expirou. Entre de novo." };
+    const r = await chamar(`/rest/v1/rpc/${fn}`, { corpo: args || {}, token });
+    if (r.ok) return { ok: true, d: r.d };
+    if (r.status === 0) return { ok: false, error: SEM_REDE };
+    return { ok: false, error: (r.d && r.d.message) || "O servidor recusou a operação." };
+  }
+  const motivo = (d) => String((d && (d.error_code || d.code || d.error)) || "");
+  async function entrarCom(d) {
+    if (!d || !d.access_token) return { ok: false, error: "O servidor não abriu a sessão. Tente entrar de novo." };
+    guardar(sessaoDe(d));
+    const p = await rpc("meu_perfil");
+    return p.ok ? { ok: true, user: p.d } : p;
+  }
+
   return {
-    kind: "web",
+    kind: "nuvem",
     async register({ name, password, remember }) {
       const erro = validarConta(name, password);
       if (erro) return { ok: false, error: erro };
-      if (semCripto()) return { ok: false, error: "Este navegador não oferece criptografia para guardar a senha. Use o app para computador." };
-      const d = read(), k = key(name);
-      if (d.users[k]) return { ok: false, error: "Já existe uma conta com esse nome neste navegador." };
-      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-      d.users[k] = { name: name.trim(), salt, hash: await hash(password, salt), createdAt: new Date().toISOString(), best: 0, games: 0, wins: 0, history: [] };
-      if (!write(d)) return { ok: false, error: "O navegador bloqueou o armazenamento do site. Libere os dados do site ou use o app para computador." };
-      sessao(k, remember);
-      return { ok: true, user: pub(d.users[k]) };
+      lembrar = !!remember;
+      const r = await chamar("/auth/v1/signup", { corpo: { email: await emailDe(name), password, data: { name: name.trim() } } });
+      if (r.status === 0) return { ok: false, error: SEM_REDE };
+      if (!r.ok) {
+        const m = motivo(r.d);
+        if (m.includes("already") || m === "user_already_exists" || m === "email_exists") return { ok: false, error: "Já existe uma conta com esse nome." };
+        if (r.status === 429 || m.includes("rate")) return { ok: false, error: "Muitas tentativas seguidas. Espere um minuto e tente de novo." };
+        if (m.includes("weak_password")) return { ok: false, error: "Essa senha é fraca demais. Use uma senha mais longa." };
+        return { ok: false, error: "Não foi possível criar a conta agora. Tente de novo em instantes." };
+      }
+      /* sem sessão = o projeto ainda pede confirmação de e-mail */
+      if (!r.d || !r.d.access_token) return { ok: false, error: "A conta foi criada, mas o servidor ainda exige confirmação de e-mail. Avise o administrador do jogo." };
+      return entrarCom(r.d);
     },
     async login({ name, password, remember }) {
-      const u = read().users[key(name)];
-      if (!u || semCripto() || (await hash(String(password || ""), u.salt)) !== u.hash) {
-        await wait(600);
+      lembrar = !!remember;
+      const r = await chamar("/auth/v1/token?grant_type=password", { corpo: { email: await emailDe(String(name || "")), password: String(password || "") } });
+      if (r.status === 0) return { ok: false, error: SEM_REDE };
+      if (!r.ok) {
+        if (r.status === 429) return { ok: false, error: "Muitas tentativas seguidas. Espere um minuto e tente de novo." };
         return { ok: false, error: "Usuário ou senha incorretos." };
       }
-      sessao(key(name), remember);
-      return { ok: true, user: pub(u) };
+      return entrarCom(r.d);
     },
     async logout() {
-      atual = null;
-      try { localStorage.removeItem(SES); sessionStorage.removeItem(SES); } catch (e) { /* nada a limpar */ }
+      const token = ses && Date.now() / 1000 < ses.expires_at ? ses.access_token : null;
+      if (token) await chamar("/auth/v1/logout", { token });
+      guardar(null);
       return { ok: true };
     },
     async current() {
-      if (!atual) { try { atual = sessionStorage.getItem(SES) || localStorage.getItem(SES); } catch (e) { atual = null; } }
-      const u = atual ? read().users[atual] : null;
-      if (!u) atual = null;
-      return { ok: true, user: pub(u) };
+      if (!ses) recuperar();
+      if (!ses) return { ok: true, user: null };
+      const p = await rpc("meu_perfil");
+      if (p.ok && p.d) return { ok: true, user: p.d };
+      if (!ses) return { ok: true, user: null };
+      return { ok: false, user: null, error: p.error };
     },
     async saveResult(r) {
-      const d = read(), u = atual ? d.users[atual] : null;
-      if (!u) return { ok: false, error: "Entre na sua conta para salvar o resultado." };
-      const novo = r.score > u.best;
-      u.games++; if (r.win) u.wins++; if (novo) u.best = r.score;
-      u.history.unshift({ score: r.score, cleared: r.cleared, win: !!r.win, cls: r.cls, date: new Date().toISOString() });
-      u.history = u.history.slice(0, 20);
-      if (!write(d)) return { ok: false, error: "Não foi possível salvar o resultado neste navegador." };
-      return { ok: true, user: pub(u), newBest: novo };
+      const p = await rpc("salvar_partida", { p_score: Math.max(0, Math.floor(r.score || 0)), p_cleared: r.cleared, p_win: !!r.win, p_cls: String(r.cls || "") });
+      return p.ok ? { ok: true, user: p.d.user, newBest: !!p.d.new_best } : p;
     },
     async ranking() {
-      const lista = Object.values(read().users).filter((u) => u.games > 0).sort((a, b) => b.best - a.best).slice(0, 5)
-        .map((u) => ({ name: u.name, best: u.best, wins: u.wins }));
-      return { ok: true, ranking: lista };
+      const p = await rpc("ranking_geral");
+      return p.ok ? { ok: true, ranking: p.d || [] } : p;
+    },
+    async recordesEvento(semana) {
+      const p = await rpc("meus_recordes_evento", { p_semana: semana });
+      return p.ok ? { ok: true, recordes: p.d || [] } : p;
+    },
+    async salvarEvento(x) {
+      const p = await rpc("salvar_evento", { p_semana: x.semana, p_evento: x.evento, p_nivel: x.nivel, p_pontos: Math.max(0, Math.floor(x.score || 0)), p_ko: !!x.ko, p_combo: Math.max(0, Math.floor(x.combo || 0)) });
+      return p.ok ? { ok: true, newBest: !!p.d } : p;
+    },
+    async rankingEvento(semana) {
+      const p = await rpc("ranking_evento", { p_semana: semana });
+      return p.ok ? { ok: true, ranking: p.d || [] } : p;
     }
   };
 })();
 const IS_DESKTOP = !!window.masmorraDesktop;
-const Auth = window.masmorraDesktop || WebAuth;
 const ONDE = IS_DESKTOP ? "neste computador" : "neste navegador";
 let USER = null, RANKING = [];
 let authUI = { tab: "login", error: "", busy: false, name: "", remember: true };
 async function refreshRanking() {
-  try { const r = await Auth.ranking(); RANKING = r.ok ? r.ranking : []; } catch (e) { RANKING = []; }
+  try {
+    const [r] = await Promise.all([Auth.ranking(), evCarregar()]);
+    RANKING = r.ok ? r.ranking : [];
+  } catch (e) { RANKING = []; }
 }
 async function submitAuth(form) {
   if (authUI.busy) return;
@@ -781,7 +892,7 @@ async function submitAuth(form) {
 }
 async function logout() {
   await Auth.logout();
-  USER = null;
+  USER = null; EV_REC = {}; EV_RANK = [];
   authUI = { tab: "login", error: "", busy: false, name: "", remember: true };
   S = { screen: "login" };
   render();
@@ -808,11 +919,10 @@ const price = (it) => it.preco + (it.passo || 0) * (S.buys[it.id] || 0);
 function newGame(cls) {
   S = { screen: "intro", cls, ch: 0, hp: BASE_HP, maxHp: BASE_HP, xp: 0, score: 0, cleared: -1,
         inv: { so: 1, pato: 1, rollback: 0, hotfix: 0 }, cert: { infra: 0, dev: 0, redes: 0 }, buys: {},
-        seen: [], names: {}, stats: { infra: [0, 0], dev: [0, 0], redes: [0, 0] }, missed: [] };
+        seen: [], stats: { infra: [0, 0], dev: [0, 0], redes: [0, 0] }, missed: [] };
   render();
 }
 function enterChapter() {
-  S.deck = shuffle(Q.filter((q) => q.lvl === S.ch && !S.seen.includes(q.id)).map((q) => q.id));
   S.hand = [];
   S.bossHp = boss().hp;
   S.cur = null; S.pending = null;
@@ -826,16 +936,24 @@ function freshId(filter) {
   const pool = Q.filter((q) => !S.seen.includes(q.id) && !S.hand.includes(q.id) && filter(q));
   return pool.length ? pick(pool).id : null;
 }
+/* dentro do nível as perguntas de cada área vêm da mais fácil para a mais difícil:
+ * sorteia entre as duas primeiras ainda não vistas, na ordem do banco */
+function proximaDaArea(dom, nivel) {
+  const pool = Q.filter((q) => q.lvl === nivel && q.dom === dom && !S.seen.includes(q.id) && !S.hand.includes(q.id));
+  return pool.length ? pick(pool.slice(0, 2)).id : null;
+}
+function sorteiaArea() {
+  if (!S.saco || !S.saco.length)
+    S.saco = shuffle([...Array(SACO_CAMINHO).fill(S.cls), ...Object.keys(DOM).filter((d) => d !== S.cls)]);
+  return S.saco.pop();
+}
 function draw() {
   let id = null;
-  while (S.deck.length && id == null) { const c = S.deck.pop(); if (!S.seen.includes(c)) id = c; }
-  if (id == null) id = freshId((q) => q.lvl === S.ch) ?? freshId((q) => Math.abs(q.lvl - S.ch) === 1) ?? freshId(() => true);
+  for (const dom of [sorteiaArea(), S.cls, ...Object.keys(DOM)]) { id = proximaDaArea(dom, S.ch); if (id != null) break; }
+  if (id == null) id = freshId((q) => Math.abs(q.lvl - S.ch) === 1) ?? freshId(() => true);
   if (id == null) return false;
   S.hand.push(id);
   S.seen.push(id);
-  const usados = S.hand.map((h) => S.names[h]);
-  const livres = ATAQUES[Q[id].dom].filter((n) => !usados.includes(n));
-  S.names[id] = pick(livres.length ? livres : ATAQUES[Q[id].dom]);
   fx.cards.add(id);
   return true;
 }
@@ -888,7 +1006,7 @@ async function animateAndResolve() {
 function resolvePending() {
   const p = S.pending;
   if (!p) return;
-  const nomeAtk = p.slot != null ? S.names[S.hand[p.slot]] : "Hotfix em Produção";
+  const nomeAtk = p.slot != null ? nomeCarta(Q[S.hand[p.slot]].dom) : "Hotfix em Produção";
   if (p.kind === "hit") {
     S.bossHp = Math.max(0, S.bossHp - p.dmg);
     S.log = `<b>${esc(nomeAtk)}</b> causou ${p.dmg} de dano${p.crit ? " (fraqueza!)" : ""}.`;
@@ -924,12 +1042,10 @@ function usePato() {
   const c = S.cur;
   if (!c || c.chosen != null || !S.inv.pato) return;
   const dom = Q[c.id].dom;
-  const id = freshId((q) => q.lvl === S.ch && q.dom === dom) ?? freshId((q) => q.lvl === S.ch);
+  const id = proximaDaArea(dom, S.ch) ?? freshId((q) => q.lvl === S.ch);
   if (id == null) return;
   S.inv.pato--;
-  S.deck = S.deck.filter((d) => d !== id);
   S.seen.push(id);
-  S.names[id] = S.names[c.id];
   S.hand[c.slot] = id;
   const t = lvl().tempo;
   S.cur = { slot: c.slot, id, order: shuffle([0, 1, 2, 3]), elim: [], chosen: null, deadline: t ? Date.now() + t * 1000 : 0 };
@@ -1075,13 +1191,13 @@ const weakChip = (b) => b.fraco ? domChip(b.fraco, `Fraqueza: ${DOM[b.fraco].nom
 
 const nomeNivel = (c) => (c == null || c < 0) ? "Estagiário(a)" : NIVEIS[c].nome;
 const RELEASES = "https://github.com/Bento123xd/Bentools/releases";
-const VERSAO = "1.3.0";
+const VERSAO = "1.4.0";
 function vDownloads() {
   const base = `${RELEASES}/download/rpg-ti-v${VERSAO}`;
   return `
   <section class="downloads">
     <h2 style="font-size:24px">Jogue no computador</h2>
-    <p class="muted">O app funciona sem internet e guarda as contas no próprio computador.</p>
+    <p class="muted">O app usa a mesma conta da versão web e se atualiza sozinho quando sai uma versão nova.</p>
     <div class="dl-grid">
       <a class="dl" href="${base}/masmorra-do-deploy_${VERSAO}_amd64.deb" target="_blank" rel="noopener">
         <span class="os">.deb</span>
@@ -1104,7 +1220,7 @@ function vLogin() {
       <span class="eyebrow">Um RPG de cartas para quem vive de TI</span>
       <h1>Masmorra do <span>Deploy</span></h1>
       <p class="lead">Suba de Júnior a Tech Lead respondendo perguntas de Infra, Dev e Redes. Entre na sua conta para guardar recordes, vitórias e o histórico das partidas.</p>
-      <p class="note">As contas ficam salvas apenas ${ONDE}.</p>
+      <p class="note">Sua conta fica na nuvem: entre com o mesmo usuário em qualquer navegador ou computador.</p>
     </div>
     <form class="panel form" id="authForm" novalidate>
       <div class="tabs" role="tablist" aria-label="Acesso">
@@ -1141,7 +1257,7 @@ function vProfile() {
       <p class="note">${ult ? `Última partida: ${ult.score} pontos, nível ${nomeNivel(ult.cleared)}${ult.win ? ", com vitória" : ""}.` : "Nenhuma partida ainda. Escolha uma classe abaixo para começar."}</p>
     </div>
     <div class="panel">
-      <span class="eyebrow">Ranking ${ONDE}</span>
+      <span class="eyebrow">Ranking geral</span>
       ${RANKING.length ? `<ol class="rank">${RANKING.map((r, i) => `<li class="${r.name === u.name ? "mine" : ""}"><span class="pos">${i + 1}º</span><span class="nm">${esc(r.name)}</span><span class="pts">${r.best}</span></li>`).join("")}</ol>`
         : `<p class="note">O ranking aparece depois da primeira partida concluída.</p>`}
     </div>
@@ -1153,25 +1269,25 @@ function vStart() {
   <section class="title">
     <span class="eyebrow">Um RPG de cartas para quem vive de TI</span>
     <h1>Masmorra do <span>Deploy</span></h1>
-    <p class="lead">Suba de Júnior a Tech Lead enfrentando quatro chefes. Cada carta é um ataque de Infra, Dev ou Redes: jogue, responda à pergunta técnica e cause dano. A cada nível as perguntas ficam mais difíceis, o tempo encurta e nenhuma pergunta se repete na jornada.</p>
+    <p class="lead">Suba de Júnior a Tech Lead enfrentando quatro chefes. Cada carta é um desafio de Infra, Dev ou Redes: jogue, responda à pergunta técnica e cause dano. A classe escolhida define o seu caminho e de qual área vem a maioria dos desafios. A cada nível as perguntas ficam mais difíceis, o tempo encurta e nenhuma pergunta se repete na jornada.</p>
   </section>
   ${vProfile()}
   ${vMatBanner()}
   <section class="rules">
-    <div class="panel"><h3>Cartas escondem perguntas</h3><p>A carta mostra só a área e o dano. A pergunta aparece quando você joga.</p></div>
+    <div class="panel"><h3>Escolha seu caminho</h3><p>Cada carta é um desafio da área. A classe define o caminho: a maioria dos desafios vem dela, e as perguntas ficam mais difíceis a cada nível.</p></div>
     <div class="panel"><h3>Ataque a fraqueza</h3><p>Cada chefe tem uma área fraca. Cartas dessa área causam dano dobrado.</p></div>
     <div class="panel"><h3>Uptime e relógio</h3><p>Errar derruba seu uptime. A partir do Pleno, cada pergunta tem tempo limite.</p></div>
     <div class="panel"><h3>Loja entre chefes</h3><p>Gaste o XP ganho em recuperação, cartas de suporte e melhorias permanentes.</p></div>
   </section>
   <section style="display:flex;flex-direction:column;gap:12px">
-    <h2 style="font-size:24px">Escolha sua classe</h2>
+    <h2 style="font-size:24px">Escolha sua classe e seu caminho</h2>
     <div class="classes">
       ${CLASSES.map((c) => `
         <button class="card d-${c.id}" data-act="cls" data-v="${c.id}">
           <span class="band"><span>${DOM[c.id].nome}</span><span>Classe</span></span>
           <span class="skill">${esc(c.nome)}</span>
-          <span class="desc">${esc(c.txt)}</span>
-          <span class="power"><b>+1</b> dano em ${DOM[c.id].nome}</span>
+          <span class="desc">${esc(c.txt)} No caminho de ${DOM[c.id].nome}, ${Math.round(PESO_CAMINHO * 100)}% dos desafios são da sua área.</span>
+          <span class="power"><b>+1</b> dano nos Desafios de ${DOM[c.id].nome}</span>
         </button>`).join("")}
     </div>
   </section>
@@ -1215,9 +1331,9 @@ function vCard(id, i) {
   if (q.dom === S.cls) tags.push(`<span class="tag">Classe +1</span>`);
   if (S.cert[q.dom]) tags.push(`<span class="tag">Cert. +${S.cert[q.dom]}</span>`);
   return `
-  <button class="card d-${q.dom}${fx.cards.has(id) ? " deal" : ""}" data-act="play" data-v="${i}" aria-label="Carta ${i + 1}: ${esc(S.names[id])}, ${DOM[q.dom].nome}, ${d} de dano" style="animation-delay:${i * 70}ms" ${busy ? "disabled" : ""}>
-    <span class="band"><span>${DOM[q.dom].nome}</span><span>Ataque</span></span>
-    <span class="skill">${esc(S.names[id])}</span>
+  <button class="card d-${q.dom}${fx.cards.has(id) ? " deal" : ""}" data-act="play" data-v="${i}" aria-label="Carta ${i + 1}: ${nomeCarta(q.dom)}, ${d} de dano" style="animation-delay:${i * 70}ms" ${busy ? "disabled" : ""}>
+    <span class="band"><span>${DOM[q.dom].nome}</span><span>${q.dom === S.cls ? "Seu caminho" : "Desafio"}</span></span>
+    <span class="skill">${nomeCarta(q.dom)}</span>
     <span class="tags">${tags.join("")}</span>
     <span class="power"><b>${d}</b> dano</span>
     <span class="key">${i + 1}</span>
@@ -1276,7 +1392,7 @@ function vQuestion() {
   return `
   <div class="overlay">
     <div class="qbox d-${q.dom}${fx.modal ? " enter" : ""}" role="dialog" aria-modal="true" aria-labelledby="qt">
-      <div class="band"><span>${DOM[q.dom].nome} · ${esc(S.names[c.id])}</span><span>${d} de dano${t && !done ? ` · <span id="tnum">${Math.ceil(rem / 1000)}</span> s` : ""}</span></div>
+      <div class="band"><span>${nomeCarta(q.dom)}</span><span>${d} de dano${t && !done ? ` · <span id="tnum">${Math.ceil(rem / 1000)}</span> s` : ""}</span></div>
       ${t && !done ? `<div class="timer${rem < 10000 ? " low" : ""}" id="tbar"><i style="width:${(rem / (t * 1000)) * 100}%"></i></div>` : ""}
       <div class="qbody">
         <h2 id="qt">${rich(q.q)}</h2>
@@ -1402,13 +1518,13 @@ function vEnd() {
   </section>` : ""}`;
 }
 
-/* ================= DLC: Ringue da Matemática =================
+/* ================= evento semanal: Ringue da Matemática =================
  * Treino sem relógio contra um boneco de palha (saco de pancadas) com 1000 de vida.
  * Cada acerto é um soco. Golpe nº k da sequência: dano = força^expoente, com
  *   força    = 1 + 0.1·(k − 1)            → o 1º golpe é 1^1.001 = 1
  *   expoente = 1.001 · 1.1^(k − 1)        → a cada acerto seguido soma 1/10 dele mesmo
- * Errar zera a sequência. As perguntas são de Geometria Espacial (lista de 100 questões + extras), em ordem de dificuldade,
- * e cada uma traz a resolução passo a passo (e, nas de marcar, o motivo de cada alternativa errada).
+ * Errar zera a sequência. A matéria muda toda semana (veja EVENTOS). Em cada nível as perguntas vêm em ordem de
+ * dificuldade, e cada uma traz a resolução passo a passo (e, nas de marcar, o motivo de cada alternativa errada).
  */
 const MAT_HP = 1000;
 const MAT_FORCA_PASSO = 0.1, MAT_EXP_INICIAL = 1.001, MAT_EXP_SOMA = 0.1;
@@ -1417,7 +1533,7 @@ const matForca = (k) => 1 + MAT_FORCA_PASSO * (k - 1);
 const matExpo = (k) => MAT_EXP_INICIAL * (1 + MAT_EXP_SOMA) ** (k - 1);
 const matGolpe = (k) => matForca(k) ** matExpo(k);
 
-const MAT_NIVEIS = [
+const GEO_NIVEIS = [
   {
     nome: "Nível 1", cor: "#7fc8d8", tema: "Geometria de posição",
     txt: "Pontos, retas e planos: como um plano é determinado e as posições relativas entre retas e entre reta e plano.",
@@ -1482,7 +1598,323 @@ const MAT_NIVEIS = [
  *   f: [respostas], lab?: [rótulos], set?: true (qualquer ordem)            → calcular e digitar
  * Baseado na lista "Geometria Espacial · questões e gabarito" (100 questões); os números entre
  * parênteses indicam a questão de origem. Itens sem número foram acrescentados. */
-const MAT_RAW = [
+const POL_NIVEIS = [
+  {
+    nome: "Nível 1", cor: "#7fc8d8", tema: "Conceitos de polinômios",
+    txt: "Grau, valor numérico, raízes, forma fatorada, polinômios idênticos e frações parciais.",
+    fonte: "Polinômios · Lista 1",
+    resumo: [
+      "Polinômio: P(x) = aₙxⁿ + … + a₁x + a₀. O grau é o maior expoente de x com coeficiente diferente de zero.",
+      "Grau de um produto = soma dos graus. Grau de [P(x)]ⁿ = n · grau de P. Numa soma vale o maior grau.",
+      "Valor numérico: P(a) é o resultado de trocar x por a. Se P(a) = 0, a é raiz (ou zero) de P.",
+      "Forma fatorada: P(x) = aₙ(x − r₁)(x − r₂)…(x − rₙ), onde r₁, …, rₙ são as raízes.",
+      "Identicamente nulo: todos os coeficientes valem 0. Polinômios idênticos: coeficientes de mesmo grau iguais.",
+      "Frações parciais: escreva a fração como A/(x − r₁) + B/(x − r₂) + … e ache A, B… trocando x pelas raízes."
+    ]
+  },
+  {
+    nome: "Nível 2", cor: "#9ed3a9", tema: "Divisão de polinômios",
+    txt: "Método da chave, teorema do resto, teorema de D'Alembert e dispositivo de Briot-Ruffini.",
+    fonte: "Polinômios · Lista 2",
+    resumo: [
+      "Divisão: P(x) = D(x) · Q(x) + R(x), com grau de R menor que o grau de D.",
+      "Teorema do resto: o resto da divisão de P(x) por (x − a) é P(a). Para (bx + a), use a raiz x = −a/b.",
+      "D'Alembert: P(x) é divisível por (x − a) se e somente se P(a) = 0.",
+      "Divisível por (x − a)(x − b): basta P(a) = 0 e P(b) = 0.",
+      "Briot-Ruffini: complete os coeficientes com zeros, desça o primeiro, multiplique pela raiz do divisor e some ao próximo. O último número é o resto.",
+      "Se o divisor for bx + a com b ≠ 1, use a raiz −a/b e divida o quociente por b. O resto não muda."
+    ]
+  },
+  {
+    nome: "Nível 3", cor: "#f0a07a", tema: "Raízes e equações algébricas",
+    txt: "Raízes nulas, multiplicidade, abaixamento do grau, raízes complexas conjugadas e raízes racionais.",
+    fonte: "Polinômios · Lista 3, primeira parte",
+    resumo: [
+      "Raízes nulas: se o termo independente é 0, o número de raízes nulas é o menor expoente de x.",
+      "Multiplicidade: quantas vezes o fator (x − a) aparece. Ex.: em (x − 2)³, 2 é raiz tripla.",
+      "Abaixamento do grau: conhecida uma raiz, divida por (x − raiz) com Briot-Ruffini e resolva o quociente.",
+      "Raízes conjugadas: se os coeficientes são reais e a + bi é raiz, então a − bi também é, com a mesma multiplicidade.",
+      "Raiz racional p/q (coeficientes inteiros): p divide o termo independente a₀ e q divide o coeficiente líder aₙ.",
+      "Ferramentas: agrupar termos, x² − a² = (x − a)(x + a) e trocar y = x² em equações biquadradas."
+    ]
+  },
+  {
+    nome: "Nível 4", cor: "#c7a8ff", tema: "Relações de Girard e problemas",
+    txt: "Raízes duplas e triplas com parâmetros, relações de Girard, PA, PG, determinantes e equações irracionais.",
+    fonte: "Polinômios · Lista 3, segunda parte",
+    resumo: [
+      "Girard para ax³ + bx² + cx + d = 0 com raízes r₁, r₂, r₃: r₁ + r₂ + r₃ = −b/a; r₁r₂ + r₁r₃ + r₂r₃ = c/a; r₁r₂r₃ = −d/a.",
+      "Raiz dupla r: dividindo P duas vezes por (x − r), os dois restos são zero.",
+      "Raízes em PA: a − r, a, a + r (soma 3a). Em PG: a/q, a, aq (produto a³).",
+      "Raízes simétricas: r e −r somam zero.",
+      "Expressões úteis: 1/a + 1/b + 1/c = (ab + ac + bc)/abc e a² + b² + c² = (a + b + c)² − 2(ab + ac + bc).",
+      "Equação irracional: isole a raiz, eleve ao quadrado e teste cada solução na equação original."
+    ]
+  }
+];
+
+const POL_RAW = [
+  /* ================= Nível 1 · Lista 1 ================= */
+  { l: 0, q: "Com P(x) = 2x³ − x² + x + 3, calcule P(2).", f: ["17"],
+    s: ["Valor numérico: troque x por 2.", "P(2) = 2·2³ − 2² + 2 + 3 = 2·8 − 4 + 2 + 3.", "16 − 4 + 2 + 3 = 17."] },
+  { l: 0, q: "Se P(x) tem grau 4, qual é o grau de [P(x)]³ + [P(x)]² + 3P(x)?", o: ["12", "20", "24", "4"],
+    ow: [null, "20 é 12 + 8: numa soma os graus não se somam, vale o maior.", "24 multiplica os expoentes 4·3·2, mas cada termo tem o próprio grau.", "4 é o grau de 3P(x) sozinho; a soma tem o grau do maior termo."],
+    s: ["Grau de uma potência: grau de [P]ⁿ = n · grau de P.", "[P]³ tem grau 3·4 = 12; [P]² tem grau 2·4 = 8; 3P tem grau 4.", "Numa soma, o grau é o do termo de maior grau. Só [P]³ tem grau 12, então nada cancela.", "Grau = 12."] },
+  { l: 0, q: "p(x) e q(x) têm graus n e m. Qual é o grau de 2(x − 1)³·p(x)·q⁴(x)?", o: ["3 + n + 4m", "12nm", "3nm⁴", "3 + n + m⁴"],
+    ow: [null, "Multiplicou os graus; num produto de polinômios os graus se somam.", "Multiplicou em vez de somar e elevou m à quarta.", "q⁴(x) tem grau 4·m, não m⁴: elevar à 4ª multiplica o grau por 4."],
+    s: ["Num produto, os graus dos fatores se somam. A constante 2 tem grau 0.", "(x − 1)³ tem grau 3, p(x) tem grau n e q⁴(x) tem grau 4m.", "Total: 3 + n + 4m."] },
+  { l: 0, q: "O número 3 é raiz de P(x) = x³ − 3x² + 2x − 6?", o: ["Sim, porque P(3) = 0", "Não, porque P(3) = 6", "Não, porque P(3) = −6", "Não, porque P(3) = 54"],
+    ow: [null, "6 é o valor antes de somar o −6 final: 27 − 27 + 6 = 6, e ainda falta − 6.", "−6 é P(0), o termo independente. Para testar a raiz 3 é preciso calcular P(3).", "54 aparece trocando o sinal de −3x²: 27 + 27 + 6 − 6. O certo é 27 − 27."],
+    s: ["a é raiz quando P(a) = 0.", "P(3) = 3³ − 3·3² + 2·3 − 6 = 27 − 27 + 6 − 6 = 0.", "Logo 3 é raiz. Agrupando: x²(x − 3) + 2(x − 3) = (x − 3)(x² + 2)."] },
+  { l: 0, q: "Qual é a soma das raízes de P(x) = −2(x + 2)(x − 3)(x + 5)?", f: ["-4"],
+    s: ["Na forma fatorada, cada fator (x − r) dá a raiz r.", "x + 2 = 0 ⇒ x = −2; x − 3 = 0 ⇒ x = 3; x + 5 = 0 ⇒ x = −5. O −2 da frente só multiplica, não é raiz.", "Soma: −2 + 3 − 5 = −4."] },
+  { l: 0, q: "Qual polinômio tem raízes −2, −1 e 2?", o: ["x³ + x² − 4x − 4", "x³ − x² − 4x + 4", "x³ − x² − 4x − 4", "x³ + x² + 4x + 4"],
+    ow: [null, "Esse é (x − 1)(x² − 4): tem raízes 1, 2 e −2. Os sinais foram trocados.", "Teste x = −1: −1 − 1 + 4 − 4 = −2 ≠ 0.", "Teste x = 2: 8 + 4 + 8 + 4 = 24 ≠ 0."],
+    s: ["Raiz r ⇒ fator (x − r). Raízes −2, −1 e 2 ⇒ (x + 2)(x + 1)(x − 2).", "(x + 2)(x − 2) = x² − 4.", "(x² − 4)(x + 1) = x³ + x² − 4x − 4."] },
+  { l: 0, q: "Com P(x) = x² − 2x + 1, calcule P(i).", f: ["-2i"],
+    s: ["P(i) = i² − 2i + 1.", "Como i² = −1: P(i) = −1 − 2i + 1.", "P(i) = −2i."] },
+  { l: 0, q: "Com P(x) = x² − 2x + 1, calcule P(1 + i).", f: ["-1"],
+    s: ["Repare que P(x) = x² − 2x + 1 = (x − 1)².", "P(1 + i) = (1 + i − 1)² = i².", "i² = −1."] },
+  { l: 0, q: "Para que valor real de m o polinômio P(x) = (m² − 1)x³ + (m + 1)x² − x + 4 é do 2º grau?", f: ["1"],
+    s: ["Para ser do 2º grau: coeficiente de x³ igual a 0 e coeficiente de x² diferente de 0.", "m² − 1 = 0 ⇒ m = 1 ou m = −1.", "m + 1 ≠ 0 ⇒ m ≠ −1.", "Sobra m = 1, e P(x) = 2x² − x + 4."] },
+  { l: 0, q: "Para que valor real de m o polinômio P(x) = (m² − 1)x³ + (m + 1)x² − x + 4 é do 1º grau?", f: ["-1"],
+    s: ["Para ser do 1º grau: coeficientes de x³ e de x² iguais a 0 (o de x já é −1 ≠ 0).", "m² − 1 = 0 ⇒ m = ±1. m + 1 = 0 ⇒ m = −1.", "O valor que atende as duas condições é m = −1, e P(x) = −x + 4."] },
+  { l: 0, q: "Para que valor de a a expressão (a² − 1)x⁴ + (a² − a − 2)x³ + ax² + x é um polinômio do 2º grau?", o: ["−1", "1", "2", "0"],
+    ow: [null, "Com a = 1, o coeficiente de x³ fica 1 − 1 − 2 = −2 ≠ 0: o grau seria 3.", "Com a = 2, o coeficiente de x⁴ fica 4 − 1 = 3 ≠ 0: o grau seria 4.", "Com a = 0, o coeficiente de x⁴ fica −1: o grau seria 4 (e o x² sumiria)."],
+    s: ["Os coeficientes de x⁴ e x³ precisam ser 0, e o de x² precisa ser diferente de 0.", "a² − 1 = 0 ⇒ a = 1 ou a = −1.", "a² − a − 2 = 0 ⇒ (a − 2)(a + 1) = 0 ⇒ a = 2 ou a = −1.", "O valor comum é a = −1, e o coeficiente de x² fica a = −1 ≠ 0."] },
+  { l: 0, q: "Se P(x) = 2x³ − kx² + 3x − 2k, para que valor de k temos P(2) = 4?", f: ["3"],
+    s: ["P(2) = 2·8 − k·4 + 3·2 − 2k = 16 − 4k + 6 − 2k = 22 − 6k.", "22 − 6k = 4 ⇒ 6k = 18 ⇒ k = 3."] },
+  { l: 0, q: "Sabendo que P(−1) = 0, calcule a em P(x) = −2x³ − 4x² − 3x + 2a.", f: ["-1/2"],
+    s: ["P(−1) = −2(−1)³ − 4(−1)² − 3(−1) + 2a.", "= −2(−1) − 4(1) + 3 + 2a = 2 − 4 + 3 + 2a = 1 + 2a.", "1 + 2a = 0 ⇒ a = −1/2 (−0.5)."] },
+  { l: 0, q: "Sabendo que −3 é raiz de P(x) = x³ + 4x² − ax + 1, calcule a.", f: ["-10/3"],
+    s: ["−3 é raiz ⇒ P(−3) = 0.", "P(−3) = (−3)³ + 4(−3)² − a(−3) + 1 = −27 + 36 + 3a + 1 = 10 + 3a.", "10 + 3a = 0 ⇒ a = −10/3 ≈ −3.33.", "O gabarito da lista traz −10/2, mas a conta correta dá −10/3."] },
+  { l: 0, q: "Determine o polinômio do 1º grau P(x) = ax + b tal que P(5) = 13 e P(3) = 7.", f: ["3", "-2"], lab: ["a =", "b ="],
+    s: ["P(5) = 5a + b = 13 e P(3) = 3a + b = 7.", "Subtraindo as equações: 2a = 6 ⇒ a = 3.", "3·3 + b = 7 ⇒ b = −2. P(x) = 3x − 2."] },
+  { l: 0, q: "P(x) = x³ + (a − 2)x² + (b − 4)x − 3 admite as raízes 1 e −1. Calcule a e b.", f: ["5", "3"], lab: ["a =", "b ="],
+    s: ["P(1) = 1 + (a − 2) + (b − 4) − 3 = a + b − 8. Como 1 é raiz: a + b = 8.", "P(−1) = −1 + (a − 2) − (b − 4) − 3 = a − b − 2. Como −1 é raiz: a − b = 2.", "Somando: 2a = 10 ⇒ a = 5, e então b = 3."] },
+  { l: 0, q: "Em P(x) = 2x³ − 6x² + mx + n, temos P(2) = 0 e P(−1) = −6. Calcule m e n.", f: ["2", "4"], lab: ["m =", "n ="],
+    s: ["P(2) = 16 − 24 + 2m + n = −8 + 2m + n = 0 ⇒ 2m + n = 8.", "P(−1) = −2 − 6 − m + n = −8 − m + n = −6 ⇒ −m + n = 2.", "Subtraindo a 2ª da 1ª: 3m = 6 ⇒ m = 2. Então n = 2 + m = 4."] },
+  { l: 0, q: "Ache a, b e c para que P(x) = (a + b − 1)x³ + (b + c − 3)x² + (c − 1)x seja identicamente nulo.", f: ["-1", "2", "1"], lab: ["a =", "b =", "c ="],
+    s: ["Identicamente nulo: todos os coeficientes valem 0.", "Coeficiente de x: c − 1 = 0 ⇒ c = 1.", "Coeficiente de x²: b + c − 3 = 0 ⇒ b = 2.", "Coeficiente de x³: a + b − 1 = 0 ⇒ a = −1."] },
+  { l: 0, q: "Sendo x³ + 1 ≡ (x + 1)(x² + ax + b) para todo x real, determine a e b.", f: ["-1", "1"], lab: ["a =", "b ="],
+    s: ["Desenvolva: (x + 1)(x² + ax + b) = x³ + (a + 1)x² + (a + b)x + b.", "Compare com x³ + 0x² + 0x + 1: a + 1 = 0, a + b = 0 e b = 1.", "a = −1 e b = 1 (confere: a + b = 0)."] },
+  { l: 0, q: "Ache m, n e p para que P₁(x) = mx² + px² + 2mx − nx + 4 e P₂(x) = 3x² + 5x + 2p + 2 sejam idênticos.", f: ["2", "-1", "1"], lab: ["m =", "n =", "p ="],
+    s: ["Agrupe P₁: (m + p)x² + (2m − n)x + 4.", "Compare com P₂ termo a termo: m + p = 3; 2m − n = 5; 4 = 2p + 2.", "Da última: p = 1. Então m = 3 − 1 = 2 e n = 2·2 − 5 = −1."] },
+  { l: 0, q: "Seja P(x + 1) = 3x² − x + 5. Calcule P(2) e P(−3).", f: ["7", "57"], lab: ["P(2) =", "P(−3) ="],
+    s: ["Para P(2), escolha x com x + 1 = 2, ou seja, x = 1: P(2) = 3·1 − 1 + 5 = 7.", "Para P(−3), x + 1 = −3 ⇒ x = −4: P(−3) = 3·16 − (−4) + 5 = 48 + 4 + 5 = 57."] },
+  { l: 0, q: "Dado P(x) = 2x³ − x² + x + 3, calcule [P(2) − 2P(−1)] ÷ P(1/2).", f: ["38/7"],
+    s: ["P(2) = 16 − 4 + 2 + 3 = 17.", "P(−1) = −2 − 1 − 1 + 3 = −1, então 2P(−1) = −2.", "P(1/2) = 2·(1/8) − 1/4 + 1/2 + 3 = 1/4 − 1/4 + 1/2 + 3 = 7/2.", "[17 − (−2)] ÷ 7/2 = 19 · 2/7 = 38/7 ≈ 5.43."] },
+  { l: 0, q: "P(x) = ax² + bx + c tem P(1) = 0, P(2) = 7 e P(−1) = 4. Ache a, b e c.", f: ["3", "-2", "-1"], lab: ["a =", "b =", "c ="],
+    s: ["P(1): a + b + c = 0. P(2): 4a + 2b + c = 7. P(−1): a − b + c = 4.", "Subtraindo a 3ª da 1ª: 2b = −4 ⇒ b = −2. Então a + c = 2.", "Na 2ª: 4a − 4 + c = 7 ⇒ 4a + c = 11. Com a + c = 2: 3a = 9 ⇒ a = 3 e c = −1.", "P(x) = 3x² − 2x − 1 (e P(0) = −1)."] },
+  { l: 0, q: "Seja P(x + 1) = 3x² − x + 5. Escreva P(x) = ax² + bx + c.", f: ["3", "-7", "9"], lab: ["a =", "b =", "c ="],
+    s: ["Chame t = x + 1, ou seja, x = t − 1: P(t) = 3(t − 1)² − (t − 1) + 5.", "3(t² − 2t + 1) − t + 1 + 5 = 3t² − 6t + 3 − t + 6 = 3t² − 7t + 9.", "Trocando t por x: P(x) = 3x² − 7x + 9. Conferindo: P(2) = 12 − 14 + 9 = 7, igual à questão anterior."] },
+  { l: 0, q: "Num polinômio P(x) do 3º grau, o coeficiente de x³ é 1. Se P(1) = P(2) = 0 e P(3) = 30, calcule P(−1).", f: ["66"],
+    s: ["1 e 2 são raízes: P(x) = (x − 1)(x − 2)(x − r), em que r é a terceira raiz.", "P(3) = (3 − 1)(3 − 2)(3 − r) = 2·1·(3 − r) = 30 ⇒ 3 − r = 15 ⇒ r = −12.", "P(x) = (x − 1)(x − 2)(x + 12).", "P(−1) = (−2)(−3)(11) = 66."] },
+  { l: 0, q: "Se (−x − 14)/(x² + 3x − 4) ≡ A/(x − 1) + B/(x + 4), quanto vale A + B?", f: ["-1"],
+    s: ["x² + 3x − 4 = (x − 1)(x + 4). Somando as frações: A(x + 4) + B(x − 1) = −x − 14 para todo x.", "x = 1: 5A = −15 ⇒ A = −3.", "x = −4: −5B = 4 − 14 = −10 ⇒ B = 2.", "A + B = −1."] },
+  { l: 0, q: "Calcule k para que p(x) = kx² + kx + 1 satisfaça p(x) − x = p(x − 1).", f: ["1/2"],
+    s: ["p(x − 1) = k(x − 1)² + k(x − 1) + 1 = kx² − 2kx + k + kx − k + 1 = kx² − kx + 1.", "p(x) − x = kx² + kx + 1 − x = kx² + (k − 1)x + 1.", "Igualando os coeficientes de x: k − 1 = −k ⇒ 2k = 1 ⇒ k = 1/2."] },
+  { l: 0, q: "Determine A, B e C sabendo que (5 − 3x)/(x³ − 5x² + 6x) ≡ A/x + B/(x − 2) + C/(x − 3).", f: ["5/6", "1/2", "-4/3"], lab: ["A =", "B =", "C ="],
+    s: ["Fatore o denominador: x³ − 5x² + 6x = x(x² − 5x + 6) = x(x − 2)(x − 3).", "Multiplicando tudo por ele: 5 − 3x = A(x − 2)(x − 3) + Bx(x − 3) + Cx(x − 2).", "x = 0: 5 = A·(−2)(−3) = 6A ⇒ A = 5/6.", "x = 2: 5 − 6 = B·2·(−1) ⇒ −1 = −2B ⇒ B = 1/2.", "x = 3: 5 − 9 = C·3·1 ⇒ C = −4/3."] },
+
+  /* ================= Nível 2 · Lista 2 ================= */
+  { l: 1, q: "Determine o resto da divisão de P(x) = x⁴ − 2x³ + x − 1 por x − 2.", f: ["1"],
+    s: ["Teorema do resto: o resto da divisão por (x − a) é P(a). Aqui a = 2.", "P(2) = 16 − 16 + 2 − 1 = 1."] },
+  { l: 1, q: "Calcule o resto da divisão de P(x) = 2x³ − x² + 5x − 3 por x − 4.", f: ["129"],
+    s: ["Resto = P(4).", "P(4) = 2·64 − 16 + 20 − 3 = 128 − 16 + 20 − 3 = 129."] },
+  { l: 1, q: "Calcule o resto da divisão de P(x) = 2x³ − 4x² + x − 1 por x − 1.", f: ["-2"],
+    s: ["Resto = P(1).", "P(1) = 2 − 4 + 1 − 1 = −2."] },
+  { l: 1, q: "Calcule o resto da divisão de P(x) = x⁴ + 2x² − x − 5 por x + 3.", f: ["97"],
+    s: ["x + 3 = x − (−3), então o resto é P(−3).", "(−3)⁴ = 81; 2·(−3)² = 18; −(−3) = +3.", "P(−3) = 81 + 18 + 3 − 5 = 97.", "O gabarito da lista traz 98, mas a conta correta dá 97."] },
+  { l: 1, q: "4x⁴ + 3x³ − 7x² + 2x − 2 é divisível por x − 1?", o: ["Sim, porque P(1) = 0", "Não, porque P(1) = −2", "Não, porque P(−1) ≠ 0", "Sim, porque P(−1) = 0"],
+    ow: [null, "−2 é o termo independente, ou seja, P(0). O teste para x − 1 é P(1).", "P(−1) testa a divisão por x + 1, não por x − 1.", "P(−1) = 4 − 3 − 7 − 2 − 2 = −10, e o teste para x − 1 é P(1)."],
+    s: ["D'Alembert: P(x) é divisível por (x − a) se e somente se P(a) = 0.", "P(1) = 4 + 3 − 7 + 2 − 2 = 0.", "Logo é divisível por x − 1."] },
+  { l: 1, q: "P(x) = x² − 3x + 2 é divisível por x + 3?", o: ["Não, o resto é 20", "Sim, o resto é 0", "Não, o resto é 2", "Não, o resto é −20"],
+    ow: [null, "As raízes de x² − 3x + 2 são 1 e 2; −3 não é raiz.", "2 é P(3). Mas x + 3 = x − (−3), então o teste é P(−3).", "Cuidado com os sinais: (−3)² = 9 e −3·(−3) = +9, então P(−3) = 9 + 9 + 2 = 20."],
+    s: ["O resto da divisão por x + 3 é P(−3).", "P(−3) = (−3)² − 3(−3) + 2 = 9 + 9 + 2 = 20.", "Resto 20 ≠ 0: não é divisível. (x² − 3x + 2 = (x − 1)(x − 2).)"] },
+  { l: 1, q: "Calcule a para que P(x) = x³ + (a − 1)x + 10 seja divisível por x − 5.", f: ["-26"],
+    s: ["Divisível por x − 5 ⇔ P(5) = 0.", "P(5) = 125 + 5(a − 1) + 10 = 125 + 5a − 5 + 10 = 130 + 5a.", "130 + 5a = 0 ⇒ a = −26."] },
+  { l: 1, q: "Determine a para que P(x) = 2x³ + 5x² − ax + 2 seja divisível por x − 2.", f: ["19"],
+    s: ["Divisível por x − 2 ⇔ P(2) = 0.", "P(2) = 16 + 20 − 2a + 2 = 38 − 2a.", "38 − 2a = 0 ⇒ a = 19."] },
+  { l: 1, q: "O resto da divisão de P(x) = x³ + ax² − x + a por x − 1 é 4. Calcule a.", f: ["2"],
+    s: ["Resto = P(1) = 1 + a − 1 + a = 2a.", "2a = 4 ⇒ a = 2."] },
+  { l: 1, q: "Calcule a para que o resto da divisão de P(x) = ax³ − 2x + 1 por x − 3 seja 4.", f: ["1/3"],
+    s: ["Resto = P(3) = 27a − 6 + 1 = 27a − 5.", "27a − 5 = 4 ⇒ 27a = 9 ⇒ a = 1/3."] },
+  { l: 1, q: "A divisão de P(x) por x² + 1 tem quociente x − 2 e resto 1. O polinômio P(x) é", o: ["x³ − 2x² + x − 1", "x³ − 2x² + x − 2", "x² + x + 1", "x³ − 2x² + x + 1"],
+    ow: [null, "Esse é só D·Q; faltou somar o resto 1.", "O grau não bate: D tem grau 2 e Q grau 1, então P tem grau 3.", "(x² + 1)(x − 2) termina em −2; somando 1 dá −1, não +1."],
+    s: ["P(x) = D(x)·Q(x) + R(x).", "(x² + 1)(x − 2) = x³ − 2x² + x − 2.", "Somando o resto 1: P(x) = x³ − 2x² + x − 1."] },
+  { l: 1, q: "O resto da divisão de p(x) = x³ − 2x² + x − 1 por q(x) = x² − x + 1 é r(x). Quanto vale r(1)?", o: ["−1", "1", "0", "−2"],
+    ow: [null, "r(x) = −x, então r(1) = −1: atenção ao sinal.", "q(x) não divide p(x): o resto é −x, não zero.", "Revise a última subtração: (−x² − 1) − (−x² + x − 1) = −x."],
+    s: ["Método da chave: x³ ÷ x² = x, e x·(x² − x + 1) = x³ − x² + x.", "(x³ − 2x² + x − 1) − (x³ − x² + x) = −x² − 1.", "−x² ÷ x² = −1, e −1·(x² − x + 1) = −x² + x − 1.", "(−x² − 1) − (−x² + x − 1) = −x. O resto é r(x) = −x (grau menor que 2).", "r(1) = −1."] },
+  { l: 1, q: "Dividindo p(x) por 2x − 1, obtém-se quociente x² − x e resto m. Se p(−1) = 0, quanto vale m?", f: ["6"],
+    s: ["p(x) = (2x − 1)(x² − x) + m.", "p(−1) = (2·(−1) − 1)((−1)² − (−1)) + m = (−3)(2) + m = −6 + m.", "−6 + m = 0 ⇒ m = 6."] },
+  { l: 1, q: "Qual é o resto da divisão de x⁵ − 2x⁴ + x² + 1 por 2x + 1?", f: ["35/32"],
+    s: ["A raiz do divisor 2x + 1 é x = −1/2, e o resto é P(−1/2).", "(−1/2)⁵ = −1/32; −2·(−1/2)⁴ = −2/16 = −1/8; (−1/2)² = 1/4.", "P(−1/2) = −1/32 − 4/32 + 8/32 + 32/32 = 35/32 ≈ 1.09."] },
+  { l: 1, q: "O resto da divisão de P(x) = xⁿ + aⁿ por Q(x) = x + a, sendo n par, é", o: ["2aⁿ", "0", "aⁿ", "−aⁿ"],
+    ow: [null, "Daria 0 se n fosse ímpar, porque aí (−a)ⁿ = −aⁿ.", "Faltou somar os dois termos: (−a)ⁿ + aⁿ.", "Com n par, (−a)ⁿ é positivo e igual a aⁿ."],
+    s: ["O resto da divisão por x + a é P(−a).", "P(−a) = (−a)ⁿ + aⁿ. Como n é par, (−a)ⁿ = aⁿ.", "Resto = aⁿ + aⁿ = 2aⁿ."] },
+  { l: 1, q: "Use Briot-Ruffini para dividir x³ + 8 por x + 2. Digite os coeficientes do quociente e o resto.", f: ["1", "-2", "4", "0"], lab: ["coeficiente de x² =", "coeficiente de x =", "termo independente =", "resto ="],
+    s: ["Complete os coeficientes com zeros: 1, 0, 0, 8. A raiz do divisor x + 2 é −2.", "Desce o 1.", "1·(−2) + 0 = −2.", "(−2)·(−2) + 0 = 4.", "4·(−2) + 8 = 0 → este é o resto.", "Quociente x² − 2x + 4, resto 0."] },
+  { l: 1, q: "Na divisão de P(x) = x³ + x² − 10x + 8 por x − 1, obtém-se o quociente Q(x). Quais são as raízes de Q(x) = 0?", f: ["-4", "2"], set: true,
+    s: ["Briot-Ruffini com a raiz 1 e coeficientes 1, 1, −10, 8.", "Desce 1; 1·1 + 1 = 2; 2·1 − 10 = −8; −8·1 + 8 = 0 (resto).", "Q(x) = x² + 2x − 8. Δ = 4 + 32 = 36.", "x = (−2 ± 6)/2 ⇒ x = 2 ou x = −4."] },
+  { l: 1, q: "Determine o quociente e o resto da divisão de x³ + 2x² − 3x − 4 por 2x − 1.", f: ["1/2", "5/4", "-7/8", "-39/8"], lab: ["coeficiente de x² =", "coeficiente de x =", "termo independente =", "resto ="],
+    s: ["2x − 1 = 2(x − 1/2). Faça Briot-Ruffini com a raiz 1/2 e depois divida o quociente por 2.", "Coeficientes 1, 2, −3, −4. Desce 1.", "1·(1/2) + 2 = 5/2.", "(5/2)·(1/2) − 3 = 5/4 − 3 = −7/4.", "(−7/4)·(1/2) − 4 = −7/8 − 4 = −39/8 → resto.", "Quociente de x − 1/2: x² + (5/2)x − 7/4. Dividindo por 2: (1/2)x² + (5/4)x − 7/8. O resto continua −39/8."] },
+  { l: 1, q: "Divida P(x) = x⁴ − 3x³ + 4x² + x − 1 por D(x) = x² − 2x + 4. Escreva Q(x) = ax² + bx + c e R(x) = dx + e.", f: ["1", "-1", "-2", "1", "7"], lab: ["a =", "b =", "c =", "d =", "e ="],
+    s: ["x⁴ ÷ x² = x². x²·D = x⁴ − 2x³ + 4x². Subtraindo: −x³ + 0x² + x − 1.", "−x³ ÷ x² = −x. −x·D = −x³ + 2x² − 4x. Subtraindo: −2x² + 5x − 1.", "−2x² ÷ x² = −2. −2·D = −2x² + 4x − 8. Subtraindo: x + 7.", "Q(x) = x² − x − 2 e R(x) = x + 7 (grau 1 < 2, a divisão para aqui)."] },
+  { l: 1, q: "Se P(x) = x³ + ax² − bx + 8 é divisível por (x + 2)(x − 1), quanto valem a e b?", f: ["-3", "6"], lab: ["a =", "b ="],
+    s: ["Divisível por (x + 2)(x − 1) ⇔ P(−2) = 0 e P(1) = 0.", "P(1) = 1 + a − b + 8 = 0 ⇒ a − b = −9.", "P(−2) = −8 + 4a + 2b + 8 = 0 ⇒ 4a + 2b = 0 ⇒ b = −2a.", "a + 2a = −9 ⇒ a = −3 e b = 6."] },
+  { l: 1, q: "Calcule os valores reais de m para que o resto da divisão de P(x) = x³ + 3x² + 5x + m por x − m seja m³.", f: ["0", "-2"], set: true,
+    s: ["Resto = P(m) = m³ + 3m² + 5m + m = m³ + 3m² + 6m.", "m³ + 3m² + 6m = m³ ⇒ 3m² + 6m = 0.", "3m(m + 2) = 0 ⇒ m = 0 ou m = −2."] },
+  { l: 1, q: "Determine b e c para que P(x) = x⁴ + x² + bx + c seja divisível por x − 2 e deixe resto 4 na divisão por x + 2.", f: ["-1", "-18"], lab: ["b =", "c ="],
+    s: ["P(2) = 16 + 4 + 2b + c = 0 ⇒ 2b + c = −20.", "P(−2) = 16 + 4 − 2b + c = 4 ⇒ −2b + c = −16.", "Somando: 2c = −36 ⇒ c = −18. Então 2b = −20 + 18 ⇒ b = −1."] },
+  { l: 1, q: "Determine o polinômio do 2º grau P(x) = ax² + bx + c que deixa restos 4, 9 e 18 na divisão por x, x − 1 e x − 2.", f: ["2", "3", "4"], lab: ["a =", "b =", "c ="],
+    s: ["Pelo teorema do resto: P(0) = 4, P(1) = 9 e P(2) = 18.", "P(0) = c = 4.", "P(1) = a + b + 4 = 9 ⇒ a + b = 5. P(2) = 4a + 2b + 4 = 18 ⇒ 2a + b = 7.", "Subtraindo: a = 2 e b = 3. P(x) = 2x² + 3x + 4."] },
+  { l: 1, q: "Determine m e n de modo que P(x) = 2x⁴ − x³ + mx² − nx + 2 seja divisível por (x − 2)(x + 1).", f: ["-6", "1"], lab: ["m =", "n ="],
+    s: ["P(2) = 32 − 8 + 4m − 2n + 2 = 26 + 4m − 2n = 0 ⇒ 2m − n = −13.", "P(−1) = 2 + 1 + m + n + 2 = 5 + m + n = 0 ⇒ m + n = −5.", "Somando: 3m = −18 ⇒ m = −6, e n = −5 − (−6) = 1."] },
+  { l: 1, q: "O polinômio P(x) = x⁴ − 4x³ + mx² + 4x + n é divisível por (x − 1)(x − 2). Calcule 5m + 2n.", f: ["7"],
+    s: ["P(1) = 1 − 4 + m + 4 + n = 0 ⇒ m + n = −1.", "P(2) = 16 − 32 + 4m + 8 + n = 0 ⇒ 4m + n = 8.", "Subtraindo: 3m = 9 ⇒ m = 3 e n = −4.", "5m + 2n = 15 − 8 = 7."] },
+  { l: 1, q: "Dado P(x) = 4x⁴ − 5x² − 3bx + a, calcule a e b para que P(x) seja divisível por x² − 1.", f: ["1", "0"], lab: ["a =", "b ="],
+    s: ["x² − 1 = (x − 1)(x + 1), então P(1) = 0 e P(−1) = 0.", "P(1) = 4 − 5 − 3b + a = 0 ⇒ a − 3b = 1.", "P(−1) = 4 − 5 + 3b + a = 0 ⇒ a + 3b = 1.", "Somando: 2a = 2 ⇒ a = 1, e então b = 0."] },
+  { l: 1, q: "Determine o polinômio do 3º grau que se anula para x = 1 e que, dividido por x + 1, x − 2 e x + 2, deixa resto 6. Escreva P(x) = ax³ + bx² + cx + d.", f: ["1", "1", "-4", "2"], lab: ["a =", "b =", "c =", "d ="],
+    s: ["Resto 6 nas três divisões ⇒ P(−1) = P(2) = P(−2) = 6. Então P(x) − 6 tem raízes −1, 2 e −2.", "P(x) − 6 = k(x + 1)(x − 2)(x + 2), ou seja, P(x) = k(x + 1)(x² − 4) + 6.", "P(1) = 0: k·2·(−3) + 6 = 0 ⇒ k = 1.", "P(x) = (x + 1)(x² − 4) + 6 = x³ + x² − 4x − 4 + 6 = x³ + x² − 4x + 2."] },
+  { l: 1, q: "O polinômio P(x) = 2x³ − ax² + bx + 2 é divisível por 2x² + 5x − 2. Calcule a − b.", f: ["4"],
+    s: ["O quociente tem grau 1 e começa com x (2x³ ÷ 2x² = x): P(x) = (2x² + 5x − 2)(x + k).", "Termo independente: −2·k = 2 ⇒ k = −1.", "(2x² + 5x − 2)(x − 1) = 2x³ − 2x² + 5x² − 5x − 2x + 2 = 2x³ + 3x² − 7x + 2.", "Comparando: −a = 3 ⇒ a = −3 e b = −7. Então a − b = −3 + 7 = 4.", "O gabarito da lista traz a = −7 e b = 7, mas a multiplicação acima mostra a = −3 e b = −7."] },
+  { l: 1, q: "No polinômio P(x) de grau 3, o coeficiente de x³ é 2, e P(x) é divisível por x² − 5x + 6 e por x² − 4x + 4. O termo independente é", o: ["−24", "24", "−6", "0"],
+    ow: [null, "O sinal: 2·(−2)²·(−3) = 2·4·(−3) = −24.", "−6 é o produto 2·(−3) sem o fator (−2)² = 4.", "0 só se 0 fosse raiz, e as raízes são 2 e 3."],
+    s: ["x² − 5x + 6 = (x − 2)(x − 3) e x² − 4x + 4 = (x − 2)².", "Para ser divisível pelos dois, P precisa de (x − 2)² e de (x − 3). Com grau 3: P(x) = 2(x − 2)²(x − 3).", "Termo independente = P(0) = 2·(−2)²·(−3) = 2·4·(−3) = −24."] },
+
+  /* ================= Nível 3 · Lista 3, primeira parte ================= */
+  { l: 2, q: "Determine o número de raízes nulas do polinômio P(x) = −2x⁵ + 6x³ − 3x².", f: ["2"],
+    s: ["O termo independente é 0, então zero é raiz.", "Coloque a menor potência em evidência: P(x) = x²(−2x³ + 6x − 3).", "O fator x² mostra que zero é raiz dupla: 2 raízes nulas (o menor expoente é 2)."] },
+  { l: 2, q: "Qual é o grau de P(x) = 4x²(x² − 16)(x² + 9)³?", f: ["10"],
+    s: ["O grau de um produto é a soma dos graus.", "x² tem grau 2; (x² − 16) tem grau 2; (x² + 9)³ tem grau 3·2 = 6.", "2 + 2 + 6 = 10."] },
+  { l: 2, q: "Considerando (x − 2)²(x − 1)³(x² + 3x − 4) = 0, qual é a multiplicidade da raiz 1?", f: ["4"],
+    s: ["Fatore x² + 3x − 4: raízes 1 e −4, então x² + 3x − 4 = (x − 1)(x + 4).", "A equação fica (x − 2)²(x − 1)³(x − 1)(x + 4) = (x − 2)²(x − 1)⁴(x + 4).", "O fator (x − 1) aparece 4 vezes: multiplicidade 4."] },
+  { l: 2, q: "Qual é a multiplicidade da raiz −1 na equação x³ + x² − 3x − 3 = 0?", f: ["1"],
+    s: ["Agrupe: x²(x + 1) − 3(x + 1) = (x + 1)(x² − 3).", "x² − 3 = 0 dá ±√3, que não é −1.", "(x + 1) aparece uma vez: −1 é raiz simples (multiplicidade 1)."] },
+  { l: 2, q: "Resolva x³ − 7x² + 12x = 0.", f: ["0", "3", "4"], set: true,
+    s: ["Coloque x em evidência: x(x² − 7x + 12) = 0.", "x = 0 ou x² − 7x + 12 = 0.", "x² − 7x + 12 = (x − 3)(x − 4) ⇒ x = 3 ou x = 4.", "S = {0, 3, 4}."] },
+  { l: 2, q: "Resolva x³ − 4x² + 3x = 0.", f: ["0", "1", "3"], set: true,
+    s: ["x(x² − 4x + 3) = 0.", "x² − 4x + 3 = (x − 1)(x − 3).", "S = {0, 1, 3}."] },
+  { l: 2, q: "Resolva x³ + 3x² = x + 3.", f: ["-3", "1", "-1"], set: true,
+    s: ["Passe tudo para um lado: x³ + 3x² − x − 3 = 0.", "Agrupe: x²(x + 3) − 1(x + 3) = (x + 3)(x² − 1).", "x + 3 = 0 ⇒ x = −3; x² − 1 = 0 ⇒ x = ±1.", "S = {−3, −1, 1}."] },
+  { l: 2, q: "Resolva x³ + x² − 4x − 4 = 0.", f: ["-1", "2", "-2"], set: true,
+    s: ["Agrupe: x²(x + 1) − 4(x + 1) = (x + 1)(x² − 4).", "x + 1 = 0 ⇒ x = −1; x² − 4 = 0 ⇒ x = ±2.", "S = {−1, −2, 2}."] },
+  { l: 2, q: "Resolva x⁴ − 5x² + 4 = 0.", f: ["1", "-1", "2", "-2"], set: true,
+    s: ["Equação biquadrada: troque y = x². Fica y² − 5y + 4 = 0.", "(y − 1)(y − 4) = 0 ⇒ y = 1 ou y = 4.", "x² = 1 ⇒ x = ±1; x² = 4 ⇒ x = ±2.", "S = {±1, ±2}."] },
+  { l: 2, q: "Resolva x³ − 6x² + 10x = 0.", f: ["0", "3+i", "3-i"], set: true,
+    s: ["x(x² − 6x + 10) = 0 ⇒ x = 0 ou x² − 6x + 10 = 0.", "Δ = 36 − 40 = −4, e √(−4) = 2i.", "x = (6 ± 2i)/2 = 3 ± i.", "S = {0, 3 + i, 3 − i}."] },
+  { l: 2, q: "Resolva x³ + 2x² + 25x = −50.", f: ["-2", "5i", "-5i"], set: true,
+    s: ["x³ + 2x² + 25x + 50 = 0.", "Agrupe: x²(x + 2) + 25(x + 2) = (x + 2)(x² + 25).", "x = −2 ou x² = −25 ⇒ x = ±5i.", "S = {−2, 5i, −5i}."] },
+  { l: 2, q: "Determine a equação x³ + bx² + cx + d = 0 com S = {3, 5}, sendo 3 raiz de multiplicidade 2.", f: ["-11", "39", "-45"], lab: ["b =", "c =", "d ="],
+    s: ["3 dupla e 5 simples: (x − 3)²(x − 5) = 0.", "(x − 3)² = x² − 6x + 9.", "(x² − 6x + 9)(x − 5) = x³ − 5x² − 6x² + 30x + 9x − 45 = x³ − 11x² + 39x − 45."] },
+  { l: 2, q: "Determine as outras raízes de P(x) = x³ + 2x² − 5x − 6, sabendo que 2 é raiz.", f: ["-1", "-3"], set: true,
+    s: ["Abaixe o grau com Briot-Ruffini usando a raiz 2 e os coeficientes 1, 2, −5, −6.", "Desce 1; 1·2 + 2 = 4; 4·2 − 5 = 3; 3·2 − 6 = 0 (resto zero, confirma a raiz).", "Quociente x² + 4x + 3 = (x + 1)(x + 3).", "Outras raízes: −1 e −3."] },
+  { l: 2, q: "Sabendo que 2 é raiz da equação x³ + 2x² − 5x + c = 0, calcule c.", f: ["-6"],
+    s: ["2 é raiz ⇒ P(2) = 0.", "8 + 8 − 10 + c = 0 ⇒ 6 + c = 0 ⇒ c = −6.", "Com c = −6 a equação é a mesma da questão anterior: raízes 2, −1 e −3."] },
+  { l: 2, q: "Uma das raízes da equação 2x³ − 4x² − 2x + 4 = 0 é 1. Resolva a equação.", f: ["1", "-1", "2"], set: true,
+    s: ["Briot-Ruffini com a raiz 1: coeficientes 2, −4, −2, 4 → 2, −2, −4, resto 0.", "Quociente 2x² − 2x − 4 = 2(x² − x − 2) = 2(x − 2)(x + 1).", "S = {1, −1, 2}."] },
+  { l: 2, q: "Determine as raízes de P(x) = x⁴ − x³ − 2x² + 6x − 4, sabendo que 1 + i é uma delas. Digite as outras três.", f: ["1-i", "1", "-2"], set: true,
+    s: ["Coeficientes reais ⇒ o conjugado 1 − i também é raiz.", "(x − (1 + i))(x − (1 − i)) = (x − 1)² − i² = x² − 2x + 2.", "Dividindo P(x) por x² − 2x + 2 obtém-se x² + x − 2.", "x² + x − 2 = (x + 2)(x − 1). Outras raízes: 1 − i, 1 e −2."] },
+  { l: 2, q: "Resolva x³ − 2x² + 9x − 18 = 0, sabendo que uma raiz é da forma bi.", f: ["2", "3i", "-3i"], set: true,
+    s: ["Agrupe: x²(x − 2) + 9(x − 2) = (x − 2)(x² + 9).", "x − 2 = 0 ⇒ x = 2. x² + 9 = 0 ⇒ x = ±3i (a raiz da forma bi é 3i).", "S = {2, 3i, −3i}."] },
+  { l: 2, q: "Determine as raízes de x⁴ − x³ − 11x² = x + 12, sendo −i uma delas.", f: ["i", "-i", "4", "-3"], set: true,
+    s: ["Escreva x⁴ − x³ − 11x² − x − 12 = 0.", "−i é raiz e os coeficientes são reais ⇒ i também é. (x − i)(x + i) = x² + 1.", "Dividindo por x² + 1: x⁴ − x³ − 11x² − x − 12 = (x² + 1)(x² − x − 12).", "x² − x − 12 = (x − 4)(x + 3). S = {i, −i, 4, −3}."] },
+  { l: 2, q: "Uma das raízes da equação x⁴ − 9x³ + 30x² − 42x + 20 = 0 é 3 + i. Calcule as outras.", f: ["3-i", "1", "2"], set: true,
+    s: ["Coeficientes reais ⇒ 3 − i também é raiz.", "(x − 3 − i)(x − 3 + i) = (x − 3)² − i² = x² − 6x + 10.", "Dividindo: x⁴ − 9x³ + 30x² − 42x + 20 = (x² − 6x + 10)(x² − 3x + 2).", "x² − 3x + 2 = (x − 1)(x − 2). Outras raízes: 3 − i, 1 e 2."] },
+  { l: 2, q: "O polinômio P(x) tem coeficientes reais, é divisível por x² + 4 e P(1 − i) = 0. Qual é o menor grau que P(x) pode ter?", o: ["4", "2", "3", "5"],
+    ow: [null, "x² + 4 sozinho já tem grau 2, e ainda faltam as raízes 1 ± i.", "As raízes complexas vêm em pares conjugados: não dá para ter grau ímpar só com elas.", "É possível com grau 4; não é preciso uma raiz a mais."],
+    s: ["x² + 4 = 0 ⇒ x = ±2i: duas raízes.", "1 − i é raiz e os coeficientes são reais ⇒ 1 + i também é.", "No mínimo 4 raízes ⇒ grau mínimo 4: P(x) = (x² + 4)(x² − 2x + 2)."] },
+  { l: 2, q: "Qual é o menor grau que pode ter uma equação algébrica de coeficientes reais com raízes 2, i e 1 + i?", o: ["5", "3", "4", "6"],
+    ow: [null, "Esquece os conjugados: com coeficientes reais, −i e 1 − i também são raízes.", "Contou só um dos conjugados; são dois pares complexos mais o 2.", "Dá para ter grau 5; 6 teria uma raiz sobrando."],
+    s: ["Coeficientes reais ⇒ raízes complexas vêm com o conjugado.", "i traz −i; 1 + i traz 1 − i; 2 é real e vem sozinho.", "Raízes: 2, i, −i, 1 + i, 1 − i ⇒ grau mínimo 5."] },
+  { l: 2, q: "Entre os números abaixo, qual não pode ser raiz de P(x) = 3x⁴ + bx³ + cx² + dx − 4, com coeficientes inteiros?", o: ["3/4", "2/3", "4", "1"],
+    ow: [null, "2/3: p = 2 divide 4 e q = 3 divide 3, então é candidata.", "4 = 4/1: p = 4 divide 4 e q = 1 divide 3, então é candidata.", "1 = 1/1: é candidata (1 divide 4 e 1 divide 3)."],
+    s: ["Teorema das raízes racionais: se p/q (fração irredutível) é raiz, p divide a₀ = −4 e q divide aₙ = 3.", "p ∈ {±1, ±2, ±4} e q ∈ {1, 3}.", "Em 3/4, q = 4 não divide 3: não pode ser raiz."] },
+  { l: 2, q: "Quais são as raízes inteiras do polinômio P(x) = x³ − x² − 4?", f: ["2"],
+    s: ["Candidatas inteiras: divisores de −4: ±1, ±2, ±4.", "P(1) = −4; P(−1) = −6; P(2) = 8 − 4 − 4 = 0 ✓; P(−2) = −16; P(±4) ≠ 0.", "Dividindo por x − 2: x² + x + 2, com Δ = 1 − 8 < 0 (raízes não reais).", "Única raiz inteira: 2. Assim P(x) = (x − 2)(x² + x + 2)."] },
+  { l: 2, q: "Determine as raízes do polinômio P(x) = 4x³ + 3x² − 25x + 6.", f: ["2", "1/4", "-3"], set: true,
+    s: ["Candidatas p/q: p divide 6 e q divide 4.", "Testando x = 2: 32 + 12 − 50 + 6 = 0 ✓.", "Briot-Ruffini com 2: 4, 11, −3, resto 0. Quociente 4x² + 11x − 3.", "Δ = 121 + 48 = 169 ⇒ x = (−11 ± 13)/8 ⇒ x = 1/4 ou x = −3.", "S = {2, 1/4, −3}."] },
+  { l: 2, q: "Determine as raízes do polinômio P(x) = 2x³ − x² − 2x + 1.", f: ["1/2", "1", "-1"], set: true,
+    s: ["Agrupe: x²(2x − 1) − 1(2x − 1) = (2x − 1)(x² − 1).", "2x − 1 = 0 ⇒ x = 1/2; x² − 1 = 0 ⇒ x = ±1.", "S = {1/2, 1, −1}."] },
+  { l: 2, q: "Resolva 2x³ − 7x² + 7x − 2 = 0.", f: ["1", "2", "1/2"], set: true,
+    s: ["Soma dos coeficientes: 2 − 7 + 7 − 2 = 0 ⇒ x = 1 é raiz.", "Briot-Ruffini com 1: 2, −5, 2, resto 0. Quociente 2x² − 5x + 2.", "Δ = 25 − 16 = 9 ⇒ x = (5 ± 3)/4 ⇒ x = 2 ou x = 1/2.", "S = {1, 2, 1/2}."] },
+  { l: 2, q: "Resolva x⁵ + 5x⁴ + 6x³ − 2x² − 7x − 3 = 0, sabendo que −1 é raiz tripla. Digite as outras duas raízes.", f: ["1", "-3"], set: true,
+    s: ["Aplique Briot-Ruffini três vezes com a raiz −1.", "1ª: 1, 5, 6, −2, −7, −3 → 1, 4, 2, −4, −3, resto 0.", "2ª: 1, 4, 2, −4, −3 → 1, 3, −1, −3, resto 0.", "3ª: 1, 3, −1, −3 → 1, 2, −3, resto 0. Sobra x² + 2x − 3 = (x + 3)(x − 1).", "Outras raízes: 1 e −3."] },
+  { l: 2, q: "O número 3 é raiz dupla de x⁴ − 7x³ + 13x² + 3x − 18 = 0. Determine as outras duas raízes.", f: ["-1", "2"], set: true,
+    s: ["Briot-Ruffini com 3: 1, −7, 13, 3, −18 → 1, −4, 1, 6, resto 0.", "De novo com 3: 1, −4, 1, 6 → 1, −1, −2, resto 0.", "Sobra x² − x − 2 = (x − 2)(x + 1).", "Outras raízes: 2 e −1."] },
+  { l: 2, q: "Os números 1 e −1 são raízes de multiplicidade 2 de P(x) = (x − 1)·q(x). Se P(x) tem grau 4 e coeficiente líder 1, então q(x) é", o: ["x³ + x² − x − 1", "x³ − 3x² + 3x − 1", "x³ + 3x² + 3x + 1", "x³ − 3x² + 3x + 1"],
+    ow: [null, "Esse é (x − 1)³: daria 1 como raiz tripla e nenhum −1.", "Esse é (x + 1)³: daria −1 triplo em q, e P teria 1 só simples.", "Esse polinômio nem tem 1 ou −1 como raiz."],
+    s: ["P(x) = (x − 1)²(x + 1)².", "Como P(x) = (x − 1)·q(x), q(x) = (x − 1)(x + 1)².", "(x + 1)² = x² + 2x + 1, e (x − 1)(x² + 2x + 1) = x³ + 2x² + x − x² − 2x − 1 = x³ + x² − x − 1."] },
+  { l: 2, q: "Um polinômio p(x) de grau 3 é divisível por x + 2, deixa resto 3 na divisão por x − 1 e tem 0 como raiz de multiplicidade 2. p(x) é", o: ["x³ + 2x²", "2x³ + x²", "x³ + 2x", "3x³"],
+    ow: [null, "2x³ + x² = x²(2x + 1): a raiz não nula é −1/2, não −2.", "x³ + 2x = x(x² + 2): zero é só raiz simples.", "3x³ tem zero como raiz tripla e não é divisível por x + 2."],
+    s: ["0 raiz dupla e −2 raiz (divisível por x + 2) ⇒ p(x) = kx²(x + 2).", "Resto 3 na divisão por x − 1 ⇒ p(1) = k·1·3 = 3 ⇒ k = 1.", "p(x) = x²(x + 2) = x³ + 2x²."] },
+  { l: 2, q: "Um polinômio de coeficientes reais tem termo independente nulo, é divisível por x² − 1 e tem 2 − i como raiz de multiplicidade 3. Seu grau n satisfaz", o: ["n ≥ 9", "n ≥ 6", "n ≥ 8", "n ≥ 5"],
+    ow: [null, "Contou só 2 − i (3 vezes) e o 2 + i (3 vezes); faltaram 0, 1 e −1.", "Faltou uma das raízes: 0, 1 e −1 somam 3, e 2 ± i somam 6.", "Esqueceu que o conjugado 2 + i também tem multiplicidade 3."],
+    s: ["Termo independente nulo ⇒ 0 é raiz (1 raiz).", "Divisível por x² − 1 ⇒ 1 e −1 são raízes (2 raízes).", "2 − i tripla e coeficientes reais ⇒ 2 + i também tripla (6 raízes).", "Total mínimo: 1 + 2 + 6 = 9 ⇒ n ≥ 9."] },
+
+  /* ================= Nível 4 · Lista 3, segunda parte ================= */
+  { l: 3, q: "Determine p de modo que a equação x³ − px² + 3x − 1 = 0 admita raiz tripla.", f: ["3"],
+    s: ["Raiz tripla r: x³ − px² + 3x − 1 = (x − r)³.", "Girard: r·r·r = −(−1)/1 = 1 ⇒ r = 1.", "(x − 1)³ = x³ − 3x² + 3x − 1 ⇒ p = 3."] },
+  { l: 3, q: "Os números 1 e 2 + i são raízes de x³ + ax² + bx − c = 0, com a, b e c reais. Calcule c.", f: ["5"],
+    s: ["Coeficientes reais ⇒ 2 − i também é raiz. As raízes são 1, 2 + i e 2 − i.", "Girard: produto das raízes = −(termo independente)/1 = −(−c) = c.", "Produto: 1·(2 + i)(2 − i) = 1·(4 − i²) = 5 ⇒ c = 5."] },
+  { l: 3, q: "Encontre a, b e c, sabendo que 2, 4 e −3 são raízes de x³ + ax² + bx + c = 0.", f: ["-3", "-10", "24"], lab: ["a =", "b =", "c ="],
+    s: ["Girard (coeficiente líder 1): soma = −a; soma dos produtos dois a dois = b; produto = −c.", "Soma: 2 + 4 − 3 = 3 ⇒ a = −3.", "Produtos dois a dois: 2·4 + 2·(−3) + 4·(−3) = 8 − 6 − 12 = −10 ⇒ b = −10.", "Produto: 2·4·(−3) = −24 ⇒ c = 24."] },
+  { l: 3, q: "A equação x³ + mx² + 2x + n = 0, com m e n reais, admite 1 + i como raiz. Calcule m e n.", f: ["-2", "0"], lab: ["m =", "n ="],
+    s: ["Raízes: 1 + i, 1 − i (conjugada) e uma real r.", "Produtos dois a dois = 2: (1 + i)(1 − i) + r(1 + i) + r(1 − i) = 2 + 2r = 2 ⇒ r = 0.", "Soma = −m: (1 + i) + (1 − i) + 0 = 2 ⇒ m = −2.", "Produto = −n: 2·0 = 0 ⇒ n = 0."] },
+  { l: 3, q: "Sabendo que 1 é raiz dupla de x³ + ax² − 2x + b = 0, determine a + b.", f: ["1"],
+    s: ["Briot-Ruffini com 1: coeficientes 1, a, −2, b → 1, a + 1, a − 1, resto a + b − 1.", "1ª condição: a + b − 1 = 0 ⇒ a + b = 1.", "(De novo com 1: 1, a + 2, resto 2a + 1 = 0 ⇒ a = −1/2 e b = 3/2, o que confirma a + b = 1.)"] },
+  { l: 3, q: "O número 2 é raiz dupla da equação ax³ + bx + 16 = 0. Calcule a e b.", f: ["1", "-12"], lab: ["a =", "b ="],
+    s: ["Coeficientes a, 0, b, 16. Briot-Ruffini com 2: a, 2a, 4a + b, resto 8a + 2b + 16.", "De novo com 2 (sobre a, 2a, 4a + b): a, 4a, resto 12a + b.", "Os dois restos são zero: 8a + 2b + 16 = 0 e 12a + b = 0 ⇒ b = −12a.", "8a − 24a + 16 = 0 ⇒ a = 1 e b = −12."] },
+  { l: 3, q: "Calcule m e n de modo que 2 seja raiz dupla da equação x³ + mx² − 8x + n = 0.", f: ["-1", "12"], lab: ["m =", "n ="],
+    s: ["Raízes: 2, 2 e r.", "Girard, produtos dois a dois = −8: 2·2 + 2r + 2r = −8 ⇒ 4r = −12 ⇒ r = −3.", "Soma = −m: 2 + 2 − 3 = 1 ⇒ m = −1.", "Produto = −n: 2·2·(−3) = −12 ⇒ n = 12."] },
+  { l: 3, q: "Resolva √(x + √(x − 1)) = √7.", f: ["5"],
+    s: ["Elevando ao quadrado: x + √(x − 1) = 7 ⇒ √(x − 1) = 7 − x (exige 7 − x ≥ 0).", "De novo ao quadrado: x − 1 = 49 − 14x + x² ⇒ x² − 15x + 50 = 0.", "x = 5 ou x = 10. Teste: em x = 10, 7 − x = −3 < 0, não serve.", "x = 5: √(5 + 2) = √7 ✓. S = {5}."] },
+  { l: 3, q: "Resolva x + √(3x − 11) = 7.", f: ["5"],
+    s: ["Isole a raiz: √(3x − 11) = 7 − x (exige x ≤ 7).", "Ao quadrado: 3x − 11 = 49 − 14x + x² ⇒ x² − 17x + 60 = 0.", "x = 5 ou x = 12. x = 12 não serve (7 − 12 < 0).", "x = 5: 5 + √4 = 7 ✓. S = {5}."] },
+  { l: 3, q: "Resolva x³ − 3x² − 4x + 12 = 0, sabendo que duas de suas raízes são simétricas.", f: ["2", "-2", "3"], set: true,
+    s: ["Raízes r, −r e s. Girard: r + (−r) + s = 3 ⇒ s = 3.", "Briot-Ruffini com 3: 1, −3, −4, 12 → 1, 0, −4, resto 0. Quociente x² − 4.", "x² − 4 = 0 ⇒ x = ±2. S = {−2, 2, 3}."] },
+  { l: 3, q: "Resolva x³ − 3x² − 6x + 8 = 0, sabendo que suas raízes estão em PA.", f: ["-2", "1", "4"], set: true,
+    s: ["Raízes em PA: a − r, a, a + r. Soma 3a = 3 ⇒ a = 1 é raiz.", "Briot-Ruffini com 1: 1, −3, −6, 8 → 1, −2, −8, resto 0.", "x² − 2x − 8 = (x − 4)(x + 2).", "S = {−2, 1, 4} (PA de razão 3)."] },
+  { l: 3, q: "Resolva x³ − 9x² + 23x − 15 = 0, sabendo que suas raízes estão em PA.", f: ["1", "3", "5"], set: true,
+    s: ["Raízes a − r, a, a + r. Soma 3a = 9 ⇒ a = 3.", "Briot-Ruffini com 3: 1, −9, 23, −15 → 1, −6, 5, resto 0.", "x² − 6x + 5 = (x − 1)(x − 5).", "S = {1, 3, 5}."] },
+  { l: 3, q: "Resolva x³ − 9x² + 24x − 20 = 0, sabendo que duas de suas raízes são iguais.", f: ["2", "5"], lab: ["raiz dupla =", "raiz simples ="],
+    s: ["Raízes r, r e s. Girard: 2r + s = 9; r² + 2rs = 24; r²s = 20.", "De 2r + s = 9: s = 9 − 2r. Em r² + 2r(9 − 2r) = 24: −3r² + 18r − 24 = 0 ⇒ r² − 6r + 8 = 0 ⇒ r = 2 ou r = 4.", "r = 2 ⇒ s = 5 e r²s = 20 ✓. (r = 4 ⇒ s = 1 e r²s = 16 ✗.)", "S = {2, 5}, com 2 raiz dupla."] },
+  { l: 3, q: "Resolva x³ − 10x² + 31x − 30 = 0, sabendo que uma das raízes é igual à diferença das outras duas.", f: ["2", "3", "5"], set: true,
+    s: ["Raízes a, b, c com a = b − c, ou seja, a + c = b.", "Girard: a + b + c = 10 ⇒ b + b = 10 ⇒ b = 5.", "Briot-Ruffini com 5: 1, −10, 31, −30 → 1, −5, 6, resto 0.", "x² − 5x + 6 = (x − 2)(x − 3). S = {2, 3, 5} (e 2 = 5 − 3)."] },
+  { l: 3, q: "Sendo a, b e c as raízes de x³ − 2x² + 3x − 4 = 0, calcule 1/a + 1/b + 1/c.", f: ["3/4"],
+    s: ["Girard: a + b + c = 2; ab + ac + bc = 3; abc = 4.", "1/a + 1/b + 1/c = (bc + ac + ab)/(abc).", "= 3/4 = 0.75."] },
+  { l: 3, q: "Sendo a, b e c as raízes de x³ − 4x² + 5x + 3 = 0, calcule a/(bc) + b/(ac) + c/(ab).", f: ["-2"],
+    s: ["Girard: a + b + c = 4; ab + ac + bc = 5; abc = −3.", "Com denominador comum abc: a/(bc) + b/(ac) + c/(ab) = (a² + b² + c²)/(abc).", "a² + b² + c² = (a + b + c)² − 2(ab + ac + bc) = 16 − 10 = 6.", "6/(−3) = −2."] },
+  { l: 3, q: "Sendo a, b e c as raízes de 2x³ − 30x² + 15x − 3 = 0, calcule log[1/(ab) + 1/(bc) + 1/(ac)].", f: ["1"],
+    s: ["Girard (divida por 2): a + b + c = 30/2 = 15; abc = 3/2.", "1/(ab) + 1/(bc) + 1/(ac) = (c + a + b)/(abc) = 15 ÷ 3/2 = 10.", "log 10 = 1."] },
+  { l: 3, q: "Sendo a, b e c as raízes de 2x³ − 3x² + 5x + 1 = 0, calcule E = a²b² + a²c² + b²c².", f: ["31/4"],
+    s: ["Girard: a + b + c = 3/2; ab + ac + bc = 5/2; abc = −1/2.", "(ab + ac + bc)² = a²b² + a²c² + b²c² + 2abc(a + b + c).", "E = (5/2)² − 2·(−1/2)·(3/2) = 25/4 + 3/2 = 25/4 + 6/4 = 31/4 = 7.75."] },
+  { l: 3, q: "Resolva 64x³ − 56x² + 14x − 1 = 0, sabendo que suas raízes estão em PG.", f: ["1/8", "1/4", "1/2"], set: true,
+    s: ["Raízes em PG: a/q, a, aq. Produto = a³ = −(−1)/64 = 1/64 ⇒ a = 1/4.", "Briot-Ruffini com 1/4: 64, −56, 14, −1 → 64, −40, 4, resto 0.", "64x² − 40x + 4 = 0 ⇒ 16x² − 10x + 1 = 0 ⇒ x = (10 ± 6)/32.", "x = 1/2 ou x = 1/8. S = {1/8, 1/4, 1/2} (razão 2)."] },
+  { l: 3, q: "As raízes da equação x³ − 6x² + kx + 64 = 0 estão em PG. Calcule k.", f: ["-24"],
+    s: ["Raízes a/q, a, aq: produto a³ = −64 ⇒ a = −4 é raiz.", "P(−4) = −64 − 6·16 − 4k + 64 = −96 − 4k = 0.", "k = −24."] },
+  { l: 3, q: "As raízes de x² + bx + 12 = 0 são, cada uma, 7 unidades maiores que as raízes de x² + βx + 12 = 0. Calcule β.", f: ["7"],
+    s: ["Sejam r e s as raízes de x² + βx + 12: r + s = −β e rs = 12.", "As raízes da outra são r + 7 e s + 7, com produto 12: (r + 7)(s + 7) = rs + 7(r + s) + 49 = 12.", "12 + 7(r + s) + 49 = 12 ⇒ r + s = −7.", "β = −(r + s) = 7."] },
+  { l: 3, q: "Dado f = | x  x  x ; x + 1  −2  x − 1 ; x  0  1 | (determinante 3×3, linhas separadas por ;), determine as raízes de f.", f: ["0", "√3", "-√3"], set: true,
+    s: ["Pela 1ª linha: f = x·(−2·1 − (x − 1)·0) − x·((x + 1)·1 − (x − 1)·x) + x·((x + 1)·0 − (−2)·x).", "= −2x − x(x + 1 − x² + x) + 2x² = −2x − x(−x² + 2x + 1) + 2x².", "= −2x + x³ − 2x² − x + 2x² = x³ − 3x.", "x(x² − 3) = 0 ⇒ x = 0 ou x = ±√3."] },
+  { l: 3, q: "Sabendo que −2 é raiz de f(x) = | x  −1  1 ; 1  x  0 ; 0  k  x |, com k real, determine k.", f: ["10"],
+    s: ["Pela 1ª linha: f(x) = x·(x·x − 0·k) − (−1)·(1·x − 0·0) + 1·(1·k − x·0).", "f(x) = x³ + x + k.", "f(−2) = −8 − 2 + k = 0 ⇒ k = 10."] },
+  { l: 3, q: "Com k = 10, f(x) = x³ + x + 10 tem −2 como raiz. Determine as demais raízes.", f: ["1+2i", "1-2i"], set: true,
+    s: ["Briot-Ruffini com −2: coeficientes 1, 0, 1, 10 → 1, −2, 5, resto 0.", "Quociente x² − 2x + 5. Δ = 4 − 20 = −16 ⇒ √Δ = 4i.", "x = (2 ± 4i)/2 = 1 ± 2i."] },
+  { l: 3, q: "Se m é raiz da equação x⁶ − (m + 1)x⁵ + 32 = 0, determine o resto da divisão do polinômio por x − 1.", f: ["30"],
+    s: ["m é raiz: m⁶ − (m + 1)m⁵ + 32 = 0 ⇒ m⁶ − m⁶ − m⁵ + 32 = 0 ⇒ m⁵ = 32 ⇒ m = 2.", "O polinômio é P(x) = x⁶ − 3x⁵ + 32.", "Resto da divisão por x − 1 = P(1) = 1 − 3 + 32 = 30.", "O gabarito da lista traz resto 0, mas P(1) = 30."] },
+  { l: 3, q: "Resolva x⁴ − 2x² − 3x − 2 = 0.", f: ["-1", "2", "-1/2+√3/2i", "-1/2-√3/2i"], set: true,
+    s: ["Candidatas racionais: ±1, ±2. P(−1) = 1 − 2 + 3 − 2 = 0 ✓; P(2) = 16 − 8 − 6 − 2 = 0 ✓.", "Dividindo por (x + 1)(x − 2) = x² − x − 2: quociente x² + x + 1.", "x² + x + 1 = 0: Δ = 1 − 4 = −3 ⇒ x = (−1 ± i√3)/2.", "S = {−1, 2, −1/2 + (√3/2)i, −1/2 − (√3/2)i}."] },
+  { l: 3, q: "Resolva x³ + 4x² + 2x − 4 = 0.", f: ["-2", "-1+√3", "-1-√3"], set: true,
+    s: ["Candidatas: ±1, ±2, ±4. P(−2) = −8 + 16 − 4 − 4 = 0 ✓.", "Briot-Ruffini com −2: 1, 4, 2, −4 → 1, 2, −2, resto 0.", "x² + 2x − 2 = 0: Δ = 4 + 8 = 12 ⇒ x = (−2 ± 2√3)/2 = −1 ± √3.", "S = {−2, −1 + √3, −1 − √3}."] },
+  { l: 3, q: "Resolva x⁴ + 2x³ − 2x² + 2x − 3 = 0.", f: ["1", "-3", "i", "-i"], set: true,
+    s: ["Soma dos coeficientes: 1 + 2 − 2 + 2 − 3 = 0 ⇒ x = 1 é raiz.", "Briot-Ruffini com 1: 1, 3, 1, 3, resto 0. Quociente x³ + 3x² + x + 3.", "Agrupe: x²(x + 3) + (x + 3) = (x + 3)(x² + 1).", "S = {1, −3, i, −i}."] },
+  { l: 3, q: "Resolva 2x⁴ − 3x³ − 13x² + 37x − 15 = 0.", f: ["-3", "1/2", "2+i", "2-i"], set: true,
+    s: ["Candidatas p/q: p divide 15, q divide 2. P(−3) = 162 + 81 − 117 − 111 − 15 = 0 ✓.", "Briot-Ruffini com −3: 2, −3, −13, 37, −15 → 2, −9, 14, −5, resto 0.", "Com 1/2 em 2x³ − 9x² + 14x − 5: 2, −8, 10, resto 0 ✓. Sobra 2x² − 8x + 10 = 2(x² − 4x + 5).", "x² − 4x + 5 = 0: Δ = −4 ⇒ x = 2 ± i. S = {−3, 1/2, 2 + i, 2 − i}."] }
+];
+
+const GEO_RAW = [
   /* ================= Nível 1 · geometria de posição ================= */
   { l: 0, q: "Quatro pontos distintos e não coplanares determinam exatamente quantos planos? (Questão 06)", f: ["4"],
     s: ["Um plano fica determinado por três pontos não colineares.", "Como os 4 pontos não são coplanares, nenhum trio deles é colinear e cada trio gera um plano diferente.", "Número de trios: C(4,3) = 4. São 4 planos, as quatro faces de um tetraedro."] },
@@ -1753,6 +2185,30 @@ const MAT_RAW = [
   { l: 3, q: "Os centros de três esferas não são colineares. Qual é o maior número possível de planos tangentes às três? (Questão 81)", f: ["8"],
     s: ["Cada plano tangente deixa cada esfera de um lado: para cada esfera há 2 escolhas de lado.", "Com 3 esferas, são 2³ = 8 combinações de lados.", "Em posição favorável (esferas afastadas), cada combinação dá um plano tangente: no máximo 8."] }
 ];
+
+/* ================= evento semanal =================
+ * O Ringue da Matemática é um evento semanal: cada semana tem uma matéria.
+ * A semana vira na segunda-feira às 00:00 de Brasília (UTC−3) e as matérias
+ * seguem a ordem de EVENTOS, em rodízio. Recordes e ranking valem por semana. */
+const EVENTOS = [
+  { id: "polinomios", materia: "Polinômios", niveis: POL_NIVEIS, raw: POL_RAW,
+    desc: "Polinômios em quatro níveis: conceitos, divisão, raízes e equações algébricas, e relações de Girard.",
+    exemplos: ["<code>0.5</code> ou <code>1/2</code>, <code>-10/3</code>", "<code>2√3</code>, <code>-1+√3</code>", "<code>3-i</code>, <code>2i</code>, <code>-1/2+√3/2i</code>"] },
+  { id: "geometria-espacial", materia: "Geometria espacial", niveis: GEO_NIVEIS, raw: GEO_RAW,
+    desc: "Geometria espacial em quatro níveis: posição de retas e planos, perpendicularismo, poliedros e corpos redondos.",
+    exemplos: ["<code>2.5</code> ou <code>5/2</code>", "<code>6√3</code> ou <code>10.39</code>", "<code>36π</code>, <code>8√3/3</code> ou <code>113.1</code> (unidades como cm³ podem ficar de fora)"] }
+];
+const SEMANA_MS = 7 * 24 * 3600 * 1000;
+const EV_INICIO = Date.UTC(2026, 10, 30, 3); /* segunda-feira, 30/11/2026, 00:00 em Brasília */
+function semanaDoEvento(agora = Date.now()) {
+  const n = Math.floor((agora - EV_INICIO) / SEMANA_MS);
+  const inicio = EV_INICIO + n * SEMANA_MS;
+  const ev = EVENTOS[((n % EVENTOS.length) + EVENTOS.length) % EVENTOS.length];
+  return { ...ev, semana: new Date(inicio - 3 * 3600 * 1000).toISOString().slice(0, 10), fim: inicio + SEMANA_MS };
+}
+const EVENTO = semanaDoEvento();
+const MAT_NIVEIS = EVENTO.niveis;
+const MAT_RAW = EVENTO.raw;
 const MQ = MAT_RAW.map((r, id) => ({ id, ...r }));
 
 /* ---------- leitor de respostas ----------
@@ -1829,21 +2285,40 @@ function matNum(x) {
 const matExpoTxt = (k) => String(Math.round(matExpo(k) * 1000) / 1000);
 const matFormula = (k) => `${matForca(k).toFixed(1).replace(/\.0$/, "")}<sup>${matExpoTxt(k)}</sup>`;
 
-/* ---------- recordes da DLC (por conta, neste aparelho) ---------- */
-const MAT_KEY = "masmorra-dlc-geometria-espacial";
-function matRecordes() {
-  try { const d = JSON.parse(localStorage.getItem(MAT_KEY)); return (d && d[USER.name.toLowerCase()]) || {}; } catch (e) { return {}; }
+/* ---------- recordes e ranking do evento (na nuvem, por semana) ---------- */
+let EV_REC = {}, EV_RANK = [];
+function matRecordes() { return EV_REC; }
+function evPrazo(agora = Date.now()) {
+  const h = Math.max(0, Math.ceil((EVENTO.fim - agora) / 3600000));
+  const d = Math.floor(h / 24);
+  const quando = h <= 1 ? "na próxima hora" : h <= 24 ? `em ${h} horas` : d === 1 ? "em 1 dia" : `em ${d} dias`;
+  return `Termina ${quando}`;
+}
+async function evCarregar() {
+  if (!USER) { EV_REC = {}; EV_RANK = []; return; }
+  const [a, b] = await Promise.all([Auth.recordesEvento(EVENTO.semana), Auth.rankingEvento(EVENTO.semana)]);
+  if (a.ok) { EV_REC = {}; a.recordes.forEach((r) => { EV_REC[r.nivel] = { best: r.pontos, ko: r.ko, combo: r.combo }; }); }
+  if (b.ok) EV_RANK = b.ranking;
 }
 function matSalvaRecorde(lvl, r) {
-  let d = {};
-  try { d = JSON.parse(localStorage.getItem(MAT_KEY)) || {}; } catch (e) { d = {}; }
-  const k = USER.name.toLowerCase();
-  const meu = d[k] || {}, ant = meu[lvl] || { best: 0, ko: false, combo: 0 };
+  const ant = EV_REC[lvl] || { best: 0, ko: false, combo: 0 };
   const novo = r.score > ant.best;
-  meu[lvl] = { best: Math.max(ant.best, r.score), ko: ant.ko || r.ko, combo: Math.max(ant.combo, r.combo) };
-  d[k] = meu;
-  try { localStorage.setItem(MAT_KEY, JSON.stringify(d)); } catch (e) { /* sem armazenamento: o recorde só vale nesta sessão */ }
+  EV_REC[lvl] = { best: Math.max(ant.best, r.score), ko: ant.ko || r.ko, combo: Math.max(ant.combo, r.combo) };
+  const m = S.m;
+  Auth.salvarEvento({ semana: EVENTO.semana, evento: EVENTO.id, nivel: lvl, score: r.score, ko: r.ko, combo: r.combo })
+    .then((x) => { if (!x.ok && m) m.saveError = x.error; return evCarregar(); })
+    .catch(() => { if (m) m.saveError = "Não foi possível salvar o recorde na nuvem."; })
+    .then(() => { if (S.screen === "mat-end" || S.screen === "mat-home" || S.screen === "start") render(); });
   return novo;
+}
+function vEvRanking() {
+  return `
+    <div class="panel">
+      <h3>Ranking da semana</h3>
+      ${EV_RANK.length ? `<ol class="rank">${EV_RANK.map((r, i) => `<li class="${USER && r.name === USER.name ? "mine" : ""}"><span class="pos">${i + 1}º</span><span class="nm">${esc(r.name)}${r.kos ? ` · ${r.kos} KO` : ""}</span><span class="pts">${r.pontos}</span></li>`).join("")}</ol>`
+        : `<p class="muted">Ninguém pontuou nesta semana ainda. A pontuação de cada jogador é a soma do melhor resultado em cada nível.</p>`}
+      <p class="note">${evPrazo()}. Na segunda-feira começa um evento com outra matéria e o ranking recomeça.</p>
+    </div>`;
 }
 
 /* ---------- regras ---------- */
@@ -2001,10 +2476,10 @@ function vMatBanner() {
   <section class="panel dlc-banner">
     <div class="mini-bag" aria-hidden="true">${MAT_SACO}</div>
     <div class="dlc-txt">
-      <span class="eyebrow"><span class="dlc-tag">DLC</span> Ringue da Matemática</span>
-      <h2>Soque o boneco de palha com contas</h2>
-      <p class="muted">Geometria espacial em quatro níveis, sem relógio e com a resolução completa de cada pergunta. Cada acerto é um soco, e a sequência de acertos faz o golpe crescer até o nocaute.</p>
-      <div class="row"><button class="btn" data-act="mat-home">Entrar no ringue</button>${kos ? `<span class="chip">${kos} de 4 nocautes</span>` : ""}</div>
+      <span class="eyebrow"><span class="dlc-tag">Evento da semana</span> ${evPrazo()}</span>
+      <h2>Ringue da Matemática: ${esc(EVENTO.materia)}</h2>
+      <p class="muted">${esc(EVENTO.desc)} Sem relógio e com a resolução completa de cada pergunta. Cada acerto é um soco, e a sequência de acertos faz o golpe crescer até o nocaute. Toda segunda-feira começa um evento com outra matéria.</p>
+      <div class="row"><button class="btn" data-act="mat-home">Entrar no ringue</button>${kos ? `<span class="chip">${kos} de 4 nocautes nesta semana</span>` : ""}</div>
     </div>
   </section>`;
 }
@@ -2049,9 +2524,9 @@ function vMatHome() {
   }
   return `
   <section class="title">
-    <span class="eyebrow"><span class="dlc-tag">DLC</span> Masmorra do Deploy</span>
-    <h1>Ringue da <span>Matemática</span></h1>
-    <p class="lead">Geometria espacial em quatro níveis: posição de retas e planos, perpendicularismo, poliedros e corpos redondos. Um boneco de palha com ${MAT_HP} de vida, pendurado como saco de pancadas: cada resposta certa é um soco. Não tem relógio, e toda pergunta, certa ou errada, mostra a resolução completa.</p>
+    <span class="eyebrow"><span class="dlc-tag">Evento da semana</span> ${evPrazo()}</span>
+    <h1>Ringue da Matemática: <span>${esc(EVENTO.materia)}</span></h1>
+    <p class="lead">${esc(EVENTO.desc)} Um boneco de palha com ${MAT_HP} de vida, pendurado como saco de pancadas: cada resposta certa é um soco. Não tem relógio, e toda pergunta, certa ou errada, mostra a resolução completa.</p>
   </section>
   <section class="mat-rules">
     <div class="panel">
@@ -2063,11 +2538,7 @@ function vMatHome() {
     <div class="panel">
       <h3>Como responder</h3>
       <p class="muted">As perguntas seguem a ordem da lista, da mais fácil para a mais difícil. Algumas são de marcar; a maioria pede a conta e a resposta digitada. Use <b>ponto</b> no lugar da vírgula decimal.</p>
-      <ul class="exemplos">
-        <li><code>2.5</code> ou <code>5/2</code></li>
-        <li><code>6√3</code> ou <code>10.39</code></li>
-        <li><code>36π</code>, <code>8√3/3</code> ou <code>113.1</code> (unidades como cm³ podem ficar de fora)</li>
-      </ul>
+      <ul class="exemplos">${EVENTO.exemplos.map((e) => `<li>${e}</li>`).join("")}</ul>
       <p class="muted">Pontos por acerto: 10 × golpe × nível, mais o dano causado. O nocaute dá bônus. Depois do nocaute você pode continuar estudando as perguntas que faltam.</p>
     </div>
   </section>
@@ -2086,6 +2557,7 @@ function vMatHome() {
       }).join("")}
     </div>
   </section>
+  <section class="ev-rank">${vEvRanking()}</section>
   <div class="row"><button class="btn ghost" data-act="home">Voltar à masmorra</button></div>`;
 }
 
@@ -2093,7 +2565,7 @@ function vMatIntro() {
   const i = S.lvl, n = MAT_NIVEIS[i], qt = MQ.filter((q) => q.l === i).length;
   return `
   <section class="title">
-    <span class="eyebrow"><span class="dlc-tag">DLC</span> ${esc(n.fonte)}</span>
+    <span class="eyebrow"><span class="dlc-tag">Evento</span> ${esc(EVENTO.materia)} · ${esc(n.fonte)}</span>
     <h1>${n.nome}: <span>${esc(n.tema)}</span></h1>
     <p class="lead">${esc(n.txt)} São ${qt} perguntas, da mais fácil para a mais difícil.</p>
   </section>
@@ -2155,7 +2627,7 @@ function vMatRing() {
     : c.lost ? `Errou · a sequência de ${c.lost} acabou` : "Errou";
   return `
   <header class="hud">
-    <div class="lvl"><span class="eyebrow"><span class="dlc-tag">DLC</span> ${esc(n.fonte)} · ${esc(n.tema)}</span><h2>${n.nome}</h2></div>
+    <div class="lvl"><span class="eyebrow"><span class="dlc-tag">Evento</span> ${esc(EVENTO.materia)} · ${esc(n.tema)}</span><h2>${n.nome}</h2></div>
     <div class="wallet"><span><b>${m.score}</b> pontos</span><span>Acertos ${m.hits}/${m.tries}</span><span>Maior sequência ${m.combo}</span></div>
   </header>
   <section class="ring" style="--dom:${n.cor}">
@@ -2194,12 +2666,13 @@ function vMatEnd() {
   const erros = m.log.filter((x) => !x.ok).length;
   return `
   <section class="title end">
-    <span class="eyebrow"><span class="dlc-tag">DLC</span> ${n.nome} · ${esc(n.tema)}</span>
+    <span class="eyebrow"><span class="dlc-tag">Evento</span> ${n.nome} · ${esc(n.tema)}</span>
     <h1>${m.ko ? "Nocaute!" : "O boneco aguentou"}</h1>
     <p class="lead">${m.ko
       ? `O boneco de palha caiu. Você respondeu ${m.tries} de ${m.total} perguntas, com maior sequência de ${m.combo} acertos.`
       : `As perguntas do nível acabaram com o boneco em ${matNum(m.hp)} de vida. Sequências longas batem muito mais forte: tente de novo.`}</p>
-    <p class="wallet"><span>Pontuação <b>${m.score}</b></span><span>${m.newBest ? "Novo recorde neste nível!" : `Recorde do nível: ${rec.best || m.score}`}</span></p>
+    <p class="wallet"><span>Pontuação <b>${m.score}</b></span><span>${m.newBest ? "Novo recorde da semana neste nível!" : `Recorde da semana no nível: ${rec.best || m.score}`}</span></p>
+    ${m.saveError ? `<p class="err" role="alert">${esc(m.saveError)}</p>` : ""}
     <div class="row">
       <button class="btn" data-act="mat-start" data-v="${m.lvl}">Tentar de novo</button>
       ${m.lvl < MAT_NIVEIS.length - 1 ? `<button class="btn ghost" data-act="mat-go" data-v="${m.lvl + 1}">Ir para o ${MAT_NIVEIS[m.lvl + 1].nome}</button>` : ""}
@@ -2342,7 +2815,7 @@ document.addEventListener("click", (e) => {
     case "again": newGame(S.cls); break;
     case "home": S = { screen: "start" }; render(); break;
     case "logout": logout(); break;
-    case "mat-home": S = { screen: "mat-home" }; render(); break;
+    case "mat-home": S = { screen: "mat-home" }; render(); evCarregar().then(() => { if (S.screen === "mat-home") render(); }); break;
     case "mat-go": S = { screen: "mat-intro", lvl: +v }; render(); break;
     case "mat-start": matComecar(+v); break;
     case "mat-cont": matContinuar(); break;
