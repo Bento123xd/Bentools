@@ -1192,7 +1192,7 @@ const weakChip = (b) => b.fraco ? domChip(b.fraco, `Fraqueza: ${DOM[b.fraco].nom
 
 const nomeNivel = (c) => (c == null || c < 0) ? "Estagiário(a)" : NIVEIS[c].nome;
 const RELEASES = "https://github.com/Bento123xd/Bentools/releases";
-const VERSAO = "1.4.0";
+const VERSAO = "1.4.1";
 function vDownloads() {
   const base = `${RELEASES}/download/rpg-ti-v${VERSAO}`;
   return `
@@ -2202,6 +2202,22 @@ const BOT_NIVEIS = [
       "Samambaias: esporângios agrupados em soros na face inferior das folhas, folhas jovens enroladas (báculos) e caule geralmente subterrâneo (rizoma).",
       "Importância: briófitas são pioneiras na sucessão ecológica e formam turfeiras (Sphagnum); florestas de pteridófitas gigantes do Carbonífero deram origem ao carvão mineral."
     ]
+  },
+  {
+    nome: "Nível 2", cor: "#e6b866", tema: "Gimnospermas e Angiospermas",
+    txt: "Plantas com sementes: pinheiros, araucárias, cicas e ginkgo (sementes nuas) e as plantas com flores e frutos.",
+    fonte: "Botânica",
+    resumo: [
+      "Gimnospermas e angiospermas são espermatófitas: plantas vasculares com sementes. A semente protege e nutre o embrião e permite esperar condições boas para germinar.",
+      "Com o grão de pólen e o tubo polínico, a fecundação deixa de depender de água líquida: o gameta masculino chega à oosfera pelo tubo.",
+      "Gimnospermas (gimno = nu): sementes nuas, sem fruto, presas em estróbilos (cones). Exemplos: pinheiros, araucária, cicas, ginkgo e sequoia. Polinização quase sempre pelo vento.",
+      "Na araucária, o pinhão é a semente. Nas gimnospermas, o tecido de reserva da semente é o próprio gametófito feminino, haploide (n).",
+      "Angiospermas (angio = vaso, urna): sementes dentro de frutos. São o grupo mais diverso, com flores que atraem polinizadores (insetos, aves, morcegos) ou usam o vento.",
+      "Flor completa: cálice (sépalas), corola (pétalas), androceu (estames: antera + filete) e gineceu (carpelo: estigma, estilete e ovário com óvulos).",
+      "Depois da fecundação, o óvulo vira semente e o ovário vira fruto. Pseudofrutos (caju, maçã, morango) têm a parte carnosa vinda de outra parte da flor.",
+      "Dupla fecundação (só nas angiospermas): um núcleo espermático + oosfera = zigoto (2n); outro núcleo espermático + 2 núcleos polares = endosperma (3n).",
+      "Monocotiledôneas (milho, arroz, cana, capim, orquídeas): 1 cotilédone, folhas com nervuras paralelas, raiz fasciculada, flores trímeras. Eudicotiledôneas (feijão, rosa, eucalipto): 2 cotilédones, nervuras reticuladas, raiz pivotante, flores com 4 ou 5 peças."
+    ]
   }
 ];
 
@@ -2293,7 +2309,88 @@ const BOT_RAW = [
     s: ["O tronco fibroso do xaxim era muito usado para fazer vasos e substrato.", "A planta cresce poucos centímetros por ano, e a exploração reduziu muito as populações.", "Por isso ela entrou na lista de espécies ameaçadas e a extração foi proibida (Resolução CONAMA 278/2001)."] },
   { l: 0, q: "O carvão mineral usado hoje se formou principalmente a partir de quê?", o: ["Florestas de pteridófitas gigantes do período Carbonífero", "Musgos das turfeiras atuais", "Algas marinhas do período Cambriano", "Gimnospermas do período Cretáceo"],
     ow: [null, "A turfa atual é um estágio inicial; o carvão levou centenas de milhões de anos para se formar.", "O Cambriano é anterior à ocupação do ambiente terrestre pelas plantas, e algas originam sobretudo petróleo, não carvão.", "As grandes jazidas de carvão são do Carbonífero, bem antes do Cretáceo."],
-    s: ["No Carbonífero (cerca de 360 a 300 milhões de anos atrás) havia florestas de licopódios, cavalinhas e samambaias com vários metros de altura.", "Soterrados em pântanos, sem oxigênio, esses restos se transformaram em carvão sob pressão e calor.", "Resposta: pteridófitas gigantes do Carbonífero."] }
+    s: ["No Carbonífero (cerca de 360 a 300 milhões de anos atrás) havia florestas de licopódios, cavalinhas e samambaias com vários metros de altura.", "Soterrados em pântanos, sem oxigênio, esses restos se transformaram em carvão sob pressão e calor.", "Resposta: pteridófitas gigantes do Carbonífero."] },
+  /* ================= Nível 2 · Gimnospermas ================= */
+  { l: 1, q: "Qual destas plantas é uma gimnosperma?", o: ["Pinheiro", "Laranjeira", "Samambaia", "Musgo"],
+    ow: [null, "A laranjeira tem flores e frutos: é uma angiosperma.", "A samambaia é uma pteridófita: não tem sementes.", "O musgo é uma briófita: não tem vasos nem sementes."],
+    s: ["Gimnospermas são plantas com sementes, mas sem flores e sem frutos.", "Exemplos: pinheiros, araucária, cicas, ginkgo e sequoia.", "Resposta: pinheiro."] },
+  { l: 1, q: "O que significa o nome “gimnosperma”?", o: ["Semente nua: a semente não fica dentro de um fruto", "Planta sem semente, que se reproduz por esporos", "Semente guardada dentro de um vaso (fruto)", "Planta que vive apenas em lugares frios"],
+    ow: [null, "Plantas sem semente são briófitas e pteridófitas; as gimnospermas têm sementes.", "Esse é o significado de angiosperma (angio = vaso, urna).", "Muitas vivem em climas frios, mas o nome se refere à semente."],
+    s: ["Do grego: gymnos = nu e sperma = semente.", "Nas gimnospermas os óvulos e as sementes ficam expostos nas escamas dos cones, sem ovário e sem fruto.", "Resposta: semente nua."] },
+  { l: 1, q: "Na araucária (pinheiro-do-paraná), o pinhão que comemos é:", o: ["A semente", "O fruto", "A flor feminina", "O grão de pólen"],
+    ow: [null, "Gimnospermas não têm frutos. O pinhão é uma semente nua.", "Gimnospermas não têm flores; o pinhão se forma no cone (pinha) feminino.", "O grão de pólen é microscópico e é levado pelo vento."],
+    s: ["A pinha da araucária é o estróbilo (cone) feminino.", "Cada pinhão é uma semente, com o embrião e uma reserva de alimento.", "Resposta: a semente."] },
+  { l: 1, q: "Nas gimnospermas, as estruturas reprodutivas ficam reunidas em ramos modificados, chamados de cones. Qual é o outro nome deles?", t: ["estróbilo", "estróbilos", "pinha"],
+    s: ["Os cones das gimnospermas reúnem folhas modificadas que produzem esporos.", "O nome técnico é estróbilo: há estróbilos masculinos (com pólen) e femininos (com óvulos).", "Resposta: estróbilo."] },
+  { l: 1, q: "Qual novidade das gimnospermas tornou a fecundação independente da água?", o: ["O grão de pólen, que forma o tubo polínico até o óvulo", "Os vasos condutores de seiva", "O fruto, que protege as sementes", "As flores coloridas, que atraem insetos"],
+    ow: [null, "Vasos condutores já existiam nas pteridófitas, que ainda dependem de água para a fecundação.", "Gimnospermas não têm frutos.", "Gimnospermas não têm flores; a polinização delas é feita principalmente pelo vento."],
+    s: ["O grão de pólen é levado pelo vento até o óvulo.", "Lá ele forma o tubo polínico, que leva o gameta masculino até a oosfera.", "Assim o gameta não precisa nadar: a fecundação deixa de depender de água líquida."] },
+  { l: 1, q: "Como se chama a polinização feita pelo vento, típica das gimnospermas?", t: ["anemofilia", "anemófila", "anemofila"],
+    s: ["Anemos = vento e filia = afinidade.", "Os pinheiros produzem muito pólen leve, às vezes com sacos de ar, que o vento espalha.", "Resposta: anemofilia."] },
+  { l: 1, q: "Por que pinheiros e outras coníferas costumam ter folhas em forma de agulha (aciculares)?", o: ["A folha estreita e com cutícula grossa perde menos água no frio e na seca", "Para capturar mais luz do que uma folha larga", "Para facilitar a polinização pelo vento", "Porque as agulhas fazem a reprodução assexuada da planta"],
+    ow: [null, "Uma folha larga capta mais luz; a agulha é uma adaptação para economizar água.", "A forma da folha não ajuda o pólen; quem faz isso são os cones e o pólen leve.", "As folhas não têm papel reprodutivo nas coníferas."],
+    s: ["Em regiões frias, a água do solo pode congelar e ficar indisponível.", "Folhas finas, com pouca superfície e cutícula espessa, perdem menos água por transpiração.", "Por isso as coníferas dominam a taiga e regiões frias."] },
+  { l: 1, q: "Qual formação vegetal do Sul do Brasil é marcada por uma gimnosperma ameaçada de extinção?", o: ["Mata de Araucárias (floresta ombrófila mista)", "Caatinga", "Manguezal", "Cerrado"],
+    ow: [null, "A Caatinga é semiárida, com cactos e árvores que perdem folhas na seca; não tem araucárias.", "No manguezal predominam angiospermas adaptadas à água salobra.", "No Cerrado predominam angiospermas de troncos tortuosos e gramíneas."],
+    s: ["A Araucaria angustifolia forma a Mata de Araucárias no Planalto Sul.", "A exploração da madeira reduziu muito essa floresta, e a espécie está ameaçada.", "Resposta: Mata de Araucárias."] },
+  { l: 1, q: "No ciclo de uma gimnosperma, qual é a fase dominante, a árvore que vemos?", o: ["O esporófito, diploide (2n)", "O gametófito, haploide (n)", "O grão de pólen, diploide (2n)", "O óvulo, haploide (n)"],
+    ow: [null, "O gametófito das gimnospermas é microscópico e fica dentro do óvulo ou do grão de pólen.", "O grão de pólen é o gametófito masculino, haploide (n).", "O óvulo é uma estrutura com camadas de origem diferente; a fase dominante é o esporófito."],
+    s: ["Das pteridófitas em diante, o esporófito (2n) é a fase dominante.", "Nas gimnospermas o gametófito ficou ainda menor e depende totalmente do esporófito.", "Resposta: o esporófito."] },
+  { l: 1, q: "Nas gimnospermas, a reserva de alimento da semente é o próprio gametófito feminino. Se o embrião de um pinheiro tem 2n = 24 cromossomos, quantos cromossomos tem cada célula dessa reserva?", f: ["12"],
+    s: ["O embrião vem do zigoto: 2n = 24.", "A reserva é o gametófito feminino, que nasceu de um megásporo formado por meiose.", "Ela é haploide: n = 24 ÷ 2 = 12 cromossomos.", "(Nas angiospermas é diferente: a reserva, o endosperma, é triploide.)"] },
+  { l: 1, q: "Qual destes produtos vem de gimnospermas?", o: ["Resina dos pinheiros, usada para fazer breu e terebintina", "Algodão, usado em tecidos", "Açúcar da cana", "Borracha natural da seringueira"],
+    ow: [null, "O algodoeiro é uma angiosperma: a fibra cresce nas sementes, dentro do fruto.", "A cana-de-açúcar é uma angiosperma (monocotiledônea, uma gramínea).", "A seringueira é uma angiosperma da Amazônia."],
+    s: ["Pinheiros produzem resina em canais da madeira e das folhas.", "Dela se fazem breu, terebintina e vernizes. O âmbar é resina fossilizada.", "Pinus também fornece madeira e celulose para papel."] },
+
+  /* ================= Nível 2 · Angiospermas ================= */
+  { l: 1, q: "Qual característica é exclusiva das angiospermas?", o: ["Flores e frutos", "Sementes", "Vasos condutores", "Grão de pólen"],
+    ow: [null, "As gimnospermas também têm sementes.", "Pteridófitas e gimnospermas também têm vasos.", "As gimnospermas também têm grão de pólen."],
+    s: ["Angio = vaso, urna: a semente fica protegida dentro do fruto.", "Flor e fruto só existem nas angiospermas.", "Resposta: flores e frutos."] },
+  { l: 1, q: "Qual parte da flor, depois da fecundação, se desenvolve e forma o fruto?", t: ["ovário"],
+    s: ["O ovário fica na base do carpelo e guarda os óvulos.", "Depois da fecundação, os óvulos viram sementes e a parede do ovário cresce e forma o fruto.", "Resposta: ovário."] },
+  { l: 1, q: "E o que se transforma em semente?", o: ["O óvulo fecundado", "O ovário", "A antera", "A pétala"],
+    ow: [null, "O ovário forma o fruto, não a semente.", "A antera produz os grãos de pólen.", "As pétalas costumam cair depois da fecundação."],
+    s: ["Dentro do óvulo está a oosfera.", "Fecundado, o óvulo forma a semente, com o embrião e a reserva.", "Resumo: óvulo → semente; ovário → fruto."] },
+  { l: 1, q: "Os estames formam a parte masculina da flor. Como se chama a parte do estame que produz os grãos de pólen?", t: ["antera"],
+    s: ["O estame tem uma haste, o filete, e uma ponta dilatada, a antera.", "Na antera os grãos de pólen são formados.", "Resposta: antera."] },
+  { l: 1, q: "Qual é a sequência das partes do carpelo (pistilo), de cima para baixo?", o: ["Estigma → estilete → ovário", "Ovário → estilete → estigma", "Antera → filete → ovário", "Estilete → estigma → ovário"],
+    ow: [null, "Essa é a ordem de baixo para cima.", "Antera e filete formam o estame, a parte masculina.", "O estigma fica no topo, antes do estilete."],
+    s: ["No topo do carpelo fica o estigma, pegajoso, que recebe o pólen.", "O estilete é o tubo por onde cresce o tubo polínico.", "Na base fica o ovário, com os óvulos."] },
+  { l: 1, q: "Como se chama o conjunto das pétalas de uma flor?", o: ["Corola", "Cálice", "Androceu", "Gineceu"],
+    ow: [null, "Cálice é o conjunto das sépalas, em geral verdes.", "Androceu é o conjunto dos estames (parte masculina).", "Gineceu é o conjunto dos carpelos (parte feminina)."],
+    s: ["Flor completa: cálice (sépalas), corola (pétalas), androceu (estames) e gineceu (carpelos).", "As pétalas, muitas vezes coloridas, atraem polinizadores.", "Resposta: corola."] },
+  { l: 1, q: "Uma flor vermelha, tubular, sem perfume e com muito néctar é polinizada principalmente por quem?", o: ["Beija-flores (ornitofilia)", "Vento (anemofilia)", "Morcegos (quiropterofilia)", "Abelhas, que enxergam bem o vermelho"],
+    ow: [null, "Flores polinizadas pelo vento costumam ser pequenas, sem cor viva e sem néctar.", "Flores de morcegos costumam ser claras, abrir à noite e ter cheiro forte.", "Abelhas enxergam mal o vermelho; preferem flores azuis, amarelas e com guias de néctar."],
+    s: ["Aves enxergam bem o vermelho e têm olfato pouco desenvolvido.", "O beija-flor alcança o néctar no fundo da flor tubular com o bico longo.", "Resposta: beija-flores (ornitofilia)."] },
+  { l: 1, q: "O milho é monocotiledônea. Qual destas características ele deve ter?", o: ["Folhas com nervuras paralelas e raiz fasciculada (em cabeleira)", "Folhas com nervuras reticuladas e raiz pivotante", "Semente com dois cotilédones", "Flores com peças em múltiplos de 4 ou 5"],
+    ow: [null, "Nervuras reticuladas e raiz pivotante são típicas das eudicotiledôneas.", "Mono = um: monocotiledôneas têm um só cotilédone.", "Flores de monocotiledôneas têm peças em múltiplos de 3."],
+    s: ["Monocotiledôneas: 1 cotilédone, nervuras paralelas, raiz fasciculada, feixes vasculares espalhados no caule e flores trímeras.", "Exemplos: milho, arroz, trigo, cana, capim, bananeira e orquídeas.", "Resposta: nervuras paralelas e raiz fasciculada."] },
+  { l: 1, q: "Qual destas plantas é uma eudicotiledônea?", o: ["Feijão", "Arroz", "Cana-de-açúcar", "Orquídea"],
+    ow: [null, "O arroz é uma gramínea, monocotiledônea.", "A cana é uma gramínea, monocotiledônea.", "As orquídeas são monocotiledôneas."],
+    s: ["Eudicotiledôneas têm 2 cotilédones, nervuras reticuladas e raiz pivotante.", "O feijão tem a semente dividida em duas metades: os dois cotilédones.", "Resposta: feijão."] },
+  { l: 1, q: "Uma flor de eudicotiledônea tem as peças da corola em múltiplos de 5. Ela tem 2 verticilos de estames com 5 estames cada. Quantos estames tem a flor?", f: ["10"],
+    s: ["Cada verticilo (círculo) tem 5 estames.", "São 2 verticilos: 2 × 5 = 10 estames."] },
+  { l: 1, q: "O caju é um pseudofruto. O que isso significa?", o: ["A parte carnosa vem do pedúnculo da flor, e o fruto verdadeiro é a castanha", "Ele se forma sem fecundação e por isso não tem sementes", "É um fruto que vem de várias flores reunidas", "É a semente que ficou carnosa"],
+    ow: [null, "Fruto formado sem fecundação é partenocárpico, como a banana cultivada.", "Fruto vindo de várias flores é uma infrutescência, como o abacaxi.", "A parte carnosa do caju não é a semente; a semente fica dentro da castanha."],
+    s: ["Fruto verdadeiro vem do ovário.", "No caju, a parte suculenta é o pedúnculo (a haste da flor) que cresceu.", "O fruto verdadeiro é a castanha, que tem a semente dentro."] },
+  { l: 1, q: "A banana cultivada não tem sementes desenvolvidas porque o fruto se forma sem fecundação. Como se chama esse tipo de fruto?", t: ["partenocárpico", "partenocárpicos", "partenocarpia"],
+    s: ["Partenocarpia: o ovário vira fruto sem que haja fecundação dos óvulos.", "Sem fecundação não há sementes (os pontinhos da banana são óvulos que não se desenvolveram).", "Resposta: fruto partenocárpico."] },
+  { l: 1, q: "Quantos núcleos espermáticos (gametas masculinos) o tubo polínico leva até o óvulo de uma angiosperma?", f: ["2"],
+    s: ["O grão de pólen forma o tubo polínico, que carrega dois núcleos espermáticos.", "Um fecunda a oosfera e o outro fecunda os núcleos polares: é a dupla fecundação.", "Resposta: 2."] },
+  { l: 1, q: "Na dupla fecundação das angiospermas, o que se forma quando um núcleo espermático se une aos dois núcleos polares?", o: ["O endosperma, triploide (3n), que nutre o embrião", "O zigoto, diploide (2n), que forma o embrião", "O fruto, diploide (2n), que protege a semente", "O tubo polínico, haploide (n)"],
+    ow: [null, "O zigoto vem da união do outro núcleo espermático com a oosfera.", "O fruto vem da parede do ovário, que não participa da fecundação.", "O tubo polínico é formado pelo grão de pólen antes da fecundação."],
+    s: ["Núcleo espermático (n) + oosfera (n) = zigoto (2n) → embrião.", "Núcleo espermático (n) + 2 núcleos polares (n + n) = endosperma (3n).", "O endosperma é a reserva que alimenta o embrião (como o amido do milho)."] },
+  { l: 1, q: "Uma angiosperma tem 2n = 14 cromossomos. Quantos cromossomos tem cada célula do endosperma da semente?", f: ["21"],
+    s: ["Se 2n = 14, então n = 7.", "O endosperma vem de 1 núcleo espermático (n) + 2 núcleos polares (n + n): é 3n.", "3n = 3 × 7 = 21 cromossomos."] },
+  { l: 1, q: "O que o surgimento do fruto trouxe de vantagem para as angiospermas?", o: ["Proteger as sementes e ajudar a espalhá-las, por animais, vento ou água", "Permitir a fecundação sem água, com o tubo polínico", "Fazer o transporte de água pela planta", "Substituir a fotossíntese durante o inverno"],
+    ow: [null, "O tubo polínico já existe nas gimnospermas, que não têm fruto.", "Quem transporta água é o xilema.", "Frutos não fazem a fotossíntese da planta."],
+    s: ["O fruto envolve e protege as sementes.", "Frutos carnosos são comidos por animais, que espalham as sementes nas fezes; outros têm asas, ganchos ou flutuam.", "A dispersão leva a espécie a novos lugares e ajuda a explicar o sucesso das angiospermas."] },
+  { l: 1, q: "Comparando gimnospermas e angiospermas, qual afirmação é correta?", o: ["As duas têm sementes e tubo polínico, mas só as angiospermas têm ovário, fruto e dupla fecundação", "As duas têm flores e frutos, mas só as angiospermas têm sementes", "As gimnospermas dependem de água para a fecundação; as angiospermas, não", "O endosperma é triploide (3n) nos dois grupos"],
+    ow: [null, "Só as angiospermas têm flores e frutos, e os dois grupos têm sementes.", "Os dois grupos usam o tubo polínico e não dependem de água para a fecundação.", "Nas gimnospermas a reserva é o gametófito feminino, haploide (n)."],
+    s: ["Em comum: vasos, sementes, grão de pólen e tubo polínico.", "Só nas angiospermas: flores, ovário (fruto) e dupla fecundação com endosperma 3n.", "Nas gimnospermas, a reserva da semente é haploide (n)."] },
+  { l: 1, q: "A soja (eudicotiledônea) praticamente não tem endosperma na semente madura. Onde fica a reserva de alimento do embrião?", o: ["Nos cotilédones, que absorveram o endosperma", "No tegumento, a casca da semente", "No fruto, a vagem", "Na raiz, que se forma antes da germinação"],
+    ow: [null, "O tegumento protege a semente; não é o tecido de reserva.", "A vagem fica na planta-mãe e não acompanha a semente.", "A raiz só cresce depois da germinação; antes disso o embrião usa a reserva da semente."],
+    s: ["Em muitas eudicotiledôneas (feijão, soja, amendoim), o endosperma é consumido pelo embrião durante a formação da semente.", "A reserva passa a ficar nos cotilédones, que ficam grandes e carnosos.", "Por isso o feijão se divide em duas metades: são os dois cotilédones."] }
 ];
 
 /* ================= evento semanal =================
@@ -2302,8 +2399,8 @@ const BOT_RAW = [
  * seguem a ordem de EVENTOS, em rodízio. Recordes e ranking valem por semana. */
 const MAT_RESPONDER = "As perguntas seguem a ordem da lista, da mais fácil para a mais difícil. Algumas são de marcar; a maioria pede a conta e a resposta digitada. Use <b>ponto</b> no lugar da vírgula decimal.";
 const EVENTOS = [
-  { id: "botanica", ringue: "Ringue da Botânica", materia: "Briófitas e Pteridófitas", niveis: BOT_NIVEIS, raw: BOT_RAW,
-    desc: "Botânica, Nível 1: briófitas (musgos, hepáticas e antóceros) e pteridófitas (samambaias, avencas, cavalinhas e licopódios).",
+  { id: "botanica", ringue: "Ringue da Botânica", materia: "Grupos de plantas", niveis: BOT_NIVEIS, raw: BOT_RAW,
+    desc: "Botânica em dois níveis: briófitas e pteridófitas (plantas sem sementes) no Nível 1, gimnospermas e angiospermas (plantas com sementes) no Nível 2.",
     responder: "As perguntas seguem a ordem do nível, da mais fácil para a mais difícil. A maioria é de marcar; algumas pedem um número ou o nome de uma estrutura, digitado.",
     exemplos: ["Nomes: <code>prótalo</code>, <code>soros</code> (maiúsculas, acentos e plural não importam)", "Números: <code>24</code>"] },
   { id: "geometria-espacial", ringue: "Ringue da Matemática", materia: "Geometria espacial", niveis: GEO_NIVEIS, raw: GEO_RAW, responder: MAT_RESPONDER,

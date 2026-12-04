@@ -9,7 +9,7 @@ Os instaladores ficam nas [Releases do repositório](https://github.com/Bento123
 - **Linux** (Debian, Ubuntu, Mint, 64 bits): `masmorra-do-deploy_<versão>_amd64.deb`
 
   ```bash
-  sudo apt install ./masmorra-do-deploy_1.4.0_amd64.deb
+  sudo apt install ./masmorra-do-deploy_1.4.1_amd64.deb
   ```
 
 - **Windows 10 e 11** (64 bits): `Masmorra-do-Deploy-Setup-<versão>.exe`. O instalador não tem assinatura digital; se o SmartScreen avisar, clique em “Mais informações” e “Executar assim mesmo”.
@@ -55,7 +55,7 @@ O Ringue é um **evento semanal**: toda segunda-feira, às 00:00 de Brasília, c
 
 | Semana | Ringue | Matéria | Níveis | Perguntas |
 |---|---|---|---|---|
-| 1ª, 4ª, 7ª… (começa em 30/11/2026) | Ringue da Botânica | Briófitas e Pteridófitas | só o Nível 1 por enquanto | 31 |
+| 1ª, 4ª, 7ª… (começa em 30/11/2026) | Ringue da Botânica | Grupos de plantas | Nível 1: briófitas e pteridófitas (31); Nível 2: gimnospermas e angiospermas (29) | 60 |
 | 2ª, 5ª, 8ª… | Ringue da Matemática | Geometria espacial (lista de 100 questões + extras) | posição; perpendicularismo e distâncias; poliedros; corpos redondos | 106 |
 | 3ª, 6ª, 9ª… | Ringue da Matemática | Polinômios (Listas 1, 2 e 3) | conceitos; divisão; raízes e equações; relações de Girard | 117 |
 
@@ -69,7 +69,7 @@ Para incluir uma matéria nova, crie os arrays de níveis e perguntas no mesmo f
 - Pontos por acerto: `10 × golpe × nível + dano causado`. O nocaute dá bônus de 250 × nível. Depois do nocaute dá para continuar respondendo as perguntas que faltam (sem dano, só pontos).
 - Respostas digitadas usam ponto como separador decimal (a vírgula também é aceita). O leitor entende frações (`3/4`), raízes (`6√3`), complexos (`3-i`), π (`36π`), unidades no fim (`5 cm³`) e um `x =` no começo.
 - As perguntas ficam em `BOT_RAW`, `GEO_RAW` e `POL_RAW`, no formato `{ l, q, s: [passos], o: [...], ow: [...] }` (marcar), `{ l, q, s, f: [...], lab?, set? }` (digitar um número) ou `{ l, q, s, t: [...] }` (escrever um nome). Nas de escrever, a comparação ignora maiúsculas, acentos, artigos (o, a, os, as) e o “s” do plural; liste em `t` os sinônimos aceitos (ex.: `["cápsula", "esporângio"]`).
-- Um evento pode ter de 1 a 4 níveis: a Botânica tem só o Nível 1 (Briófitas e Pteridófitas), e os próximos níveis entram como novos itens em `BOT_NIVEIS` e perguntas com `l: 1`, `l: 2`…
+- Um evento pode ter de 1 a 4 níveis: a Botânica tem dois (Briófitas e Pteridófitas; Gimnospermas e Angiospermas), e os próximos níveis entram como novos itens em `BOT_NIVEIS` e perguntas com `l: 2`, `l: 3`.
 
 ## Hospedagem (Vercel) e banco (Supabase)
 
