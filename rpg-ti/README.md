@@ -137,4 +137,4 @@ As perguntas ficam no array `RAW` em `index.html`, no formato:
 
 `nivel` vai de 0 (Júnior) a 3 (Tech Lead). A primeira alternativa é sempre a correta; a ordem é embaralhada no jogo. Escreva alternativas erradas plausíveis e de tamanho parecido com o da correta, para que o tamanho não entregue a resposta.
 
-São 144 perguntas (12 por área em cada nível). Em cada nível e área, mantenha a ordem da mais fácil para a mais difícil: o jogo entrega as perguntas nessa ordem.
+São 144 perguntas (12 por área em cada nível). As de **Dev** cobrem lógica de programação e algoritmos em JavaScript, PHP, Java, HTML5 e CSS, com foco em sites e tags: do `<a>` e do `console.log` no Júnior até closures, prepared statements, XSS, CSRF, `srcset` e complexidade de algoritmos no Tech Lead. Em cada nível e área, mantenha a ordem da mais fácil para a mais difícil: o jogo entrega as perguntas nessa ordem.
