@@ -35,7 +35,7 @@ ShowUninstDetails show
 !define MUI_UNICON "icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Instalar o ${APP}"
-!define MUI_WELCOMEPAGE_TEXT "RPG de cartas de TI: responda perguntas de Infra, Dev e Redes e suba de Júnior a Tech Lead.$\r$\n$\r$\nO jogo será instalado só para o seu usuário e não precisa de permissão de administrador.$\r$\n$\r$\nClique em Avançar para continuar."
+!define MUI_WELCOMEPAGE_TEXT "RPG de cartas de programação web: responda perguntas de Front-end, JavaScript e Back-end e suba de Júnior a Tech Lead.$\r$\n$\r$\nO jogo será instalado só para o seu usuário e não precisa de permissão de administrador.$\r$\n$\r$\nClique em Avançar para continuar."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
 !define MUI_FINISHPAGE_RUN_TEXT "Abrir o ${APP} agora"
 

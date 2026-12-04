@@ -1,6 +1,6 @@
 # Masmorra do Deploy
 
-RPG de cartas sobre conhecimentos técnicos de TI: Infra, Dev e Redes, em quatro níveis (Júnior, Pleno, Sênior e Tech Lead).
+RPG de cartas sobre programação para a web: Front-end, JavaScript e Back-end, em quatro níveis (Júnior, Pleno, Sênior e Tech Lead).
 
 ## Baixar
 
@@ -9,7 +9,7 @@ Os instaladores ficam nas [Releases do repositório](https://github.com/Bento123
 - **Linux** (Debian, Ubuntu, Mint, 64 bits): `masmorra-do-deploy_<versão>_amd64.deb`
 
   ```bash
-  sudo apt install ./masmorra-do-deploy_1.4.1_amd64.deb
+  sudo apt install ./masmorra-do-deploy_1.5.0_amd64.deb
   ```
 
 - **Windows 10 e 11** (64 bits): `Masmorra-do-Deploy-Setup-<versão>.exe`. O instalador não tem assinatura digital; se o SmartScreen avisar, clique em “Mais informações” e “Executar assim mesmo”.
@@ -37,7 +37,7 @@ Contas e recordes são mantidos. Só entram na conta releases com tag `rpg-ti-vX
 
 ## Como jogar
 
-- Escolha uma classe: ela define o seu **caminho**. As cartas são desafios (“Desafio de Infra”, “Desafio de Dev”, “Desafio de Redes”), e no seu caminho 60% deles são da sua área: as áreas saem de um saco com 3 fichas da sua classe e 1 de cada outra área, reabastecido a cada 5 cartas. A classe também dá +1 de dano nos desafios da sua área.
+- Escolha uma classe: ela define o seu **caminho**. As classes são Guarda das Tags (Front-end), Arcanista do Script (JavaScript) e Sentinela do Servidor (Back-end). As cartas são desafios (“Desafio de Front-end”, “Desafio de JavaScript”, “Desafio de Back-end”), e no seu caminho 60% deles são da sua área: as áreas saem de um saco com 3 fichas da sua classe e 1 de cada outra área, reabastecido a cada 5 cartas. A classe também dá +1 de dano nos desafios da sua área.
 - A carta mostra só a área e o dano. A pergunta aparece quando você joga a carta.
 - Cada capítulo tem um chefe com uma área fraca (dano ×2). A cada nível o chefe tem mais vida, as perguntas ficam mais difíceis e o tempo por pergunta diminui (sem limite no Júnior, 45 s no Pleno, 35 s no Sênior e 30 s no Tech Lead). No Tech Lead, cada erro custa 2 de uptime.
 - Dentro de cada nível, as perguntas de cada área seguem a ordem do banco, da mais fácil para a mais difícil (o jogo sorteia entre as duas próximas ainda não vistas).
@@ -132,9 +132,9 @@ O `.deb` usa um script de pós-instalação próprio (`desktop/linux/after-insta
 As perguntas ficam no array `RAW` em `index.html`, no formato:
 
 ```js
-[nivel, "infra" | "dev" | "redes", "Pergunta", ["correta", "errada", "errada", "errada"], "Explicação"]
+[nivel, "front" | "js" | "back", "Pergunta", ["correta", "errada", "errada", "errada"], "Explicação"]
 ```
 
 `nivel` vai de 0 (Júnior) a 3 (Tech Lead). A primeira alternativa é sempre a correta; a ordem é embaralhada no jogo. Escreva alternativas erradas plausíveis e de tamanho parecido com o da correta, para que o tamanho não entregue a resposta.
 
-São 144 perguntas (12 por área em cada nível). As de **Dev** cobrem lógica de programação e algoritmos em JavaScript, PHP, Java, HTML5 e CSS, com foco em sites e tags: do `<a>` e do `console.log` no Júnior até closures, prepared statements, XSS, CSRF, `srcset` e complexidade de algoritmos no Tech Lead. Em cada nível e área, mantenha a ordem da mais fácil para a mais difícil: o jogo entrega as perguntas nessa ordem.
+São 144 perguntas (12 por área em cada nível), todas de programação para a web. **Front-end**: HTML5 semântico, tags, formulários, CSS, acessibilidade, SEO e performance. **JavaScript**: lógica, algoritmos, DOM, eventos, arrays e código assíncrono. **Back-end**: PHP e Java no servidor, sessões, banco de dados, segurança e orientação a objetos. Em cada nível e área, mantenha a ordem da mais fácil para a mais difícil: o jogo entrega as perguntas nessa ordem. As perguntas antigas de Infra e Redes estão no histórico do git.

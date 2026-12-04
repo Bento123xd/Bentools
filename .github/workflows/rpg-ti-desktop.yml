@@ -119,7 +119,7 @@ jobs:
           name: Masmorra do Deploy ${{ github.ref_name }}
           files: instaladores/*
           body: |
-            RPG de cartas de TI: Infra, Dev e Redes, de Júnior a Tech Lead.
+            RPG de cartas de programação web: Front-end, JavaScript e Back-end, de Júnior a Tech Lead.
             Inclui a DLC **Ringue da Matemática** (geometria espacial, 106 perguntas com resolução passo a passo).
 
             Os dois instaladores foram instalados e abertos automaticamente no Windows e no Ubuntu antes desta publicação.
