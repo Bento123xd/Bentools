@@ -7,8 +7,11 @@ const os = require("os");
 const crypto = require("crypto");
 const { spawn } = require("child_process");
 
-/* As contas ficam na nuvem (Supabase) e são acessadas pela própria página do
- * jogo (index.html); o app não guarda mais contas locais. */
+/* Processo principal do app (Electron): abre a janela com o jogo e cuida da
+ * atualização automática. O jogo em si é a mesma página da versão web
+ * (site/index.html); a ponte entre os dois é desktop/preload.js.
+ * As contas ficam na nuvem (Supabase) e são acessadas pela própria página do
+ * jogo; o app não guarda contas locais. */
 
 /* ================= atualização automática =================
  * Consulta as releases rpg-ti-vX.Y.Z do GitHub. Se houver versão nova, o jogo
@@ -195,7 +198,9 @@ function criarJanela() {
   });
 
   win.once("ready-to-show", () => win.show());
-  win.loadFile(path.join(RAIZ, "index.html"));
+  // site/index.html é o jogo inteiro num arquivo só, gerado por "npm run montar"
+  // (ferramentas/montar.js) a partir de index.html, estilo/, js/ e perguntas/.
+  win.loadFile(path.join(RAIZ, "site", "index.html"));
   janela = win;
   if (process.env.MASMORRA_SMOKE) autoTeste(win, process.env.MASMORRA_SMOKE);
   else win.webContents.once("did-finish-load", () => {

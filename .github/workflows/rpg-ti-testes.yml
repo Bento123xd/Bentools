@@ -1,0 +1,32 @@
+name: Masmorra do Deploy - testes
+
+# A cada push ou pull request que mexe no jogo (rpg-ti/), confere as perguntas,
+# roda os testes das regras e monta o site/index.html, sem gerar instaladores.
+# Os testes não precisam de dependências: usam só o Node.
+on:
+  push:
+    paths:
+      - "rpg-ti/**"
+      - ".github/workflows/rpg-ti-testes.yml"
+  pull_request:
+    paths:
+      - "rpg-ti/**"
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rpg-ti
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes das regras e das perguntas
+        run: node --test "testes/*.test.js"
+      - name: Montar o arquivo publicado (site/index.html)
+        run: node ferramentas/montar.js

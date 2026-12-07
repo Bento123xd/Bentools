@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node ferramentas/montar.js",
+  "outputDirectory": "site",
   "cleanUrls": true,
   "headers": [
     {
