@@ -9,7 +9,7 @@ Os instaladores ficam nas [Releases do repositório](https://github.com/Bento123
 - **Linux** (Debian, Ubuntu, Mint, 64 bits): `masmorra-do-deploy_<versão>_amd64.deb`
 
   ```bash
-  sudo apt install ./masmorra-do-deploy_1.5.0_amd64.deb
+  sudo apt install ./masmorra-do-deploy_1.5.1_amd64.deb
   ```
 
 - **Windows 10 e 11** (64 bits): `Masmorra-do-Deploy-Setup-<versão>.exe`. O instalador não tem assinatura digital; se o SmartScreen avisar, clique em “Mais informações” e “Executar assim mesmo”.
@@ -39,13 +39,14 @@ Contas e recordes são mantidos. Só entram na conta releases com tag `rpg-ti-vX
 
 - Escolha uma classe: ela define o seu **caminho**. As classes são Guarda das Tags (Front-end), Arcanista do Script (JavaScript) e Sentinela do Servidor (Back-end). As cartas são desafios (“Desafio de Front-end”, “Desafio de JavaScript”, “Desafio de Back-end”), e no seu caminho 60% deles são da sua área: as áreas saem de um saco com 3 fichas da sua classe e 1 de cada outra área, reabastecido a cada 5 cartas. A classe também dá +1 de dano nos desafios da sua área.
 - A carta mostra só a área e o dano. A pergunta aparece quando você joga a carta.
+- A posição da resposta certa é sorteada de um “saco” de letras: a cada quatro perguntas ela cai uma vez em A, B, C e D. As alternativas erradas são escritas com tamanho parecido com o da certa, para que o tamanho não entregue a resposta.
 - Cada capítulo tem um chefe com uma área fraca (dano ×2). A cada nível o chefe tem mais vida, as perguntas ficam mais difíceis e o tempo por pergunta diminui (sem limite no Júnior, 45 s no Pleno, 35 s no Sênior e 30 s no Tech Lead). No Tech Lead, cada erro custa 2 de uptime.
 - Dentro de cada nível, as perguntas de cada área seguem a ordem do banco, da mais fácil para a mais difícil (o jogo sorteia entre as duas próximas ainda não vistas).
 - Nenhuma pergunta se repete na mesma jornada.
 - Entre os chefes há a **Loja do Plantão**, onde você gasta o XP ganho. Gastar não reduz a pontuação final.
   - Recuperação: Café (+1 uptime) e Restart Completo (uptime cheio).
   - Cartas de suporte: Stack Overflow (corta 2 alternativas), Pato de Borracha (troca a pergunta por outra da mesma área) e Rollback (anula o próximo erro).
-  - Carta de ataque: Hotfix em Produção (4 de dano direto).
+  - Carta de ataque: Hotfix em Produção. É uma carta só, que causa dano direto sem pergunta e pode ser usada uma vez por chefe. A compra custa 100 XP (2 de dano); as melhorias custam 200 XP (4 de dano) e 300 XP (6 de dano, nível máximo).
   - Melhorias: Certificações (+1 de dano por área) e Servidor Redundante (+1 de uptime máximo).
 - No fim, a tela de resultado mostra o acerto por área e revisa as perguntas que você errou.
 
